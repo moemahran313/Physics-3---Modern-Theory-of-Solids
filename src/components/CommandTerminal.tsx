@@ -13,13 +13,9 @@ import {
   Loader2, 
   BookOpen, 
   Binary, 
-  Sliders, 
-  GraduationCap, 
   FlaskConical, 
   BrainCircuit, 
-  Layers,
-  Activity,
-  Maximize2
+  Activity
 } from "lucide-react";
 
 interface CommandTerminalProps {
@@ -158,7 +154,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
         id: "eng-fb-" + Date.now(),
         sender: "engine",
         timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        content: `### **[Engine Response]**\nExecuted analytical sequence for: **${text}**.\n\nPlease refer to the curated **Dual-Track Lectures** and **Interactive Sandboxes** tabs for real-time mathematical derivations and simulated parameters!`,
+        content: `AI Core is currently offline for \`${text}\`. Try a \`/visualize\` trigger above or open **Sheets 1–4**, **Global Equations**, or the **Simulations Lab** for local derivations and interactive plots.`,
       };
       setMessages((prev) => [...prev, fallbackMsg]);
     } finally {
@@ -198,9 +194,11 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
             Axiomatic Reasoning v3.4
           </span>
           <button
+            type="button"
             onClick={handleClear}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800/80 transition-colors"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             title="Reset Terminal Session"
+            aria-label="Reset terminal session"
           >
             <Trash2 className="w-4 h-4" />
           </button>
@@ -213,8 +211,9 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
           {/* Module Switcher Tabs */}
           <div className="flex items-center gap-1.5 p-0.5 rounded-lg bg-slate-900 border border-slate-800">
             <button
+              type="button"
               onClick={() => setActiveModuleTab("visualize")}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-[11px] font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 py-2 min-h-[44px] rounded-md font-mono text-[11px] font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeModuleTab === "visualize"
                   ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow-sm"
                   : "text-slate-400 hover:text-slate-200"
@@ -225,8 +224,9 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
               <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
             </button>
             <button
+              type="button"
               onClick={() => setActiveModuleTab("module2")}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-[11px] font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 py-2 min-h-[44px] rounded-md font-mono text-[11px] font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeModuleTab === "module2"
                   ? "bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-sm"
                   : "text-slate-400 hover:text-slate-200"
@@ -236,8 +236,9 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
               <span>Module 2: /sandbox Engine</span>
             </button>
             <button
+              type="button"
               onClick={() => setActiveModuleTab("module1")}
-              className={`flex items-center gap-1.5 px-2.5 py-1 rounded-md font-mono text-[11px] font-bold transition-all ${
+              className={`flex items-center gap-1.5 px-2.5 py-2 min-h-[44px] rounded-md font-mono text-[11px] font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeModuleTab === "module1"
                   ? "bg-purple-500/20 text-purple-300 border border-purple-500/50 shadow-sm"
                   : "text-slate-400 hover:text-slate-200"
@@ -591,10 +592,11 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
           <div className="relative flex-1">
             <input
               type="text"
+              aria-label="Command input"
               value={inputValue}
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Enter command trigger (e.g. /derive Compton or /sandbox Blackbody) or ask a conceptual question..."
-              className="w-full pl-4 pr-10 py-3 bg-slate-900 border border-slate-700 rounded-xl text-sm font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+              className="w-full min-h-[44px] pl-4 pr-10 py-3 bg-slate-900 border border-slate-700 rounded-xl text-sm font-mono text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
             />
             {inputValue.startsWith("/") && (
               <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-emerald-400 flex items-center gap-1">
@@ -607,7 +609,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
           <button
             type="submit"
             disabled={!inputValue.trim() || isLoading}
-            className="px-4 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium rounded-xl transition-colors flex items-center gap-2 shadow-lg shadow-indigo-600/20"
+            className="min-h-[44px] px-4 py-3 bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium rounded-xl transition-colors flex items-center gap-2 shadow-lg shadow-indigo-600/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <span>Execute</span>
             <Send className="w-4 h-4" />

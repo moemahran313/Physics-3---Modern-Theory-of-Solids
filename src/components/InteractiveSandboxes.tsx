@@ -193,7 +193,6 @@ const PhotoelectricSim: React.FC = () => {
   // Derived quantum values:
   // E_photon = hc / lambda = 1240 / lambda(nm) in eV
   const photonEnergyEv = 1240 / wavelengthNm;
-  const cutoffFreqHz = (phi * CONSTANTS.e) / CONSTANTS.h;
   const cutoffWavelengthNm = 1240 / phi;
   const isEmission = photonEnergyEv > phi;
   const maxKineticEnergyEv = isEmission ? Math.max(0, photonEnergyEv - phi) : 0;

@@ -1,5 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { usePWAInstall } from "../hooks/usePWAInstall";
+import { useModalFocusTrap } from "../hooks/useModalFocusTrap";
 import { Download, Share, PlusSquare, X, CheckCircle, Smartphone } from "lucide-react";
 
 interface PWAInstallButtonProps {
@@ -14,6 +15,13 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
   const [justInstalled, setJustInstalled] = useState(false);
+  const iosModalRef = useRef<HTMLDivElement>(null);
+
+  useModalFocusTrap({
+    isOpen: showIOSGuide,
+    containerRef: iosModalRef,
+    onClose: () => setShowIOSGuide(false),
+  });
 
   if (isInstalled) {
     return null;
@@ -91,21 +99,35 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
       {/* iOS Installation Instruction Modal */}
       {showIOSGuide && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-          <div className="relative w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl space-y-4">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setShowIOSGuide(false);
+          }}
+        >
+          <div
+            ref={iosModalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="ios-install-title"
+            tabIndex={-1}
+            className="relative w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl space-y-4 focus:outline-none"
+          >
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-xl bg-indigo-600/20 text-indigo-400 flex items-center justify-center border border-indigo-500/30">
                   <Smartphone className="w-4 h-4" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold text-white">Install on iPhone / iPad</h3>
+                  <h3 id="ios-install-title" className="text-sm font-bold text-white">Install on iPhone / iPad</h3>
                   <p className="text-xs text-slate-400">Save to Home Screen</p>
                 </div>
               </div>
               <button
+                type="button"
                 onClick={() => setShowIOSGuide(false)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+                aria-label="Close installation guide"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <X className="w-4 h-4" />
               </button>

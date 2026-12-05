@@ -1,8 +1,7 @@
 import React, { useState } from "react";
 import { MNEMONIC_CARDS } from "../lib/curriculumData";
 import { MnemonicCard } from "../types";
-import { LaTeXRenderer, MathView } from "./LaTeXRenderer";
-import { BrainCircuit, Lightbulb, BookmarkCheck, Sparkles, Compass } from "lucide-react";
+import { BrainCircuit, Lightbulb, Sparkles } from "lucide-react";
 
 export const MnemonicsDeck: React.FC = () => {
   const [selectedMnemonicId, setSelectedMnemonicId] = useState<string>(MNEMONIC_CARDS[0].id);
@@ -31,8 +30,9 @@ export const MnemonicsDeck: React.FC = () => {
           {MNEMONIC_CARDS.map((m) => (
             <button
               key={m.id}
+              type="button"
               onClick={() => setSelectedMnemonicId(m.id)}
-              className={`p-3 rounded-xl border text-left transition-colors min-w-0 ${
+              className={`p-3 rounded-xl border text-left transition-colors min-w-0 min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 selectedMnemonicId === m.id
                   ? "bg-slate-800 border-amber-500/60 text-white"
                   : "bg-slate-950/80 border-slate-800/80 text-slate-400 hover:text-slate-200 hover:bg-slate-900"

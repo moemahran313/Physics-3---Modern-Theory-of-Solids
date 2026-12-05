@@ -16,6 +16,7 @@ import {
   Sliders,
   RefreshCw,
   Search,
+  X,
 } from "lucide-react";
 import { LaTeXRenderer } from "./LaTeXRenderer";
 
@@ -172,8 +173,19 @@ export const PromptDirectory: React.FC<PromptDirectoryProps> = () => {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Filter prompts..."
-                  className="w-full bg-slate-950/80 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 min-h-[40px]"
+                  aria-label="Filter recovery prompts"
+                  className="w-full bg-slate-950/80 border border-slate-800 rounded-xl pl-9 pr-10 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 min-h-[44px]"
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear prompt filter"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
 
               <div className="flex flex-wrap gap-1.5 text-xs font-mono">
@@ -203,64 +215,85 @@ export const PromptDirectory: React.FC<PromptDirectoryProps> = () => {
 
             {/* Prompt Cards List */}
             <div className="-mx-3 sm:mx-0 bg-slate-900/40 sm:bg-slate-900/70 border-y sm:border border-slate-800/80 sm:rounded-2xl divide-y divide-slate-800/70 overflow-hidden">
-              {filteredPrompts.map((p) => {
-                const isSelected = p.id === selectedPromptId;
-                const isCopied = copiedPromptId === p.id;
-
-                return (
-                  <div
-                    key={p.id}
-                    onClick={() => setSelectedPromptId(p.id)}
-                    className={`p-4 text-left cursor-pointer transition-colors ${
-                      isSelected
-                        ? "bg-indigo-950/35 text-white border-l-2 border-l-indigo-500"
-                        : "text-slate-300 hover:bg-slate-800/40 hover:text-slate-100"
-                    }`}
+              {filteredPrompts.length === 0 ? (
+                <div className="p-6 text-center space-y-3">
+                  <p className="text-sm text-slate-300 font-medium">
+                    No prompts matched your filter.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveCategory("all");
+                      setSearchQuery("");
+                    }}
+                    className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                   >
-                    <div className="flex items-center gap-2 text-xs font-mono mb-1.5 tabular-nums">
-                      <span className="font-semibold text-cyan-400">Prompt {p.number}</span>
-                      <span aria-hidden="true" className="text-slate-600">·</span>
-                      <span
-                        className={
-                          p.severity === "critical"
-                            ? "text-rose-400 font-medium"
-                            : "text-amber-400 font-medium"
-                        }
-                      >
-                        {p.severity}
-                      </span>
-                    </div>
+                    Reset Filters
+                  </button>
+                </div>
+              ) : (
+                filteredPrompts.map((p) => {
+                  const isSelected = p.id === selectedPromptId;
+                  const isCopied = copiedPromptId === p.id;
 
-                    <h3 className="font-bold text-sm tracking-tight">{p.title}</h3>
-                    <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
-                      {p.summary}
-                    </p>
-
-                    <div className="mt-3 pt-2 border-t border-slate-800/60 flex items-center justify-between gap-2 text-xs font-mono text-slate-500">
-                      <span className="truncate">{p.targetSubsystem}</span>
+                  return (
+                    <div
+                      key={p.id}
+                      className={`p-4 transition-colors ${
+                        isSelected
+                          ? "bg-indigo-950/35 text-white border-l-2 border-l-indigo-500"
+                          : "text-slate-300 hover:bg-slate-800/40 hover:text-slate-100"
+                      }`}
+                    >
                       <button
                         type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          handleCopyPrompt(p);
-                        }}
-                        className={`flex items-center gap-1 px-2.5 py-1 rounded text-xs transition-colors shrink-0 ${
-                          isCopied
-                            ? "bg-emerald-950 text-emerald-300 border border-emerald-600"
-                            : "bg-slate-800 text-slate-300 hover:text-white"
-                        }`}
+                        onClick={() => setSelectedPromptId(p.id)}
+                        className="w-full text-left rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                       >
-                        {isCopied ? (
-                          <Check className="w-3 h-3 text-emerald-400" />
-                        ) : (
-                          <Copy className="w-3 h-3" />
-                        )}
-                        <span>{isCopied ? "Copied" : "Copy"}</span>
+                        <div className="flex items-center gap-2 text-xs font-mono mb-1.5 tabular-nums">
+                          <span className="font-semibold text-cyan-400">Prompt {p.number}</span>
+                          <span aria-hidden="true" className="text-slate-600">·</span>
+                          <span
+                            className={
+                              p.severity === "critical"
+                                ? "text-rose-400 font-medium"
+                                : "text-amber-400 font-medium"
+                            }
+                          >
+                            {p.severity}
+                          </span>
+                        </div>
+
+                        <h3 className="font-bold text-sm tracking-tight">{p.title}</h3>
+                        <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                          {p.summary}
+                        </p>
                       </button>
+
+                      <div className="mt-3 pt-2 border-t border-slate-800/60 flex items-center justify-between gap-2 text-xs font-mono text-slate-500">
+                        <span className="truncate">{p.targetSubsystem}</span>
+                        <button
+                          type="button"
+                          onClick={() => handleCopyPrompt(p)}
+                          aria-label={`Copy ${p.title}`}
+                          className={`flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded text-xs transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                            isCopied
+                              ? "bg-emerald-950 text-emerald-300 border border-emerald-600"
+                              : "bg-slate-800 text-slate-300 hover:text-white"
+                          }`}
+                        >
+                          {isCopied ? (
+                            <Check className="w-3 h-3 text-emerald-400" />
+                          ) : (
+                            <Copy className="w-3 h-3" />
+                          )}
+                          <span>{isCopied ? "Copied" : "Copy"}</span>
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                );
-              })}
+                  );
+                })
+              )}
             </div>
           </div>
 
@@ -297,8 +330,9 @@ export const PromptDirectory: React.FC<PromptDirectoryProps> = () => {
                     <button
                       type="button"
                       onClick={() => handleDownloadPrompt(selectedPrompt)}
-                      className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors min-h-[40px]"
+                      className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                       title="Download Markdown (.md)"
+                      aria-label={`Download ${selectedPrompt.title} as Markdown`}
                     >
                       <Download className="w-4 h-4" />
                     </button>

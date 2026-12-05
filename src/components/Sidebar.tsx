@@ -1,13 +1,11 @@
-import React from "react";
+import React, { useRef } from "react";
 import { NavMode } from "../types";
+import { useModalFocusTrap } from "../hooks/useModalFocusTrap";
 import { 
   FileText, 
-  Flame, 
   Layers, 
   Tv, 
   FileSpreadsheet, 
-  BrainCircuit, 
-  Sliders, 
   Terminal, 
   ChevronLeft, 
   ChevronRight,
@@ -40,6 +38,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
   isMobileOpen = false,
   onCloseMobile,
 }) => {
+  const asideRef = useRef<HTMLElement>(null);
+
+  useModalFocusTrap({
+    isOpen: Boolean(isMobileOpen && onCloseMobile),
+    containerRef: asideRef,
+    onClose: onCloseMobile || (() => {}),
+  });
+
   const handleItemClick = (tab: NavMode) => {
     onSelectTab(tab);
     if (onCloseMobile) {
@@ -58,12 +64,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
         />
       )}
 
-      <aside 
+      <aside
+        ref={asideRef}
+        role={isMobileOpen ? "dialog" : undefined}
+        aria-modal={isMobileOpen ? "true" : undefined}
+        aria-label={isMobileOpen ? "Navigation menu" : "Primary navigation"}
+        tabIndex={isMobileOpen ? -1 : undefined}
         className={`
           fixed inset-y-0 left-0 z-50 md:relative md:z-30 
           flex flex-col bg-slate-950 border-r border-slate-800 
           transition-all duration-300 select-none 
-          w-72 max-w-[85vw] 
+          w-72 max-w-[85vw] focus:outline-none
           ${isMobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0"} 
           ${collapsed ? "md:w-16" : "md:w-64 lg:w-72"} 
           shrink-0
@@ -293,6 +304,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     : "text-slate-500 hover:text-slate-300 hover:bg-slate-900"
                 }`}
                 title="Developer Prompt Studio"
+                aria-label="Open Developer Prompt Studio"
               >
                 <Code2 className="w-3.5 h-3.5" />
                 <span>v2.5</span>
@@ -305,6 +317,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => handleItemClick("prompts")}
                 className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-xs font-mono text-slate-400 hover:text-cyan-300 hover:bg-slate-900 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 title="Developer Prompt Studio (v2.5)"
+                aria-label="Open Developer Prompt Studio"
               >
                 v2.5
               </button>

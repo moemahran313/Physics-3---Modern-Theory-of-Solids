@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { MasterclassSheet, MasterclassProblem, MasterclassTheoryItem } from "../types";
-import { MathView, LaTeXRenderer, FormattedContent } from "./LaTeXRenderer";
+import { MathView, FormattedContent } from "./LaTeXRenderer";
 import { 
   BookOpen, 
   AlertTriangle, 
@@ -15,8 +15,7 @@ import {
   Sparkles,
   Printer,
   ShieldCheck,
-  CheckCircle2,
-  AlertCircle
+  X
 } from "lucide-react";
 import { ChapterId } from "../types";
 import { ChapterExamArena } from "./ChapterExamArena";
@@ -48,6 +47,7 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
   });
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const [printExpandedOnly, setPrintExpandedOnly] = useState<boolean>(false);
 
   useEffect(() => {
     if (!focusItemId) return;
@@ -136,7 +136,7 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1 md:pt-0 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 pt-1 md:pt-0 shrink-0 print:hidden">
             <button
               type="button"
               onClick={() => window.print()}
@@ -145,6 +145,19 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print / PDF</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setPrintExpandedOnly((prev) => !prev)}
+              aria-pressed={printExpandedOnly}
+              title="Toggle whether collapsed problem solutions are included when printing"
+              className={`px-3 py-2 rounded-xl border text-xs font-mono transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                printExpandedOnly
+                  ? "bg-amber-950/60 border-amber-500/40 text-amber-200"
+                  : "bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300"
+              }`}
+            >
+              <span>{printExpandedOnly ? "Print: Open Only" : "Print: All Solutions"}</span>
             </button>
             <button
               type="button"
@@ -177,7 +190,7 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
         </div>
 
         {/* Filter & Search Toolbar */}
-        <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3 print:hidden">
           {/* Segmented Section Tabs */}
           <div className="flex items-center p-1 rounded-xl bg-slate-950/80 border border-slate-800/80 w-full sm:w-auto overflow-x-auto scrollbar-none gap-1">
             <button
@@ -224,14 +237,25 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
               placeholder={`Filter in Sheet ${sheet.number}...`}
+              aria-label={`Filter topics and problems in Sheet ${sheet.number}`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+              className="w-full min-h-[44px] pl-9 pr-11 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Clear filter"
+                className="absolute right-0 top-0 min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-400 hover:text-white rounded-xl active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -246,17 +270,33 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0">
-            {filteredTheory.map((item) => (
-              <TheoryCard
-                key={item.id}
-                item={item}
-                isHighlighted={highlightedId === item.id}
-                onCopy={copyToClipboard}
-                copiedId={copiedId}
-              />
-            ))}
-          </div>
+          {filteredTheory.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0">
+              {filteredTheory.map((item) => (
+                <TheoryCard
+                  key={item.id}
+                  item={item}
+                  isHighlighted={highlightedId === item.id}
+                  onCopy={copyToClipboard}
+                  copiedId={copiedId}
+                  printIncludeAll={!printExpandedOnly}
+                />
+              ))}
+            </div>
+          ) : (
+            <div className="rounded-xl bg-slate-900/50 border border-slate-800/80 p-6 text-center space-y-2.5 print:hidden">
+              <p className="text-sm text-slate-300">
+                No theory topics match &ldquo;<strong className="text-white">{searchQuery}</strong>&rdquo; in Sheet {sheet.number}.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                Clear Filter
+              </button>
+            </div>
+          )}
         </section>
       )}
 
@@ -265,7 +305,7 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
         <section className="space-y-3 sm:space-y-4 pt-2">
           {/* Chapter Examination Callout Row */}
           {onOpenChapterExam && (
-            <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-900/70 border border-indigo-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-900/70 border border-indigo-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
               <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2 text-xs font-mono text-cyan-300 font-semibold">
                   <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
@@ -298,22 +338,38 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
             </span>
           </div>
 
-          <div className="divide-y divide-slate-800/70 sm:divide-y-0 sm:space-y-4">
-            {filteredProblems.map((prob) => {
-              const isExpanded = !!expandedProblems[prob.id];
-              return (
-                <ProblemCard
-                  key={prob.id}
-                  problem={prob}
-                  isExpanded={isExpanded}
-                  isHighlighted={highlightedId === prob.id}
-                  onToggle={() => toggleProblem(prob.id)}
-                  onCopy={copyToClipboard}
-                  copiedId={copiedId}
-                />
-              );
-            })}
-          </div>
+          {filteredProblems.length > 0 ? (
+            <div className="divide-y divide-slate-800/70 sm:divide-y-0 sm:space-y-4">
+              {filteredProblems.map((prob) => {
+                const isExpanded = !!expandedProblems[prob.id];
+                return (
+                  <ProblemCard
+                    key={prob.id}
+                    problem={prob}
+                    isExpanded={isExpanded}
+                    isHighlighted={highlightedId === prob.id}
+                    onToggle={() => toggleProblem(prob.id)}
+                    onCopy={copyToClipboard}
+                    copiedId={copiedId}
+                    printIncludeAll={!printExpandedOnly}
+                  />
+                );
+              })}
+            </div>
+          ) : (
+            <div className="rounded-xl bg-slate-900/50 border border-slate-800/80 p-6 text-center space-y-2.5 print:hidden">
+              <p className="text-sm text-slate-300">
+                No solved problems match &ldquo;<strong className="text-white">{searchQuery}</strong>&rdquo; in Sheet {sheet.number}.
+              </p>
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              >
+                Show All Sheet {sheet.number} Problems
+              </button>
+            </div>
+          )}
         </section>
       )}
 
@@ -337,15 +393,22 @@ interface TheoryCardProps {
   isHighlighted?: boolean;
   onCopy: (text: string, id: string) => void;
   copiedId: string | null;
+  printIncludeAll?: boolean;
 }
 
-const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, onCopy, copiedId }) => {
+const TheoryCard: React.FC<TheoryCardProps> = ({
+  item,
+  isHighlighted = false,
+  onCopy,
+  copiedId,
+  printIncludeAll = true,
+}) => {
   const [isDerivationOpen, setIsDerivationOpen] = useState(true);
 
   return (
     <div
       id={item.id}
-      className={`min-w-0 scroll-mt-20 py-4 sm:p-5 sm:rounded-2xl sm:bg-slate-900/70 sm:border transition-colors flex flex-col justify-between space-y-3.5 h-full ${
+      className={`print-avoid-break min-w-0 scroll-mt-20 py-4 sm:p-5 sm:rounded-2xl sm:bg-slate-900/70 sm:border transition-colors flex flex-col justify-between space-y-3.5 h-full ${
         isHighlighted
           ? "sm:border-indigo-400 ring-2 ring-indigo-500/40"
           : "sm:border-slate-800/80 sm:hover:border-slate-700"
@@ -360,9 +423,9 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
           <button
             type="button"
             onClick={() => onCopy(item.statement, item.id)}
-            className="p-2 rounded-lg bg-slate-950/80 text-slate-400 hover:text-slate-200 border border-slate-800/80 transition-colors shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="print:hidden p-2 rounded-lg bg-slate-950/80 text-slate-400 hover:text-slate-200 border border-slate-800/80 transition-colors shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             title="Copy statement"
-            aria-label="Copy statement"
+            aria-label={`Copy theory statement for ${item.title}`}
           >
             {copiedId === item.id ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
           </button>
@@ -376,7 +439,10 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
         {/* Official Proof / Derivation (Hairline divider instead of inner card box) */}
         {item.proofOrDerivation && (
           <div className="pt-3 border-t border-slate-800/70 space-y-2 min-w-0">
-            <div className="flex items-center justify-between gap-2">
+            <div className="hidden print:block text-xs font-bold uppercase tracking-wider font-mono text-indigo-900">
+              Official Proof &amp; Derivation
+            </div>
+            <div className="flex items-center justify-between gap-2 print:hidden">
               <button
                 type="button"
                 onClick={() => setIsDerivationOpen(!isDerivationOpen)}
@@ -398,7 +464,7 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
                 onClick={() => onCopy(item.proofOrDerivation!, `${item.id}-proof`)}
                 className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-indigo-200 hover:bg-slate-800 transition-colors shrink-0 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 title="Copy official derivation LaTeX"
-                aria-label="Copy derivation"
+                aria-label={`Copy derivation for ${item.title}`}
               >
                 {copiedId === `${item.id}-proof` ? (
                   <Check className="w-4 h-4 text-emerald-400" />
@@ -407,7 +473,11 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
                 )}
               </button>
             </div>
-            <div className={`text-[15px] sm:text-base text-slate-200 leading-[1.65] overflow-x-auto max-w-full ${isDerivationOpen ? "block" : "hidden print:block"}`}>
+            <div
+              className={`text-[15px] sm:text-base text-slate-200 leading-[1.65] overflow-x-auto print:overflow-visible max-w-full ${
+                isDerivationOpen ? "block" : printIncludeAll ? "hidden print:block" : "hidden"
+              }`}
+            >
               <FormattedContent content={item.proofOrDerivation} />
             </div>
           </div>
@@ -420,7 +490,7 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
           </span>
           <div className="space-y-1.5">
             {item.keyFormulas.map((formula, idx) => (
-              <div key={idx} className="px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800/60 overflow-x-auto max-w-full text-center scrollbar-none">
+              <div key={idx} className="px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800/60 overflow-x-auto print:overflow-visible max-w-full text-center scrollbar-none">
                 <MathView math={formula} displayMode={true} />
               </div>
             ))}
@@ -444,6 +514,7 @@ interface ProblemCardProps {
   onToggle: () => void;
   onCopy: (text: string, id: string) => void;
   copiedId: string | null;
+  printIncludeAll?: boolean;
 }
 
 const ProblemCard: React.FC<ProblemCardProps> = ({
@@ -453,6 +524,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
   onToggle,
   onCopy,
   copiedId,
+  printIncludeAll = true,
 }) => {
   const [showPracticePad, setShowPracticePad] = useState(false);
   const [showSolutionSteps, setShowSolutionSteps] = useState(true);
@@ -471,7 +543,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
   return (
     <div
       id={problem.id}
-      className={`min-w-0 scroll-mt-20 sm:rounded-2xl sm:bg-slate-900/70 sm:border overflow-hidden transition-colors ${
+      className={`min-w-0 scroll-mt-20 sm:rounded-2xl sm:bg-slate-900/70 sm:border overflow-hidden print:overflow-visible transition-colors ${
         isHighlighted
           ? "sm:border-cyan-400 ring-2 ring-cyan-500/40"
           : "sm:border-slate-800/80"
@@ -482,7 +554,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
         type="button"
         onClick={onToggle}
         aria-expanded={isExpanded}
-        className="w-full text-left py-3.5 sm:p-4 min-h-[44px] cursor-pointer hover:bg-slate-900/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 select-none active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+        className="print-keep w-full text-left py-3.5 sm:p-4 min-h-[44px] cursor-pointer hover:bg-slate-900/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 select-none active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
       >
         <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
           <span className="font-mono text-sm sm:text-base font-bold tabular-nums text-cyan-400 shrink-0 mt-0.5 sm:mt-0">
@@ -521,7 +593,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
       {/* Solution & Step Practice Body */}
       <div
         className={`${
-          isExpanded ? "block" : "hidden print:block"
+          isExpanded ? "block" : printIncludeAll ? "hidden print:block" : "hidden"
         } py-3.5 sm:p-5 border-t border-slate-800/70 space-y-4 text-[15px] sm:text-base min-w-0`}
       >
         {/* Statement */}
@@ -551,7 +623,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
         </div>
 
         {/* Clean Segmented Switcher */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 print:hidden">
           <div className="inline-flex p-1 rounded-lg bg-slate-950/80 border border-slate-800/80 gap-1">
             <button
               type="button"
@@ -596,6 +668,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
                   problem.id
                 );
               }}
+              aria-label={`Copy solution steps for problem ${problem.problemNumber}`}
               className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800/80 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               {copiedId === problem.id ? (
@@ -610,26 +683,28 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
 
         {/* Interactive Mobile LaTeX & AI Step Solver */}
         {showPracticePad && (
-          <MobileStepSolver
-            problemId={problem.id}
-            problemTitle={problem.title}
-            problemPrompt={problem.statement}
-            governingFormula={problem.officialSolution.governingFormula}
-            officialSteps={problem.officialSolution.calculationSteps.map((s) => ({
-              step: s.step,
-              latex: s.latex,
-              explanation: s.note,
-            }))}
-            expectedValue={problem.officialSolution.finalValue}
-            units={problem.officialSolution.units}
-            onSaveWork={handleSaveSheetWork}
-            compact={true}
-          />
+          <div className="print:hidden">
+            <MobileStepSolver
+              problemId={problem.id}
+              problemTitle={problem.title}
+              problemPrompt={problem.statement}
+              governingFormula={problem.officialSolution.governingFormula}
+              officialSteps={problem.officialSolution.calculationSteps.map((s) => ({
+                step: s.step,
+                latex: s.latex,
+                explanation: s.note,
+              }))}
+              expectedValue={problem.officialSolution.finalValue}
+              units={problem.officialSolution.units}
+              onSaveWork={handleSaveSheetWork}
+              compact={true}
+            />
+          </div>
         )}
 
         {/* Clean Unboxed Step-by-Step Solution Breakdown */}
-        {showSolutionSteps && (
-          <div className="divide-y divide-slate-800/70 border-t border-slate-800/80">
+        {(showSolutionSteps || printIncludeAll) && (
+          <div className={`${showSolutionSteps ? "block" : "hidden print:block"} divide-y divide-slate-800/70 border-t border-slate-800/80`}>
             {/* Step 0: Starting Formula */}
             <div className="py-3 space-y-1.5 min-w-0">
               <span className="text-xs font-mono font-bold uppercase text-indigo-300 block">

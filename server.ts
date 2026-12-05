@@ -1,11 +1,7 @@
 import express from "express";
 import path from "path";
-import { fileURLToPath } from "url";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const MASTER_PHYSICS_SYSTEM_PROMPT = `
 # SYSTEM PROMPT: CORE ENGINE & ARCHITECTURAL OPERATING SYSTEM

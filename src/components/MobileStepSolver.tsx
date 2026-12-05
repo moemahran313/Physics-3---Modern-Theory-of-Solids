@@ -241,6 +241,68 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
       syncWithParent(lines, data);
     } catch (err) {
       console.error("AI derivation verification error:", err);
+      const expectedNum =
+        typeof expectedValue === "number"
+          ? expectedValue
+          : parseScientificInput(String(expectedValue));
+      const lastLine = nonEmpty[nonEmpty.length - 1] || "";
+      const finalNum = parseScientificInput(lastLine);
+      const isFinalCorrect =
+        expectedNum !== null &&
+        finalNum !== null &&
+        (expectedNum !== 0
+          ? Math.abs(finalNum - expectedNum) / Math.abs(expectedNum) <= 0.05
+          : Math.abs(finalNum) <= 0.05);
+
+      const stepChecks: StepCheckItem[] = lines
+        .map((line, i) => ({ line, i }))
+        .filter(({ line }) => line.trim().length > 0)
+        .map(({ line, i }) => {
+          const check = evaluateNotebookStepLocally(
+            line,
+            governingFormula,
+            officialSteps,
+            expectedValue,
+            units
+          );
+          const ok =
+            check.status === "value-correct" ||
+            check.status === "formula-match" ||
+            check.status === "value-close";
+          return {
+            stepLabel: `Line ${i + 1}`,
+            studentLatex: line,
+            isCorrect: ok,
+            easyComment:
+              check.inlineHint ||
+              (ok
+                ? "Logically consistent with the governing physics."
+                : "Check SI unit conversion and formula isolation."),
+            socraticPrompt: !ok ? check.inlineHint : "",
+          };
+        });
+
+      const score = isFinalCorrect ? 100 : Math.max(localMaxScore, 40);
+      const fallbackResult: AIStepAnalysisResult = {
+        source: "local_offline",
+        overallStatus: isFinalCorrect
+          ? "correct"
+          : localMaxScore >= 60
+          ? "good-steps"
+          : "partial-steps",
+        scorePercent: score,
+        headline: isFinalCorrect
+          ? "Verified locally — exact target value reached!"
+          : `Offline Check (${score}% step credit)`,
+        easyExplanation:
+          "AI Tutor offline — graded locally using formula and numerical unit checks.",
+        stepChecks,
+        nextHint:
+          officialSteps[Math.min(nonEmpty.length, Math.max(0, officialSteps.length - 1))]?.step ||
+          `Check units in [${units}] and compare against ${governingFormula}.`,
+      };
+      setAnalysisResult(fallbackResult);
+      syncWithParent(lines, fallbackResult);
     } finally {
       setIsAnalyzing(false);
     }
@@ -266,6 +328,14 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
       setInlineHintText(hint);
     } catch (err) {
       console.error("Socratic hint error:", err);
+      const nonEmptyCount = lines.filter((s) => s.trim().length > 0).length;
+      const nextRef =
+        officialSteps[Math.min(nonEmptyCount, Math.max(0, officialSteps.length - 1))];
+      setInlineHintText(
+        nextRef
+          ? `AI Tutor offline — try **${nextRef.step}**: $${nextRef.latex}$ (target units: $[\\text{${units}}]$).`
+          : `AI Tutor offline — start with $${governingFormula.replace(/^\$+|\$+$/g, "")}$ and convert inputs to SI units ($[${units}]$).`
+      );
     } finally {
       setIsLoadingHint(false);
     }
@@ -371,8 +441,20 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
               ref={(el) => {
                 lineRefs.current[idx] = el;
               }}
+              role="button"
+              tabIndex={0}
+              aria-label={`Edit notebook line ${idx + 1}`}
               onClick={() => handleFocusLine(idx)}
-              className={`min-h-[48px] py-2.5 px-2 sm:px-3 transition-colors cursor-text ${
+              onKeyDown={(e) => {
+                if (
+                  (e.key === "Enter" || e.key === " ") &&
+                  !(e.target as HTMLElement | null)?.closest("button")
+                ) {
+                  e.preventDefault();
+                  handleFocusLine(idx);
+                }
+              }}
+              className={`min-h-[48px] py-2.5 px-2 sm:px-3 transition-colors cursor-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-cyan-400 ${
                 isFocused ? "bg-indigo-950/25" : "hover:bg-slate-900/40"
               }`}
             >

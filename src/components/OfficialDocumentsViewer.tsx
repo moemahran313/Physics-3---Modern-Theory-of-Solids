@@ -33,6 +33,7 @@ import {
   CheckSquare,
   Eye,
   EyeOff,
+  X,
 } from "lucide-react";
 
 interface OfficialDocumentsViewerProps {
@@ -491,7 +492,12 @@ export const OfficialDocumentsViewer: React.FC<OfficialDocumentsViewerProps> = (
                                 <button
                                   type="button"
                                   onClick={() => toggleFlagQuestion(part.id)}
-                                  className={`p-2 rounded-lg border transition-colors ${
+                                  aria-label={
+                                    isFlagged
+                                      ? `Unflag Part ${part.partNumber}`
+                                      : `Flag Part ${part.partNumber} for review`
+                                  }
+                                  className={`min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                                     isFlagged
                                       ? "bg-amber-500 text-slate-950 border-amber-400"
                                       : "bg-slate-800 border-slate-700 text-slate-400 hover:text-slate-200"
@@ -678,7 +684,8 @@ export const OfficialDocumentsViewer: React.FC<OfficialDocumentsViewerProps> = (
               <button
                 type="button"
                 onClick={() => setIsTimerRunning(!isTimerRunning)}
-                className={`p-2.5 rounded-xl border font-mono text-xs font-bold transition-colors min-h-[42px] ${
+                aria-label={isTimerRunning ? "Pause exam timer" : "Start exam timer"}
+                className={`min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border font-mono text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                   isTimerRunning
                     ? "bg-amber-600 text-white border-amber-400"
                     : "bg-emerald-600 text-white border-emerald-400"
@@ -690,7 +697,8 @@ export const OfficialDocumentsViewer: React.FC<OfficialDocumentsViewerProps> = (
               <button
                 type="button"
                 onClick={resetExamSession}
-                className="p-2.5 rounded-xl bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 min-h-[42px]"
+                aria-label="Reset exam session and timer"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 title="Reset session"
               >
                 <RotateCcw className="w-4 h-4" />
@@ -730,7 +738,8 @@ export const OfficialDocumentsViewer: React.FC<OfficialDocumentsViewerProps> = (
                     key={part.id}
                     type="button"
                     onClick={() => setSimActiveQuestionIndex(globalIndex)}
-                    className={`w-9 h-9 rounded-lg border text-xs font-mono font-bold flex items-center justify-center transition-colors tabular-nums ${bgClass}`}
+                    aria-label={`Jump to Part ${part.partNumber}`}
+                    className={`w-10 h-10 rounded-lg border text-xs font-mono font-bold flex items-center justify-center transition-colors tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${bgClass}`}
                   >
                     <span>{part.partNumber}</span>
                   </button>
@@ -897,8 +906,19 @@ export const OfficialDocumentsViewer: React.FC<OfficialDocumentsViewerProps> = (
                   value={searchTerm}
                   onChange={(e) => setSearchTerm(e.target.value)}
                   placeholder="Search keywords in questions..."
-                  className="bg-slate-950/80 border border-slate-800 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full sm:w-64 min-h-[40px]"
+                  aria-label="Search keywords in exam questions"
+                  className="bg-slate-950/80 border border-slate-800 rounded-xl pl-9 pr-10 py-2 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500 w-full sm:w-64 min-h-[44px]"
                 />
+                {searchTerm && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchTerm("")}
+                    aria-label="Clear exam search"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg text-slate-400 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
             </div>
 
@@ -936,60 +956,78 @@ export const OfficialDocumentsViewer: React.FC<OfficialDocumentsViewerProps> = (
             </div>
 
             <div className="-mx-3 sm:mx-0 bg-slate-900/40 sm:bg-slate-900/70 border-y sm:border border-slate-800/80 sm:rounded-2xl divide-y divide-slate-800/70">
-              {filteredTopicParts.map(({ exam, group, part }) => {
-                const isRevealed = revealedSolutions[part.id] ?? false;
+              {filteredTopicParts.length === 0 ? (
+                <div className="p-8 text-center space-y-3">
+                  <p className="text-sm text-slate-300 font-medium">
+                    No exam questions matched your topic or search query.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedTopicFilter("all");
+                      setSearchTerm("");
+                    }}
+                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  >
+                    Reset Topic Filters
+                  </button>
+                </div>
+              ) : (
+                filteredTopicParts.map(({ exam, group, part }) => {
+                  const isRevealed = revealedSolutions[part.id] ?? false;
 
-                return (
-                  <div key={`${exam.id}-${part.id}`} className="p-4 sm:p-5 space-y-3 min-w-0">
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/60 pb-2.5">
-                      <div className="flex flex-wrap items-center gap-2 min-w-0">
-                        <span className="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 text-xs font-mono font-bold tabular-nums">
-                          {exam.academicYear} &bull; {exam.semester}
-                        </span>
-                        <span className="text-xs font-mono text-slate-400 tabular-nums">
-                          Q{group.questionNumber} ({part.partNumber})
-                        </span>
-                        <span className="text-sm font-bold text-white">{part.title}</span>
+                  return (
+                    <div key={`${exam.id}-${part.id}`} className="p-4 sm:p-5 space-y-3 min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/60 pb-2.5">
+                        <div className="flex flex-wrap items-center gap-2 min-w-0">
+                          <span className="px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 text-xs font-mono font-bold tabular-nums">
+                            {exam.academicYear} &bull; {exam.semester}
+                          </span>
+                          <span className="text-xs font-mono text-slate-400 tabular-nums">
+                            Q{group.questionNumber} ({part.partNumber})
+                          </span>
+                          <span className="text-sm font-bold text-white">{part.title}</span>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => toggleSolutionReveal(part.id)}
+                          className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-mono text-xs transition-colors shrink-0 min-h-[40px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                        >
+                          {isRevealed ? "Hide Solution" : "Show Solution"}
+                        </button>
                       </div>
 
-                      <button
-                        type="button"
-                        onClick={() => toggleSolutionReveal(part.id)}
-                        className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 font-mono text-xs transition-colors shrink-0"
-                      >
-                        {isRevealed ? "Hide Solution" : "Show Solution"}
-                      </button>
-                    </div>
-
-                    <div className="text-[15px] sm:text-base text-slate-200 leading-[1.65] font-sans">
-                      <MathView math={part.prompt} />
-                    </div>
-
-                    {part.diagramType && <ExamPhysicsDiagram type={part.diagramType} />}
-
-                    {isRevealed && (
-                      <div className="p-4 rounded-xl bg-slate-950/80 border border-emerald-500/30 space-y-2.5">
-                        <div className="text-xs sm:text-sm font-mono text-emerald-300 font-bold overflow-x-auto">
-                          MODEL ANSWER: <MathView math={part.modelAnswer.finalAnswer} />
-                        </div>
-                        <div className="space-y-1.5 pt-1">
-                          {part.modelAnswer.steps.map((s, i) => (
-                            <div
-                              key={i}
-                              className="text-sm text-slate-300 font-sans leading-relaxed"
-                            >
-                              <span className="font-mono text-indigo-300 font-bold">
-                                {s.title}:
-                              </span>{" "}
-                              {s.explanation}
-                            </div>
-                          ))}
-                        </div>
+                      <div className="text-[15px] sm:text-base text-slate-200 leading-[1.65] font-sans">
+                        <MathView math={part.prompt} />
                       </div>
-                    )}
-                  </div>
-                );
-              })}
+
+                      {part.diagramType && <ExamPhysicsDiagram type={part.diagramType} />}
+
+                      {isRevealed && (
+                        <div className="p-4 rounded-xl bg-slate-950/80 border border-emerald-500/30 space-y-2.5">
+                          <div className="text-xs sm:text-sm font-mono text-emerald-300 font-bold overflow-x-auto">
+                            MODEL ANSWER: <MathView math={part.modelAnswer.finalAnswer} />
+                          </div>
+                          <div className="space-y-1.5 pt-1">
+                            {part.modelAnswer.steps.map((s, i) => (
+                              <div
+                                key={i}
+                                className="text-sm text-slate-300 font-sans leading-relaxed"
+                              >
+                                <span className="font-mono text-indigo-300 font-bold">
+                                  {s.title}:
+                                </span>{" "}
+                                {s.explanation}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </div>
+                  );
+                })
+              )}
             </div>
           </div>
         </div>

@@ -1,24 +1,11 @@
 import React, { useState, useEffect, useRef } from "react";
-import { MathView } from "./MathView";
-import { FormattedContent } from "./LaTeXRenderer";
 import { InteractiveSandboxes } from "./InteractiveSandboxes";
 import { 
   Play, 
   Pause, 
   RotateCcw, 
   Sliders, 
-  Activity, 
-  Waves, 
-  Layers, 
-  Compass, 
-  Flame, 
-  Sun, 
-  Zap, 
-  Sparkles, 
-  Maximize2,
-  Info,
-  ChevronRight,
-  ExternalLink
+  Activity
 } from "lucide-react";
 
 export type VisualizationConcept =
@@ -44,7 +31,6 @@ export const PhysicsVisualizer: React.FC<PhysicsVisualizerProps> = ({
   initialConcept = "wavepacket",
   initialLabMode = "visualizer",
   embedded = false,
-  onNavigateToTab,
   onOpenTerminalWithCommand,
   className = "",
 }) => {
@@ -492,7 +478,7 @@ const WavepacketVisualizer: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsPlaying(!isPlaying)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600/25 hover:bg-cyan-600/35 text-cyan-200 border border-cyan-500/40 font-mono transition-colors"
+              className="min-h-[44px] flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600/25 hover:bg-cyan-600/35 text-cyan-200 border border-cyan-500/40 font-mono transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               <span>{isPlaying ? "Pause" : "Play"}</span>
@@ -500,7 +486,8 @@ const WavepacketVisualizer: React.FC = () => {
             <button
               type="button"
               onClick={handleReset}
-              className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors"
+              aria-label="Reset simulation time"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               title="Reset Time t = 0"
             >
               <RotateCcw className="w-3.5 h-3.5" />

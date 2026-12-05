@@ -1,13 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { VIDEO_THEATER_LECTURES } from "../lib/reflibData";
-import { VideoLectureItem } from "../types";
 import { 
   Tv, 
-  Play, 
   ExternalLink, 
   Clock, 
-  BookOpen, 
-  Sparkles,
   ChevronRight 
 } from "lucide-react";
 
@@ -95,8 +91,9 @@ export const VideoTheater: React.FC<VideoTheaterProps> = ({ focusItemId }) => {
                   href={activeLecture.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors min-h-[38px] min-w-[38px] flex items-center justify-center"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition-colors flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                   title="Watch on YouTube in new tab"
+                  aria-label={`Watch ${activeLecture.title} on YouTube in new tab`}
                 >
                   <ExternalLink className="w-4 h-4" />
                 </a>
@@ -137,8 +134,9 @@ export const VideoTheater: React.FC<VideoTheaterProps> = ({ focusItemId }) => {
                 return (
                   <button
                     key={lecture.id}
+                    type="button"
                     onClick={() => setSelectedLectureId(lecture.id)}
-                    className={`w-full text-left py-3 sm:p-3 sm:rounded-xl sm:border transition-colors flex items-start gap-3 ${
+                    className={`w-full text-left py-3 sm:p-3 sm:rounded-xl sm:border transition-colors flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                       isCurrent
                         ? "bg-red-600/10 sm:border-red-500/50"
                         : "sm:bg-slate-950/80 sm:border-slate-800/80 hover:bg-slate-900/90 sm:hover:border-slate-700"

@@ -71,7 +71,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
   });
 
   const safeIndex = Math.min(Math.max(0, currentIndex), Math.max(0, filteredCards.length - 1));
-  const activeCard: Flashcard | undefined = filteredCards[safeIndex] || FLASHCARDS[0];
+  const activeCard: Flashcard | undefined = filteredCards[safeIndex];
 
   const currentLeitner = (activeCard && leitnerMap[activeCard.id]) || {
     box: 1,
@@ -448,12 +448,22 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
         <div className="flex flex-col items-center justify-center space-y-4">
           {/* Card Container with Perspective + Touch Swipe */}
           <div
-            className="w-full max-w-2xl min-h-[340px] sm:min-h-[380px] cursor-pointer select-none touch-pan-y"
+            role="button"
+            tabIndex={0}
+            aria-pressed={isFlipped}
+            aria-label={`Flashcard: ${activeCard.front.concept}. Press Enter or Space to flip.`}
+            className="w-full max-w-2xl min-h-[340px] sm:min-h-[380px] cursor-pointer select-none touch-pan-y rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             style={{ perspective: "1200px" }}
             onTouchStart={handleCardTouchStart}
             onTouchMove={handleCardTouchMove}
             onTouchEnd={handleCardTouchEnd}
             onClick={handleCardClick}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setIsFlipped((prev) => !prev);
+              }
+            }}
           >
             <div
               className={`w-full min-h-[340px] sm:min-h-[380px] rounded-2xl border transition-all duration-500 relative flex flex-col justify-between p-4 sm:p-8 ${
@@ -660,9 +670,19 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
       ) : (
         <div className="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-8 text-center space-y-3">
           <Award className="w-8 h-8 text-emerald-400 mx-auto" />
-          <h3 className="text-lg font-bold text-white">No Cards In Current Filter Queue</h3>
-          <p className="text-sm text-slate-400">
-            You have mastered or reviewed all cards in this category!
+          <h3 className="text-lg font-bold text-white">
+            {filterMode === "due"
+              ? "All Caught Up!"
+              : filterMode === "mastered"
+              ? "No Mastered Cards Yet"
+              : "No Cards Match This Filter"}
+          </h3>
+          <p className="text-sm text-slate-400 max-w-md mx-auto">
+            {filterMode === "due"
+              ? "Every card in this chapter filter is already reviewed for now."
+              : filterMode === "mastered"
+              ? "Grade cards as Good or Easy across sessions to promote them into Box 4–5 Mastery."
+              : "No flashcards matched the selected chapter and status filter."}
           </p>
           <button
             type="button"
@@ -672,7 +692,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             }}
             className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
-            Reset Filters
+            Show All Cards
           </button>
         </div>
       )}

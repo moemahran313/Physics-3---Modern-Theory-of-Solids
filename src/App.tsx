@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { NavMode, ChapterId } from "./types";
 import { Header } from "./components/Header";
 import { Sidebar } from "./components/Sidebar";
@@ -247,12 +247,12 @@ export function App() {
   const isSheetTab = currentTab.startsWith("sheet-");
 
   return (
-    <div className="h-dvh bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500/30 selection:text-indigo-200 overflow-hidden">
+    <div className="app-shell-root h-dvh bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500/30 selection:text-indigo-200 overflow-hidden">
       {/* Offline Status Indicator */}
       <OfflineIndicator />
 
       {/* App Shell with Left Sidebar & Main Workspace */}
-      <div className="flex flex-1 min-h-0 overflow-hidden">
+      <div className="app-shell-body flex flex-1 min-h-0 overflow-hidden">
         {/* Sleek RefLib Left Sidebar (Slide-over drawer on mobile, collapsible on desktop) */}
         <Sidebar
           currentTab={currentTab}
@@ -271,7 +271,7 @@ export function App() {
         {/* Right Main Column (single scroll container for reliable sticky header) */}
         <div
           ref={scrollContainerRef}
-          className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto overflow-x-hidden"
+          className="app-scroll-container flex-1 flex flex-col min-w-0 h-full overflow-y-auto overflow-x-hidden"
         >
           {/* Header with Global Instant Search & Quick Tools */}
           <Header
@@ -432,7 +432,7 @@ export function App() {
           </main>
 
           {/* Footer */}
-          <footer className="bg-slate-950/90 border-t border-slate-900 pt-3 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:py-3 px-4 sm:px-6 text-xs text-slate-400 font-mono flex flex-col sm:flex-row items-center justify-between gap-2">
+          <footer className="print:hidden bg-slate-950/90 border-t border-slate-900 pt-3 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:py-3 px-4 sm:px-6 text-xs text-slate-400 font-mono flex flex-col sm:flex-row items-center justify-between gap-2">
             <span className="truncate text-center sm:text-left">
               Physics 3 RefLib • Modern Academy
             </span>

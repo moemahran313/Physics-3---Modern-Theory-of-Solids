@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { ChapterId, ChapterExamQuestion, ChapterExamEvaluation } from "../types";
 import { CHAPTER_EXAM_QUESTIONS, CHAPTER_METADATA } from "../lib/chapterExamEngineData";
 import { evaluateStudentAnswer } from "../lib/physicsEvaluator";
@@ -7,9 +7,9 @@ import { MathView, LaTeXPlayground, FormattedContent } from "./LaTeXRenderer";
 import { MobileStepSolver, AIStepAnalysisResult } from "./MobileStepSolver";
 import { CrammingArena } from "./CrammingArena";
 import { useLocalStorage } from "../hooks/useLocalStorage";
+import { useModalFocusTrap } from "../hooks/useModalFocusTrap";
 import {
   Flame,
-  HelpCircle,
   Clock,
   Award,
   ChevronRight,
@@ -17,11 +17,8 @@ import {
   RotateCcw,
   Sparkles,
   Bookmark,
-  BookOpen,
   Calculator,
   ShieldCheck,
-  Lightbulb,
-  Check,
   Flag,
   FileText,
   AlertTriangle,
@@ -116,6 +113,22 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
   // Submission report modal
   const [isReportOpen, setIsReportOpen] = useState<boolean>(false);
   const [confirmingReset, setConfirmingReset] = useState<boolean>(false);
+  const reportModalRef = useRef<HTMLDivElement>(null);
+
+  useModalFocusTrap({
+    isOpen: isReportOpen,
+    containerRef: reportModalRef,
+    onClose: () => setIsReportOpen(false),
+  });
+
+  useEffect(() => {
+    if (!isMobileGridOpen) return;
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileGridOpen(false);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [isMobileGridOpen]);
 
   // Current chapter questions
   const currentChapterQuestions = CHAPTER_EXAM_QUESTIONS.filter(
@@ -422,6 +435,7 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                   key={q.id}
                   type="button"
                   onClick={() => setActiveQuestionIdx(idx)}
+                  aria-label={`Question ${idx + 1} of ${currentChapterQuestions.length}`}
                   className={`min-w-[44px] min-h-[44px] rounded-lg text-xs font-mono shrink-0 flex items-center justify-center transition-colors active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${btnStyle}`}
                 >
                   {idx + 1}
@@ -503,11 +517,12 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                       setActiveQuestionIdx(idx);
                       setIsMobileGridOpen(false);
                     }}
+                    aria-label={`Question ${idx + 1}: ${q.title}${flagged ? " (Flagged)" : ""}`}
                     className={`relative min-h-[44px] rounded-lg text-center transition-all flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${bgClass}`}
                   >
                     <span className="text-xs font-mono">{idx + 1}</span>
                     {flagged && (
-                      <Flag className="w-2.5 h-2.5 text-cyan-400 absolute top-1 right-1" aria-label="Flagged" />
+                      <Flag className="w-2.5 h-2.5 text-cyan-400 absolute top-1 right-1" aria-hidden="true" />
                     )}
                   </button>
                 );
@@ -725,16 +740,29 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
 
       {/* Performance Scorecard Modal */}
       {isReportOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 max-w-xl w-full shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setIsReportOpen(false);
+          }}
+        >
+          <div
+            ref={reportModalRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="scorecard-modal-title"
+            tabIndex={-1}
+            className="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 max-w-xl w-full shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto focus:outline-none"
+          >
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
                 <Award className="w-5 h-5 text-amber-400" />
-                <h3 className="text-lg font-bold text-white">Chapter Assessment Scorecard</h3>
+                <h3 id="scorecard-modal-title" className="text-lg font-bold text-white">Chapter Assessment Scorecard</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setIsReportOpen(false)}
+                aria-label="Close assessment scorecard"
                 className="text-slate-400 hover:text-white text-xs font-mono px-3 min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 Close ✕

@@ -148,11 +148,20 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
     if (!docked || typeof document === "undefined") return;
     document.body.dataset.mathDockOpen = "true";
     window.dispatchEvent(new CustomEvent("math-dock-change", { detail: { open: true } }));
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        onCloseDock?.();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+
     return () => {
+      window.removeEventListener("keydown", handleKeyDown);
       delete document.body.dataset.mathDockOpen;
       window.dispatchEvent(new CustomEvent("math-dock-change", { detail: { open: false } }));
     };
-  }, [docked]);
+  }, [docked, onCloseDock]);
 
   const moveCursorLeft = () => {
     const stops = getLatexCursorStops(value || "");
@@ -347,6 +356,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
           <input
             ref={inputRef}
             type="text"
+            aria-label="Raw LaTeX or scientific notation input"
             value={value}
             onChange={(e) => {
               onChange(e.target.value);
@@ -372,6 +382,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
               type="button"
               onClick={() => insertToken(sym.token)}
               title={sym.title}
+              aria-label={`Insert ${sym.title}`}
               className="min-w-[44px] min-h-[44px] px-2.5 rounded-lg bg-indigo-950/75 hover:bg-indigo-900 border border-indigo-500/40 text-indigo-100 text-xs flex items-center justify-center shrink-0 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 transition-opacity"
             >
               <MathView math={sym.display} displayMode={false} />
@@ -386,6 +397,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken(" \\times 10^{}", 1)}
+              aria-label="Scientific notation times 10 to n"
               className="min-h-[44px] rounded-lg bg-indigo-950 hover:bg-indigo-900 border border-indigo-500/50 text-xs text-white font-semibold flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <MathView math="10^{\square}" displayMode={false} />
@@ -393,6 +405,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken("\\frac{}{}", 3)}
+              aria-label="Fraction a over b"
               className="min-h-[44px] rounded-lg bg-indigo-950 hover:bg-indigo-900 border border-indigo-500/50 text-xs text-white font-semibold flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <MathView math="\frac{a}{b}" displayMode={false} />
@@ -419,6 +432,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken("\\sqrt{}", 1)}
+              aria-label="Square root"
               className="min-h-[44px] rounded-lg bg-indigo-950 hover:bg-indigo-900 border border-indigo-500/50 text-xs text-white font-semibold flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <MathView math="\sqrt{x}" displayMode={false} />
@@ -426,6 +440,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken("^{}", 1)}
+              aria-label="Exponent x to n"
               className="min-h-[44px] rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-cyan-200 font-semibold flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <MathView math="x^{\square}" displayMode={false} />
@@ -443,6 +458,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken(" \\times ")}
+              aria-label="Multiply"
               className="min-h-[44px] rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-cyan-200 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <MathView math="\times" displayMode={false} />
@@ -452,6 +468,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken("^{2}", 0)}
+              aria-label="x squared"
               className="min-h-[44px] rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-cyan-200 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <MathView math="x^2" displayMode={false} />
@@ -459,6 +476,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken("()", 1)}
+              aria-label="Parentheses"
               className="min-h-[44px] rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-mono text-slate-200 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               ( )
@@ -476,6 +494,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken("-")}
+              aria-label="Minus"
               className="min-h-[44px] rounded-lg bg-slate-800 hover:bg-slate-700 text-base font-mono font-bold text-cyan-300 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               −
@@ -485,6 +504,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken(" \\times 10^{-9}")}
+              aria-label="Times 10 to negative 9"
               className="min-h-[44px] rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs text-cyan-200 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <MathView math="10^{-9}" displayMode={false} />
@@ -492,6 +512,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken(" \\times 10^{-34}")}
+              aria-label="Times 10 to negative 34"
               className="min-h-[44px] rounded-lg bg-slate-800/90 hover:bg-slate-700 text-xs text-cyan-200 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <MathView math="10^{-34}" displayMode={false} />
@@ -506,6 +527,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken(".")}
+              aria-label="Decimal point"
               className="min-h-[44px] rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-base font-mono font-bold text-white flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               .
@@ -513,6 +535,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
             <button
               type="button"
               onClick={() => insertToken(" + ")}
+              aria-label="Plus"
               className="min-h-[44px] rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-mono font-bold text-cyan-300 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               +
@@ -523,6 +546,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
                 onChange("");
                 setCursor(0);
               }}
+              aria-label="Clear line"
               className="min-h-[44px] rounded-lg bg-slate-900 hover:bg-rose-950 border border-slate-800 text-xs font-mono text-slate-400 hover:text-rose-200 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               CLR
@@ -549,6 +573,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
                 key={i}
                 type="button"
                 onClick={() => insertToken(cBtn.token)}
+                aria-label={`Insert ${cBtn.label}`}
                 className="min-h-[44px] px-1.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 flex flex-col items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <span className="text-xs font-mono text-slate-400 leading-none truncate max-w-full">
