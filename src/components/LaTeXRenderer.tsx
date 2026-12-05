@@ -68,11 +68,11 @@ export const LaTeXRenderer: React.FC<LaTeXRendererProps> = ({
 
   if (isBlock) {
     return (
-      <div className={`latex-display-container relative group my-2 py-2 pl-1 pr-14 sm:px-3 overflow-x-auto text-slate-100 text-[0.95rem] sm:text-base md:text-lg leading-relaxed scrollbar-none select-text ${className}`}>
+      <div className={`latex-display-container relative group my-2 py-2 pl-1 pr-16 sm:px-3 overflow-x-auto text-slate-100 text-[0.95rem] sm:text-base md:text-lg leading-relaxed scrollbar-none select-text ${className}`}>
         <button
           type="button"
           onClick={handleCopy}
-          className="copy-tex-btn opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity absolute right-1 top-1 min-h-[36px] min-w-[36px] px-2.5 py-1.5 rounded-lg bg-slate-900/95 border border-slate-700/80 text-xs text-slate-300 hover:text-cyan-300 font-mono flex items-center justify-center gap-1 shadow-sm touch-manipulation z-10"
+          className="copy-tex-btn opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity absolute right-1 top-1 min-h-[44px] min-w-[44px] px-2.5 py-1.5 rounded-lg bg-slate-900/95 border border-slate-700/80 text-xs text-slate-300 hover:text-cyan-300 font-mono flex items-center justify-center gap-1 shadow-sm touch-manipulation z-10 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           title="Copy LaTeX source"
           aria-label="Copy LaTeX source"
         >
@@ -345,14 +345,14 @@ export const LaTeXPlayground: React.FC<{
           <button
             type="button"
             onClick={() => setLatexInput("")}
-            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 hover:text-white transition-colors min-h-[36px]"
+            className="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 hover:text-white transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             Clear
           </button>
           <button
             type="button"
             onClick={handleCopy}
-            className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white transition-colors min-h-[36px]"
+            className="px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             {copied ? "✓ Copied" : "Copy TeX"}
           </button>
@@ -367,7 +367,7 @@ export const LaTeXPlayground: React.FC<{
             key={idx}
             type="button"
             onClick={() => handleInsert(item.latex)}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-900/60 hover:text-indigo-200 border border-slate-700/60 text-sm font-mono text-slate-200 transition-colors min-h-[38px]"
+            className="px-2.5 py-2 rounded-lg bg-slate-800/90 hover:bg-indigo-900/60 hover:text-indigo-200 border border-slate-700/60 text-sm font-mono text-slate-200 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             {item.label}
           </button>

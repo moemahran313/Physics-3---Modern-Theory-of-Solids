@@ -108,16 +108,18 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
 
         <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
           <button
+            type="button"
             onClick={() => window.print()}
             title="Print Formula Sheet / PDF"
-            className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-emerald-300 text-xs font-medium transition-colors min-h-[44px] flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-emerald-300 text-xs font-medium transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Sheet</span>
           </button>
           <button
+            type="button"
             onClick={onOpenConstants}
-            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors min-h-[44px]"
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             View Constants
           </button>
@@ -131,8 +133,9 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
           {chapters.map((ch) => (
             <button
               key={ch.id}
+              type="button"
               onClick={() => setSelectedChapter(ch.id)}
-              className={`px-3 py-1.5 sm:py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-colors min-h-[38px] ${
+              className={`px-3.5 py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 selectedChapter === ch.id
                   ? "bg-emerald-600 text-white"
                   : "bg-slate-900/70 text-slate-400 hover:text-slate-200 border border-slate-800/80"
@@ -179,8 +182,9 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
                   </h3>
                 </div>
                 <button
+                  type="button"
                   onClick={() => handleCopy(eq.latex, eq.id)}
-                  className="p-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors border border-slate-800/80 shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center"
+                  className="p-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors border border-slate-800/80 shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                   title="Copy LaTeX formula"
                   aria-label="Copy LaTeX formula"
                 >

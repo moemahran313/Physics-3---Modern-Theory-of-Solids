@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { FLASHCARDS } from "../lib/curriculumData";
 import { Flashcard } from "../types";
 import { MathView } from "./MathView";
@@ -11,18 +11,11 @@ import {
   ChevronLeft, 
   ChevronRight, 
   AlertTriangle, 
-  Check, 
-  RotateCcw, 
-  Sparkles, 
-  BookOpen,
   Shuffle,
   Eye,
   EyeOff,
-  Flame,
   Award,
   Keyboard,
-  CheckCircle2,
-  Filter
 } from "lucide-react";
 
 interface LeitnerState {
@@ -52,6 +45,8 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
   const [isClozeMode, setIsClozeMode] = useState<boolean>(false);
   const [shuffledCards, setShuffledCards] = useState<Flashcard[]>(FLASHCARDS);
   const [showKeyboardHelp, setShowKeyboardHelp] = useState<boolean>(false);
+  const touchStartRef = useRef<{ x: number; y: number; inScrollable: boolean } | null>(null);
+  const didSwipeRef = useRef<boolean>(false);
   
   // Leitner spaced-repetition progress map: cardId -> LeitnerState
   const [leitnerMap, setLeitnerMap] = useLocalStorage<Record<string, LeitnerState>>(
@@ -148,11 +143,18 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
     setIsFlipped(false);
   };
 
-  // Keyboard navigation shortcuts
+  // Keyboard navigation shortcuts (respect focused interactive controls)
   useEffect(() => {
+    if (recallMode !== "cards") return;
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Don't intercept if user is typing in an input/textarea
-      if (["INPUT", "TEXTAREA"].includes((e.target as HTMLElement)?.tagName)) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (["INPUT", "TEXTAREA", "SELECT", "BUTTON", "A"].includes(target.tagName) ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
 
       if (e.code === "Space" || e.code === "Enter") {
         e.preventDefault();
@@ -184,7 +186,56 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
 
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [handleNext, handlePrev, handleGradeCard]);
+  }, [recallMode, handleNext, handlePrev, handleGradeCard]);
+
+  const handleCardTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const touch = e.touches[0];
+    if (!touch) return;
+    const targetEl = e.target as HTMLElement | null;
+    const scrollParent = targetEl?.closest(".overflow-x-auto") as HTMLElement | null;
+    const inScrollable = Boolean(
+      scrollParent && scrollParent.scrollWidth > scrollParent.clientWidth + 2
+    );
+    touchStartRef.current = { x: touch.clientX, y: touch.clientY, inScrollable };
+    didSwipeRef.current = false;
+  };
+
+  const handleCardTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    const touch = e.touches[0];
+    if (!start || !touch) return;
+    if (Math.abs(touch.clientX - start.x) > 12 || Math.abs(touch.clientY - start.y) > 12) {
+      didSwipeRef.current = true;
+    }
+  };
+
+  const handleCardTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const touch = e.changedTouches[0];
+    if (!start || !touch || start.inScrollable) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      didSwipeRef.current = true;
+      if (dx < 0 && safeIndex < filteredCards.length - 1) {
+        handleNext();
+      } else if (dx > 0 && safeIndex > 0) {
+        handlePrev();
+      }
+    }
+  };
+
+  const handleCardClick = () => {
+    if (didSwipeRef.current) {
+      didSwipeRef.current = false;
+      return;
+    }
+    const selection = typeof window !== "undefined" ? window.getSelection()?.toString() : "";
+    if (selection) return;
+    setIsFlipped((prev) => !prev);
+  };
 
   // Statistics
   const masteredCount = Object.values(leitnerMap).filter((s) => s.box >= 4).length;
@@ -204,11 +255,11 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Unified Study Recall Mode Switcher */}
-      <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 w-full sm:w-fit">
+      <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 w-full sm:w-fit gap-1">
         <button
           type="button"
           onClick={() => setRecallMode("cards")}
-          className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[38px] ${
+          className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
             recallMode === "cards"
               ? "bg-indigo-600 text-white shadow-sm"
               : "text-slate-400 hover:text-slate-200"
@@ -220,7 +271,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
         <button
           type="button"
           onClick={() => setRecallMode("mnemonics")}
-          className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[38px] ${
+          className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
             recallMode === "mnemonics"
               ? "bg-amber-600 text-white shadow-sm"
               : "text-slate-400 hover:text-slate-200"
@@ -256,8 +307,9 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
+              type="button"
               onClick={() => setShowKeyboardHelp(!showKeyboardHelp)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800/80 text-xs font-mono text-slate-300 transition-colors min-h-[44px]"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800/80 text-xs font-mono text-slate-300 transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               title="View Keyboard Hotkeys"
             >
               <Keyboard className="w-3.5 h-3.5 text-cyan-400" />
@@ -265,8 +317,9 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             </button>
 
             <button
+              type="button"
               onClick={handleShuffle}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800/80 text-xs font-mono text-indigo-300 transition-colors min-h-[44px]"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800/80 text-xs font-mono text-indigo-300 transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               title="Shuffle Cards"
             >
               <Shuffle className="w-3.5 h-3.5" />
@@ -274,8 +327,9 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             </button>
 
             <button
+              type="button"
               onClick={() => setIsClozeMode(!isClozeMode)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-bold transition-colors border min-h-[44px] ${
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-bold transition-colors border min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 isClozeMode
                   ? "bg-amber-500 text-slate-950 border-amber-400"
                   : "bg-slate-950/80 hover:bg-slate-800 text-amber-300 border-amber-500/30"
@@ -346,12 +400,13 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             ].map(({ id, label }) => (
               <button
                 key={id}
+                type="button"
                 onClick={() => {
                   setFilterMode(id as any);
                   setCurrentIndex(0);
                   setIsFlipped(false);
                 }}
-                className={`px-2.5 py-1.5 rounded-lg transition-colors min-h-[34px] ${
+                className={`px-3 py-2 rounded-lg transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                   filterMode === id
                     ? "bg-cyan-600 text-white font-bold"
                     : "bg-slate-950/80 text-slate-400 hover:text-slate-200"
@@ -367,12 +422,13 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             {["all", "ch1", "ch2", "ch3", "ch4"].map((ch) => (
               <button
                 key={ch}
+                type="button"
                 onClick={() => {
                   setSelectedChapter(ch);
                   setCurrentIndex(0);
                   setIsFlipped(false);
                 }}
-                className={`px-2.5 py-1.5 rounded-lg transition-colors min-h-[34px] ${
+                className={`px-3 py-2 rounded-lg transition-colors min-h-[44px] min-w-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                   selectedChapter === ch
                     ? "bg-indigo-600 text-white font-bold"
                     : "bg-slate-950/80 text-slate-400 hover:text-slate-200"
@@ -390,11 +446,14 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
       {/* ========================================================================= */}
       {activeCard ? (
         <div className="flex flex-col items-center justify-center space-y-4">
-          {/* Card Container with Perspective */}
+          {/* Card Container with Perspective + Touch Swipe */}
           <div
-            className="w-full max-w-2xl min-h-[340px] sm:min-h-[380px] cursor-pointer select-none"
+            className="w-full max-w-2xl min-h-[340px] sm:min-h-[380px] cursor-pointer select-none touch-pan-y"
             style={{ perspective: "1200px" }}
-            onClick={() => setIsFlipped(!isFlipped)}
+            onTouchStart={handleCardTouchStart}
+            onTouchMove={handleCardTouchMove}
+            onTouchEnd={handleCardTouchEnd}
+            onClick={handleCardClick}
           >
             <div
               className={`w-full min-h-[340px] sm:min-h-[380px] rounded-2xl border transition-all duration-500 relative flex flex-col justify-between p-4 sm:p-8 ${
@@ -509,13 +568,14 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
           <div className="w-full max-w-2xl bg-slate-900/70 border border-slate-800/80 rounded-2xl p-4">
             <div className="text-xs font-mono text-slate-400 mb-3 text-center flex flex-wrap items-center justify-center gap-1.5">
               <span>How well did you recall this concept?</span>
-              <span className="text-slate-500">(Keys 1–4)</span>
+              <span className="text-slate-500">(Swipe left/right to switch cards · Keys 1–4)</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button
+                type="button"
                 onClick={() => handleGradeCard(1)}
-                className="p-3 rounded-xl bg-slate-950/80 hover:bg-rose-950/60 border border-slate-800/80 hover:border-rose-500 text-slate-300 hover:text-rose-200 text-left transition-colors min-h-[44px]"
+                className="p-3.5 rounded-xl bg-slate-950/80 hover:bg-rose-950/60 border border-slate-800/80 hover:border-rose-500 text-slate-300 hover:text-rose-200 text-left transition-colors min-h-[64px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <div className="flex items-center justify-between font-mono text-xs text-rose-400 mb-0.5 tabular-nums">
                   <span className="font-bold">[1] Again</span>
@@ -526,8 +586,9 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
               </button>
 
               <button
+                type="button"
                 onClick={() => handleGradeCard(2)}
-                className="p-3 rounded-xl bg-slate-950/80 hover:bg-amber-950/60 border border-slate-800/80 hover:border-amber-500 text-slate-300 hover:text-amber-200 text-left transition-colors min-h-[44px]"
+                className="p-3.5 rounded-xl bg-slate-950/80 hover:bg-amber-950/60 border border-slate-800/80 hover:border-amber-500 text-slate-300 hover:text-amber-200 text-left transition-colors min-h-[64px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <div className="flex items-center justify-between font-mono text-xs text-amber-400 mb-0.5 tabular-nums">
                   <span className="font-bold">[2] Hard</span>
@@ -538,8 +599,9 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
               </button>
 
               <button
+                type="button"
                 onClick={() => handleGradeCard(3)}
-                className="p-3 rounded-xl bg-slate-950/80 hover:bg-indigo-950/60 border border-slate-800/80 hover:border-indigo-500 text-slate-300 hover:text-indigo-200 text-left transition-colors min-h-[44px]"
+                className="p-3.5 rounded-xl bg-slate-950/80 hover:bg-indigo-950/60 border border-slate-800/80 hover:border-indigo-500 text-slate-300 hover:text-indigo-200 text-left transition-colors min-h-[64px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <div className="flex items-center justify-between font-mono text-xs text-indigo-400 mb-0.5 tabular-nums">
                   <span className="font-bold">[3] Good</span>
@@ -550,8 +612,9 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
               </button>
 
               <button
+                type="button"
                 onClick={() => handleGradeCard(4)}
-                className="p-3 rounded-xl bg-slate-950/80 hover:bg-emerald-950/60 border border-slate-800/80 hover:border-emerald-500 text-slate-300 hover:text-emerald-200 text-left transition-colors min-h-[44px]"
+                className="p-3.5 rounded-xl bg-slate-950/80 hover:bg-emerald-950/60 border border-slate-800/80 hover:border-emerald-500 text-slate-300 hover:text-emerald-200 text-left transition-colors min-h-[64px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <div className="flex items-center justify-between font-mono text-xs text-emerald-400 mb-0.5 tabular-nums">
                   <span className="font-bold">[4] Easy</span>
@@ -563,30 +626,33 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             </div>
 
             {/* Previous / Flip / Next Nav */}
-            <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-800/70 text-xs font-mono">
+            <div className="flex items-center justify-between gap-2 mt-3 pt-3 border-t border-slate-800/70 text-xs font-mono">
               <button
+                type="button"
                 disabled={safeIndex === 0}
                 onClick={handlePrev}
-                className="flex items-center gap-1 px-3 py-2 rounded-lg bg-slate-950/80 hover:bg-slate-800 disabled:opacity-40 text-slate-300 border border-slate-800/80 transition-colors min-h-[40px]"
+                className="flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg bg-slate-950/80 hover:bg-slate-800 disabled:opacity-40 text-slate-300 border border-slate-800/80 transition-colors min-h-[48px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
-                <ChevronLeft className="w-3.5 h-3.5" />
+                <ChevronLeft className="w-4 h-4" />
                 <span>Prev</span>
               </button>
 
               <button
+                type="button"
                 onClick={() => setIsFlipped(!isFlipped)}
-                className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors min-h-[40px]"
+                className="flex-1 sm:flex-none px-5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors min-h-[48px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 {isFlipped ? "Flip to Front" : "Flip to Answer"}
               </button>
 
               <button
+                type="button"
                 disabled={safeIndex >= filteredCards.length - 1}
                 onClick={handleNext}
-                className="flex items-center gap-1 px-3 py-2 rounded-lg bg-slate-950/80 hover:bg-slate-800 disabled:opacity-40 text-slate-300 border border-slate-800/80 transition-colors min-h-[40px]"
+                className="flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg bg-slate-950/80 hover:bg-slate-800 disabled:opacity-40 text-slate-300 border border-slate-800/80 transition-colors min-h-[48px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <span>Next</span>
-                <ChevronRight className="w-3.5 h-3.5" />
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -599,11 +665,12 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             You have mastered or reviewed all cards in this category!
           </p>
           <button
+            type="button"
             onClick={() => {
               setFilterMode("all");
               setSelectedChapter("all");
             }}
-            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold min-h-[44px]"
+            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             Reset Filters
           </button>

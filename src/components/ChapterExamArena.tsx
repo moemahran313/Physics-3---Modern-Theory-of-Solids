@@ -242,11 +242,11 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
     <div className="space-y-3 sm:space-y-5">
       {/* Unified Exam Track Switcher (Chapter Exams vs 10 Mock Exams) */}
       {!embedded && (
-        <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 w-full sm:w-fit">
+        <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 w-full sm:w-fit gap-1">
           <button
             type="button"
             onClick={() => setActiveTrack("chapter")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[38px] ${
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
               activeTrack === "chapter"
                 ? "bg-indigo-600 text-white shadow-sm"
                 : "text-slate-400 hover:text-slate-200"
@@ -258,7 +258,7 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
           <button
             type="button"
             onClick={() => setActiveTrack("mocks")}
-            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[38px] ${
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
               activeTrack === "mocks"
                 ? "bg-rose-600 text-white shadow-sm"
                 : "text-slate-400 hover:text-slate-200"
@@ -271,7 +271,10 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
       )}
 
       {!embedded && activeTrack === "mocks" ? (
-        <CrammingArena onOpenConstants={onOpenConstants} />
+        <CrammingArena
+          onOpenConstants={onOpenConstants}
+          onOpenCalculator={onOpenCalculator}
+        />
       ) : (
         <>
       {/* Flat Unified Header & Chapter Bar (Zero nested boxes) */}
@@ -279,17 +282,18 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0" />
-            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight truncate">
+            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
               Chapter Exam &amp; Step Analyzer
             </h1>
           </div>
 
           {/* Flat Unboxed HUD: Mode · Timer · Score · Reset */}
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-mono tabular-nums ml-auto">
-            <div className="inline-flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
+          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm font-mono tabular-nums ml-auto">
+            <div className="inline-flex bg-slate-900 rounded-lg p-0.5 border border-slate-800 gap-0.5">
               <button
+                type="button"
                 onClick={() => setExamMode("study")}
-                className={`px-2.5 py-1 rounded-md text-xs transition-colors ${
+                className={`px-3 py-1.5 rounded-md text-xs transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                   examMode === "study"
                     ? "bg-indigo-600 text-white font-semibold"
                     : "text-slate-400 hover:text-slate-200"
@@ -298,8 +302,9 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                 Study
               </button>
               <button
+                type="button"
                 onClick={() => setExamMode("strict")}
-                className={`px-2.5 py-1 rounded-md text-xs transition-colors ${
+                className={`px-3 py-1.5 rounded-md text-xs transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                   examMode === "strict"
                     ? "bg-rose-600 text-white font-semibold"
                     : "text-slate-400 hover:text-slate-200"
@@ -310,8 +315,9 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
             </div>
 
             <button
+              type="button"
               onClick={() => setIsTimerRunning(!isTimerRunning)}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 hover:text-white text-xs sm:text-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 text-slate-200 hover:text-white text-xs sm:text-sm min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               title={isTimerRunning ? "Pause Timer" : "Resume Timer"}
             >
               <Clock className="w-3.5 h-3.5 text-cyan-400" />
@@ -328,25 +334,30 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
             {confirmingReset ? (
               <div className="inline-flex items-center gap-1">
                 <button
+                  type="button"
                   onClick={handleResetChapter}
-                  className="px-2.5 py-1 rounded bg-rose-600 text-xs font-bold text-white"
+                  className="px-3 py-1.5 rounded-lg bg-rose-600 text-xs font-bold text-white min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   Confirm
                 </button>
                 <button
+                  type="button"
                   onClick={() => setConfirmingReset(false)}
-                  className="px-2 py-1 rounded bg-slate-800 text-xs text-slate-300"
+                  className="min-h-[44px] min-w-[44px] rounded-lg bg-slate-800 text-xs text-slate-300 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                  aria-label="Cancel reset"
                 >
                   ✕
                 </button>
               </div>
             ) : (
               <button
+                type="button"
                 onClick={() => setConfirmingReset(true)}
-                className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-900"
+                className="min-h-[44px] min-w-[44px] rounded-lg text-slate-400 hover:text-white hover:bg-slate-900 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 title="Reset Chapter Progress"
+                aria-label="Reset Chapter Progress"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
+                <RotateCcw className="w-4 h-4" />
               </button>
             )}
           </div>
@@ -365,8 +376,9 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
             return (
               <button
                 key={chap.id}
+                type="button"
                 onClick={() => handleSelectChapter(chap.id)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all shrink-0 flex items-center gap-1.5 min-h-[36px] ${
+                className={`px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-all shrink-0 flex items-center gap-1.5 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                   isSelected
                     ? "bg-indigo-600 text-white font-semibold"
                     : "bg-slate-900 text-slate-400 hover:text-slate-200"
@@ -408,8 +420,9 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
               return (
                 <button
                   key={q.id}
+                  type="button"
                   onClick={() => setActiveQuestionIdx(idx)}
-                  className={`min-w-[36px] h-[34px] rounded-lg text-xs font-mono shrink-0 flex items-center justify-center transition-colors ${btnStyle}`}
+                  className={`min-w-[44px] min-h-[44px] rounded-lg text-xs font-mono shrink-0 flex items-center justify-center transition-colors active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${btnStyle}`}
                 >
                   {idx + 1}
                 </button>
@@ -418,16 +431,20 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
           </div>
 
           <button
+            type="button"
             onClick={onOpenConstants}
-            className="px-2.5 h-[34px] rounded-lg bg-slate-900 text-xs text-cyan-300 font-mono shrink-0"
+            className="px-3 min-h-[44px] rounded-lg bg-slate-900 text-xs text-cyan-300 font-mono shrink-0 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             Const
           </button>
           <button
+            type="button"
             onClick={() => setIsMobileGridOpen(!isMobileGridOpen)}
-            className="px-2.5 h-[34px] rounded-lg bg-slate-900 text-xs text-slate-300 font-mono shrink-0 flex items-center gap-1"
+            className="min-w-[44px] min-h-[44px] rounded-lg bg-slate-900 text-xs text-slate-300 font-mono shrink-0 flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            aria-label="Toggle question grid and tools"
+            aria-expanded={isMobileGridOpen}
           >
-            <LayoutGrid className="w-3.5 h-3.5 text-indigo-400" />
+            <LayoutGrid className="w-4 h-4 text-indigo-400" />
           </button>
         </div>
       </div>
@@ -446,8 +463,9 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                 Questions ({safeIdx + 1}/{currentChapterQuestions.length})
               </span>
               <button
+                type="button"
                 onClick={() => setIsReportOpen(true)}
-                className="text-xs font-mono text-cyan-400 hover:underline flex items-center gap-1"
+                className="text-xs font-mono text-cyan-400 hover:underline flex items-center gap-1 min-h-[44px] px-2 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
               >
                 <Award className="w-3.5 h-3.5" />
                 <span>Scorecard</span>
@@ -480,15 +498,16 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                 return (
                   <button
                     key={q.id}
+                    type="button"
                     onClick={() => {
                       setActiveQuestionIdx(idx);
                       setIsMobileGridOpen(false);
                     }}
-                    className={`relative h-[38px] rounded-lg text-center transition-all flex items-center justify-center ${bgClass}`}
+                    className={`relative min-h-[44px] rounded-lg text-center transition-all flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${bgClass}`}
                   >
                     <span className="text-xs font-mono">{idx + 1}</span>
                     {flagged && (
-                      <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-cyan-400" />
+                      <Flag className="w-2.5 h-2.5 text-cyan-400 absolute top-1 right-1" aria-label="Flagged" />
                     )}
                   </button>
                 );
@@ -497,16 +516,18 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
 
             <div className="grid grid-cols-2 gap-1.5 pt-2 border-t border-slate-800/80">
               <button
+                type="button"
                 onClick={onOpenConstants}
-                className="py-2 px-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center justify-center gap-1.5 min-h-[38px]"
+                className="py-2 px-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center justify-center gap-1.5 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <FileText className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Constants</span>
               </button>
               {onOpenCalculator && (
                 <button
+                  type="button"
                   onClick={onOpenCalculator}
-                  className="py-2 px-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center justify-center gap-1.5 min-h-[38px]"
+                  className="py-2 px-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-xs font-medium text-slate-200 flex items-center justify-center gap-1.5 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   <Calculator className="w-3.5 h-3.5 text-indigo-400" />
                   <span>Calculator</span>
@@ -515,8 +536,9 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
             </div>
 
             <button
+              type="button"
               onClick={() => setIsScratchpadOpen(!isScratchpadOpen)}
-              className="w-full py-2 px-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-xs font-medium text-slate-300 flex items-center justify-center gap-1.5 min-h-[38px]"
+              className="w-full py-2 px-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-xs font-medium text-slate-300 flex items-center justify-center gap-1.5 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
               <span>{isScratchpadOpen ? "Hide Scratchpad" : "LaTeX Scratchpad"}</span>
@@ -524,8 +546,9 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
 
             {onNavigateToSheet && (
               <button
+                type="button"
                 onClick={() => onNavigateToSheet(currentChapterMeta.sheetNumber)}
-                className="w-full py-2 px-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-xs font-medium text-slate-300 flex items-center justify-center gap-1.5 min-h-[38px]"
+                className="w-full py-2 px-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-xs font-medium text-slate-300 flex items-center justify-center gap-1.5 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <Bookmark className="w-3.5 h-3.5 text-emerald-400" />
                 <span>Sheet {currentChapterMeta.sheetNumber} Notes</span>
@@ -560,14 +583,16 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                 </div>
 
                 <button
+                  type="button"
                   onClick={handleToggleFlag}
-                  className={`shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1 min-h-[36px] ${
+                  className={`shrink-0 px-3 py-2 rounded-lg text-xs font-medium transition-colors flex items-center justify-center gap-1.5 min-h-[44px] min-w-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                     isFlagged
                       ? "bg-cyan-950 text-cyan-300"
                       : "bg-slate-900 text-slate-400 hover:text-white"
                   }`}
+                  aria-label={isFlagged ? "Remove flag" : "Flag question"}
                 >
-                  <Flag className="w-3.5 h-3.5" />
+                  <Flag className="w-4 h-4" />
                   <span className="hidden sm:inline">{isFlagged ? "Flagged" : "Flag"}</span>
                 </button>
               </div>
@@ -626,8 +651,9 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
 
                   {activeHintTier < 3 && (
                     <button
+                      type="button"
                       onClick={handleUnlockHint}
-                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-mono text-amber-300 transition-colors min-h-[36px] shrink-0"
+                      className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-mono text-amber-300 transition-colors min-h-[44px] shrink-0 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                     >
                       {activeHintTier === 0
                         ? "Step Hint (1/3)"
@@ -661,9 +687,10 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
               {/* Navigation Bar (Previous / Next) */}
               <div className="flex items-center justify-between pt-3 border-t border-slate-800 gap-2">
                 <button
+                  type="button"
                   disabled={safeIdx === 0}
                   onClick={() => setActiveQuestionIdx((prev) => Math.max(0, prev - 1))}
-                  className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-30 text-sm font-medium text-slate-200 transition-colors flex items-center gap-1.5 min-h-[42px]"
+                  className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-30 text-sm font-medium text-slate-200 transition-colors flex items-center gap-1.5 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Prev</span>
@@ -674,13 +701,14 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                 </span>
 
                 <button
+                  type="button"
                   disabled={safeIdx >= currentChapterQuestions.length - 1}
                   onClick={() =>
                     setActiveQuestionIdx((prev) =>
                       Math.min(currentChapterQuestions.length - 1, prev + 1)
                     )
                   }
-                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-30 text-xs sm:text-sm font-semibold text-white transition-colors flex items-center gap-1.5 min-h-[42px]"
+                  className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-30 text-xs sm:text-sm font-semibold text-white transition-colors flex items-center gap-1.5 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 >
                   <span>Next Question</span>
                   <ChevronRight className="w-4 h-4" />
@@ -705,8 +733,9 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                 <h3 className="text-lg font-bold text-white">Chapter Assessment Scorecard</h3>
               </div>
               <button
+                type="button"
                 onClick={() => setIsReportOpen(false)}
-                className="text-slate-400 hover:text-white text-xs font-mono p-1"
+                className="text-slate-400 hover:text-white text-xs font-mono px-3 min-h-[44px] min-w-[44px] rounded-lg flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 Close ✕
               </button>

@@ -88,6 +88,11 @@ html, body {
   }
 }
 
+/* Keep focused notebook lines well above the sticky bottom math dock when open */
+body[data-math-dock-open="true"] * {
+  scroll-margin-bottom: 320px;
+}
+
 /* ==========================================================================
    Physical Paper Print Stylesheet (@media print)
    Optimized for high-yield study sheets, exam derivations, and formula sheets

@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { MathView, FormattedContent } from "./LaTeXRenderer";
 import { MobileLaTeXInput, renderLatexWithCursor } from "./MobileLaTeXInput";
 import {
-  formatToCleanLatex,
   parseScientificInput,
   evaluateNotebookStepLocally,
 } from "../lib/physicsEvaluator";
@@ -97,6 +96,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
   // null when sticky keypad dock is closed; index of focused notebook line when open
   const [focusedLineIdx, setFocusedLineIdx] = useState<number | null>(null);
   const [cursorMap, setCursorMap] = useState<Record<number, number>>({ 0: 0 });
+  const lineRefs = useRef<Record<number, HTMLDivElement | null>>({});
 
   // AI states
   const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
@@ -114,6 +114,17 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
     setInlineHintText(null);
     setIsEasyStepsOpen(false);
   }, [problemId]);
+
+  useEffect(() => {
+    if (focusedLineIdx === null) return;
+    const timer = window.setTimeout(() => {
+      lineRefs.current[focusedLineIdx]?.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [focusedLineIdx]);
 
   // Extract the best numerical line (or last non-empty line) to sync with parent finalLatex
   const syncWithParent = (updatedLines: string[], aiResult?: AIStepAnalysisResult) => {
@@ -265,7 +276,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
   const activeCursor = cursorMap[activeIdx] ?? activeValue.length;
 
   return (
-    <div className={`space-y-3 ${focusedLineIdx !== null ? "pb-56" : ""}`}>
+    <div className={`space-y-3 ${focusedLineIdx !== null ? "pb-80 sm:pb-72" : ""}`}>
       {/* Sleek Flat Toolbar: Title + Instant Status + Quick Actions */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
         <div className="flex items-center gap-2">
@@ -294,11 +305,11 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
           )}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5">
           <button
             type="button"
             onClick={handleInsertFormula}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-indigo-200 transition-colors min-h-[36px] flex items-center gap-1"
+            className="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-indigo-200 transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <Wand2 className="w-3.5 h-3.5 text-cyan-400" />
             <span>Formula</span>
@@ -307,7 +318,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
             type="button"
             onClick={handleAskSocraticHint}
             disabled={isLoadingHint}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-amber-200 transition-colors min-h-[36px] flex items-center gap-1"
+            className="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-amber-200 transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             {isLoadingHint ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin text-amber-400" />
@@ -319,7 +330,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
           <button
             type="button"
             onClick={() => setIsEasyStepsOpen(!isEasyStepsOpen)}
-            className="px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-300 hover:text-white transition-colors min-h-[36px] flex items-center gap-1"
+            className="px-3 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-medium text-slate-300 hover:text-white transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
             <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
             <span>{isEasyStepsOpen ? "Hide Steps" : "Solution"}</span>
@@ -330,14 +341,15 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
       {/* Compact 1-Line Socratic Hint Banner (Only when requested) */}
       {inlineHintText && (
         <div className="py-2 px-3 rounded-lg bg-amber-950/30 border border-amber-500/40 flex items-start justify-between gap-2 text-xs sm:text-sm text-amber-100">
-          <div className="leading-relaxed">
+          <div className="leading-relaxed py-1.5">
             <strong className="font-mono text-amber-300 mr-1.5">Hint:</strong>
             <FormattedContent content={inlineHintText} />
           </div>
           <button
             type="button"
             onClick={() => setInlineHintText(null)}
-            className="text-xs font-mono text-slate-400 hover:text-white shrink-0"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-xs font-mono text-slate-400 hover:text-white shrink-0 rounded-lg active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            aria-label="Dismiss hint"
           >
             ✕
           </button>
@@ -356,8 +368,11 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
           return (
             <div
               key={idx}
+              ref={(el) => {
+                lineRefs.current[idx] = el;
+              }}
               onClick={() => handleFocusLine(idx)}
-              className={`py-2.5 px-2 sm:px-3 transition-colors cursor-text ${
+              className={`min-h-[48px] py-2.5 px-2 sm:px-3 transition-colors cursor-text ${
                 isFocused ? "bg-indigo-950/25" : "hover:bg-slate-900/40"
               }`}
             >
@@ -429,10 +444,11 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
                         e.stopPropagation();
                         handleRemoveLine(idx);
                       }}
-                      className="p-1 text-slate-500 hover:text-rose-400 transition-colors"
+                      className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-500 hover:text-rose-400 transition-colors rounded-lg active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                       title="Delete line"
+                      aria-label={`Delete line ${idx + 1}`}
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      <Trash2 className="w-4 h-4" />
                     </button>
                   )}
                 </div>
@@ -460,7 +476,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
       </div>
 
       {/* Notebook Footer Controls: + New Line & On-Demand AI Step Check */}
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <button
             type="button"
@@ -471,9 +487,9 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
               setFocusedLineIdx(newIdx);
               setCursorMap((prev) => ({ ...prev, [newIdx]: 0 }));
             }}
-            className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-cyan-300 transition-colors min-h-[38px] flex items-center gap-1"
+            className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-cyan-300 transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
-            <Plus className="w-3.5 h-3.5" />
+            <Plus className="w-4 h-4" />
             <span>New Line</span>
           </button>
 
@@ -481,9 +497,9 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
             <button
               type="button"
               onClick={() => handleFocusLine(lines.length - 1)}
-              className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-300 transition-colors min-h-[38px] flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-300 transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              <Keyboard className="w-3.5 h-3.5 text-indigo-400" />
+              <Keyboard className="w-4 h-4 text-indigo-400" />
               <span>Open Math Keypad</span>
             </button>
           )}
@@ -493,16 +509,16 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
           type="button"
           onClick={handleVerifyDerivationFlow}
           disabled={isAnalyzing}
-          className="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-xs font-semibold text-white transition-colors min-h-[38px] flex items-center gap-1.5"
+          className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-60 text-xs font-semibold text-white transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
         >
           {isAnalyzing ? (
             <>
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <Loader2 className="w-4 h-4 animate-spin" />
               <span>Checking Steps...</span>
             </>
           ) : (
             <>
-              <Sparkles className="w-3.5 h-3.5" />
+              <Sparkles className="w-4 h-4" />
               <span>AI Check Steps</span>
             </>
           )}
@@ -547,7 +563,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
             <button
               type="button"
               onClick={() => setIsEasyStepsOpen(false)}
-              className="text-xs font-mono text-slate-400 hover:text-white"
+              className="min-h-[44px] px-3 text-xs font-mono text-slate-400 hover:text-white rounded-lg flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               Close ✕
             </button>
@@ -555,7 +571,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
           <div className="divide-y divide-slate-800/70 border-y border-slate-800">
             {officialSteps.map((s, idx) => (
               <div key={idx} className="py-2.5 px-1 space-y-1">
-                <div className="flex items-center justify-between text-xs">
+                <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-slate-200">
                     {idx + 1}. {s.step}
                   </span>
@@ -565,7 +581,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
                       const target = focusedLineIdx ?? lines.length - 1;
                       handleLineChange(target, s.latex);
                     }}
-                    className="text-xs font-mono text-cyan-400 hover:underline"
+                    className="min-h-[44px] px-2.5 text-xs font-mono text-cyan-400 hover:underline rounded-lg flex items-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 shrink-0"
                   >
                     Copy to line
                   </button>

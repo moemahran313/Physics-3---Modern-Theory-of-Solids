@@ -138,23 +138,26 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
 
           <div className="flex flex-wrap items-center gap-2 pt-1 md:pt-0 shrink-0">
             <button
+              type="button"
               onClick={() => window.print()}
               title="Print Sheet / Export to PDF"
-              className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 transition-colors min-h-[44px] flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print / PDF</span>
             </button>
             <button
+              type="button"
               onClick={onOpenConstants}
-              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 transition-colors min-h-[44px] text-center"
+              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 transition-colors min-h-[44px] text-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               Constants
             </button>
             {onOpenChapterExam && (
               <button
+                type="button"
                 onClick={() => onOpenChapterExam(`ch${sheet.number}` as ChapterId)}
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors min-h-[44px] flex items-center justify-center gap-1.5"
+                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors min-h-[44px] flex items-center justify-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 title={`Launch Chapter ${sheet.number} Examination & Assessment`}
               >
                 <ShieldCheck className="w-4 h-4 text-cyan-300" />
@@ -163,8 +166,9 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
             )}
             {onOpenExamTrainer && (
               <button
+                type="button"
                 onClick={onOpenExamTrainer}
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition-colors min-h-[44px] text-center"
+                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition-colors min-h-[44px] text-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 Mocks
               </button>
@@ -175,10 +179,11 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
         {/* Filter & Search Toolbar */}
         <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3">
           {/* Segmented Section Tabs */}
-          <div className="flex items-center p-1 rounded-xl bg-slate-950/80 border border-slate-800/80 w-full sm:w-auto overflow-x-auto scrollbar-none">
+          <div className="flex items-center p-1 rounded-xl bg-slate-950/80 border border-slate-800/80 w-full sm:w-auto overflow-x-auto scrollbar-none gap-1">
             <button
+              type="button"
               onClick={() => setActiveSection("all")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[36px] ${
+              className={`flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeSection === "all" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
@@ -186,8 +191,9 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
               <span className="hidden sm:inline tabular-nums">Full Masterclass ({totalCount})</span>
             </button>
             <button
+              type="button"
               onClick={() => setActiveSection("theory")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[36px] ${
+              className={`flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeSection === "theory" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
@@ -195,8 +201,9 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
               <span className="hidden sm:inline tabular-nums">Part (I): Theory &amp; Proofs ({sheet.theoryParts.length})</span>
             </button>
             <button
+              type="button"
               onClick={() => setActiveSection("problems")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[36px] ${
+              className={`flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeSection === "problems" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
@@ -204,8 +211,9 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
               <span className="hidden sm:inline tabular-nums">Part (II): Problems ({sheet.solvedProblems.length})</span>
             </button>
             <button
+              type="button"
               onClick={() => setActiveSection("exam")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors min-h-[36px] flex items-center justify-center gap-1.5 ${
+              className={`flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors min-h-[44px] flex items-center justify-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeSection === "exam" ? "bg-cyan-600 text-white" : "text-cyan-400 hover:text-cyan-200"
               }`}
             >
@@ -268,8 +276,9 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
                 </p>
               </div>
               <button
+                type="button"
                 onClick={() => onOpenChapterExam(`ch${sheet.number}` as ChapterId)}
-                className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition-colors shrink-0 flex items-center justify-center gap-2 min-h-[44px]"
+                className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition-colors shrink-0 flex items-center justify-center gap-2 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 <span>Launch Sheet {sheet.number} Exam</span>
                 <ChevronRight className="w-4 h-4" />
@@ -277,10 +286,10 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
             </div>
           )}
 
-          <div className="flex items-center justify-between pb-1.5 border-b border-slate-800/80">
+          <div className="flex items-center justify-between pb-1.5 border-b border-slate-800/80 gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <FileCheck2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight truncate">
+              <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
                 Part (II): Solved Numerical Problems
               </h2>
             </div>
@@ -349,12 +358,13 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
             {item.title}
           </h3>
           <button
+            type="button"
             onClick={() => onCopy(item.statement, item.id)}
-            className="p-2 rounded-lg bg-slate-950/80 text-slate-400 hover:text-slate-200 border border-slate-800/80 transition-colors shrink-0 min-h-[38px] min-w-[38px] flex items-center justify-center"
+            className="p-2 rounded-lg bg-slate-950/80 text-slate-400 hover:text-slate-200 border border-slate-800/80 transition-colors shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             title="Copy statement"
             aria-label="Copy statement"
           >
-            {copiedId === item.id ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+            {copiedId === item.id ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
           </button>
         </div>
 
@@ -368,8 +378,9 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
           <div className="pt-3 border-t border-slate-800/70 space-y-2 min-w-0">
             <div className="flex items-center justify-between gap-2">
               <button
+                type="button"
                 onClick={() => setIsDerivationOpen(!isDerivationOpen)}
-                className="flex items-center gap-2 text-left group min-h-[34px]"
+                className="flex items-center gap-2 text-left group min-h-[44px] py-1 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg"
                 aria-expanded={isDerivationOpen}
               >
                 <Sparkles className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
@@ -377,21 +388,22 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
                   Official Proof &amp; Derivation
                 </span>
                 {isDerivationOpen ? (
-                  <ChevronUp className="w-3.5 h-3.5 text-indigo-400" />
+                  <ChevronUp className="w-4 h-4 text-indigo-400" />
                 ) : (
-                  <ChevronDown className="w-3.5 h-3.5 text-indigo-400" />
+                  <ChevronDown className="w-4 h-4 text-indigo-400" />
                 )}
               </button>
               <button
+                type="button"
                 onClick={() => onCopy(item.proofOrDerivation!, `${item.id}-proof`)}
-                className="p-1.5 rounded-md text-slate-400 hover:text-indigo-200 hover:bg-slate-800 transition-colors shrink-0"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-slate-400 hover:text-indigo-200 hover:bg-slate-800 transition-colors shrink-0 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 title="Copy official derivation LaTeX"
                 aria-label="Copy derivation"
               >
                 {copiedId === `${item.id}-proof` ? (
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
+                  <Check className="w-4 h-4 text-emerald-400" />
                 ) : (
-                  <Copy className="w-3.5 h-3.5" />
+                  <Copy className="w-4 h-4" />
                 )}
               </button>
             </div>
@@ -465,26 +477,30 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           : "sm:border-slate-800/80"
       }`}
     >
-      {/* Problem Header (Tap to toggle) */}
-      <div
+      {/* Problem Header (Accessible full-row tap button) */}
+      <button
+        type="button"
         onClick={onToggle}
-        className="py-3.5 sm:p-4 cursor-pointer hover:bg-slate-900/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 select-none"
+        aria-expanded={isExpanded}
+        className="w-full text-left py-3.5 sm:p-4 min-h-[44px] cursor-pointer hover:bg-slate-900/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 select-none active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
       >
-        <div className="flex items-start sm:items-center gap-3 min-w-0">
+        <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
           <span className="font-mono text-sm sm:text-base font-bold tabular-nums text-cyan-400 shrink-0 mt-0.5 sm:mt-0">
             #{problem.problemNumber}
           </span>
-          <div className="min-w-0">
-            <h3 className="text-sm sm:text-base font-semibold text-white leading-snug">
+          <div className="min-w-0 flex-1">
+            <h3 className="text-sm sm:text-base font-semibold text-white leading-snug line-clamp-2">
               {problem.title}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-400 line-clamp-1 mt-0.5">
-              {problem.statement}
-            </p>
+            {!isExpanded && (
+              <div className="text-xs sm:text-sm text-slate-400 line-clamp-2 sm:line-clamp-1 mt-1 leading-relaxed">
+                <FormattedContent content={problem.statement} className="space-y-0 [&>p]:my-0 [&>p]:text-xs [&>p]:sm:text-sm [&>p]:text-slate-400 [&>p]:leading-relaxed" />
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 pt-1.5 sm:pt-0">
+        <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 pt-1 sm:pt-0 pl-8 sm:pl-0">
           {stepScore !== null && (
             <span className="text-xs font-mono font-bold tabular-nums px-2 py-0.5 rounded bg-indigo-950 text-cyan-300 border border-indigo-500/50">
               {stepScore}% Credit
@@ -493,14 +509,14 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           <span className="text-xs font-mono tabular-nums text-slate-400">
             {problem.officialSolution.calculationSteps.length} Steps
           </span>
-          <button
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-            aria-label={isExpanded ? "Collapse problem" : "Expand problem"}
+          <span
+            aria-hidden="true"
+            className="min-h-[36px] min-w-[36px] rounded-lg text-slate-400 flex items-center justify-center"
           >
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-          </button>
+          </span>
         </div>
-      </div>
+      </button>
 
       {/* Solution & Step Practice Body */}
       <div
@@ -535,15 +551,15 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
         </div>
 
         {/* Clean Segmented Switcher */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex p-1 rounded-lg bg-slate-950/80 border border-slate-800/80">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="inline-flex p-1 rounded-lg bg-slate-950/80 border border-slate-800/80 gap-1">
             <button
               type="button"
               onClick={() => {
                 setShowSolutionSteps(true);
                 setShowPracticePad(false);
               }}
-              className={`px-3 py-1.5 rounded-md text-xs font-medium transition-colors min-h-[34px] ${
+              className={`px-3 py-2 rounded-md text-xs font-medium transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 showSolutionSteps && !showPracticePad
                   ? "bg-slate-800 text-white"
                   : "text-slate-400 hover:text-slate-200"
@@ -557,7 +573,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
                 setShowPracticePad(true);
                 setShowSolutionSteps(false);
               }}
-              className={`px-3 py-1.5 rounded-md text-xs font-semibold transition-colors min-h-[34px] flex items-center gap-1.5 ${
+              className={`px-3 py-2 rounded-md text-xs font-semibold transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 showPracticePad
                   ? "bg-indigo-600 text-white"
                   : "text-cyan-300 hover:text-white"
@@ -570,6 +586,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
 
           {showSolutionSteps && (
             <button
+              type="button"
               onClick={(e) => {
                 e.stopPropagation();
                 onCopy(
@@ -579,7 +596,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
                   problem.id
                 );
               }}
-              className="flex items-center gap-1 text-xs text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800/80 min-h-[34px]"
+              className="flex items-center gap-1.5 text-xs text-slate-400 hover:text-white px-3 py-2 rounded-lg bg-slate-950/80 border border-slate-800/80 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               {copiedId === problem.id ? (
                 <Check className="w-3.5 h-3.5 text-emerald-400" />

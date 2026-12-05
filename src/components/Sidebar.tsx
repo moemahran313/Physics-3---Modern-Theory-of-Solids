@@ -97,17 +97,20 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
           {/* Desktop Collapse Toggle */}
           <button
+            type="button"
             onClick={onToggleCollapse}
-            className="hidden md:flex p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/70 transition-colors"
+            className="hidden md:flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/70 transition-colors active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
           </button>
 
           {/* Mobile Close Button */}
           <button
+            type="button"
             onClick={onCloseMobile}
-            className="flex md:hidden p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="flex md:hidden min-h-[44px] min-w-[44px] items-center justify-center rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             aria-label="Close navigation drawer"
           >
             <X className="w-5 h-5" />
@@ -268,7 +271,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               href="https://discord.gg/p6hkRbzFTn"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs transition-colors min-h-[44px]"
+              className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <span className="font-medium">Join Study Discord</span>
               <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
@@ -284,14 +287,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={() => handleItemClick("prompts")}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs transition-colors ${
+                className={`inline-flex items-center justify-center gap-1 px-2.5 min-h-[44px] min-w-[44px] rounded-md text-xs transition-colors active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                   currentTab === "prompts"
                     ? "bg-cyan-500/20 text-cyan-300"
                     : "text-slate-500 hover:text-slate-300 hover:bg-slate-900"
                 }`}
                 title="Developer Prompt Studio"
               >
-                <Code2 className="w-3 h-3" />
+                <Code2 className="w-3.5 h-3.5" />
                 <span>v2.5</span>
               </button>
             </div>
@@ -300,7 +303,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={() => handleItemClick("prompts")}
-                className="text-xs font-mono text-slate-400 hover:text-cyan-300 p-1"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-xs font-mono text-slate-400 hover:text-cyan-300 hover:bg-slate-900 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 title="Developer Prompt Studio (v2.5)"
               >
                 v2.5
@@ -334,9 +337,10 @@ const SidebarItem: React.FC<SidebarItemProps> = ({
 }) => {
   return (
     <button
+      type="button"
       onClick={onClick}
       title={label}
-      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all min-h-[44px] ${
+      className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
         active
           ? "bg-slate-900 text-white border border-slate-700/80 shadow-sm"
           : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 active:bg-slate-800"
