@@ -43,29 +43,29 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
       {variant === "header" && (
         <button
           onClick={handleInstallClick}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-semibold shadow-md shadow-indigo-600/30 transition-all active:scale-95 min-h-[38px] ${className}`}
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-sm transition-all active:scale-95 min-h-[38px] ${className}`}
           title="Install Physics 3 RefLib App on your device"
         >
           <Smartphone className="w-3.5 h-3.5" />
-          <span className="hidden xs:inline sm:inline">Install App</span>
-          <span className="xs:hidden sm:hidden">Install</span>
+          <span className="hidden sm:inline">Install App</span>
+          <span className="sm:hidden">Install</span>
         </button>
       )}
 
       {variant === "sidebar" && (
-        <div className={`p-3 rounded-2xl bg-gradient-to-br from-indigo-950/60 to-slate-900 border border-indigo-500/30 space-y-2 ${className}`}>
+        <div className={`p-3 rounded-xl bg-slate-900/70 border border-slate-800/80 space-y-2.5 ${className}`}>
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-indigo-600/30 text-indigo-300 flex items-center justify-center">
+            <div className="w-7 h-7 rounded-lg bg-indigo-600/20 text-indigo-300 flex items-center justify-center">
               <Download className="w-3.5 h-3.5" />
             </div>
             <div>
               <h4 className="text-xs font-bold text-white leading-tight">Install PWA</h4>
-              <p className="text-[10px] text-slate-400">Offline & Fast Access</p>
+              <p className="text-xs text-slate-400">Offline &amp; Fast Access</p>
             </div>
           </div>
           <button
             onClick={handleInstallClick}
-            className="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-all active:scale-95 flex items-center justify-center gap-1.5 min-h-[36px]"
+            className="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-all active:scale-95 flex items-center justify-center gap-1.5 min-h-[38px]"
           >
             <span>{isIOS ? "How to Install (iOS)" : "Install to Home Screen"}</span>
           </button>
@@ -91,7 +91,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
       {/* iOS Installation Instruction Modal */}
       {showIOSGuide && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
           <div className="relative w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <div className="flex items-center gap-2">
@@ -100,7 +100,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-white">Install on iPhone / iPad</h3>
-                  <p className="text-[11px] text-slate-400">Save to Home Screen</p>
+                  <p className="text-xs text-slate-400">Save to Home Screen</p>
                 </div>
               </div>
               <button
@@ -155,7 +155,7 @@ export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({
 
       {/* Feedback toast if installed */}
       {justInstalled && (
-        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-xl flex items-center gap-2 animate-in fade-in">
+        <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-xl flex items-center gap-2">
           <CheckCircle className="w-4 h-4" />
           <span>App successfully installed!</span>
         </div>

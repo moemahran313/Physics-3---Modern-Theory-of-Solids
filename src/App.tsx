@@ -247,12 +247,12 @@ export function App() {
   const isSheetTab = currentTab.startsWith("sheet-");
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500/30 selection:text-indigo-200 overflow-x-hidden">
+    <div className="h-dvh bg-slate-950 text-slate-100 flex flex-col font-sans selection:bg-indigo-500/30 selection:text-indigo-200 overflow-hidden">
       {/* Offline Status Indicator */}
       <OfflineIndicator />
 
       {/* App Shell with Left Sidebar & Main Workspace */}
-      <div className="flex flex-1 min-h-screen overflow-hidden">
+      <div className="flex flex-1 min-h-0 overflow-hidden">
         {/* Sleek RefLib Left Sidebar (Slide-over drawer on mobile, collapsible on desktop) */}
         <Sidebar
           currentTab={currentTab}
@@ -268,10 +268,10 @@ export function App() {
           }}
         />
 
-        {/* Right Main Column */}
+        {/* Right Main Column (single scroll container for reliable sticky header) */}
         <div
           ref={scrollContainerRef}
-          className="flex-1 flex flex-col min-w-0 overflow-y-auto"
+          className="flex-1 flex flex-col min-w-0 h-full overflow-y-auto overflow-x-hidden"
         >
           {/* Header with Global Instant Search & Quick Tools */}
           <Header
@@ -292,7 +292,7 @@ export function App() {
           />
 
           {/* Main Content Workspace */}
-          <main className="main-workspace-container relative flex-1 px-2 py-2.5 sm:p-6 max-w-7xl w-full mx-auto pb-24 md:pb-8">
+          <main className="relative flex-1 min-w-0 px-3 py-3 sm:px-6 sm:py-6 lg:px-8 max-w-7xl w-full mx-auto pb-6 md:pb-8">
             {/* Quick 1-tap sheet switcher */}
             {isSheetTab && (
               <SheetQuickSwitcher
@@ -432,12 +432,11 @@ export function App() {
           </main>
 
           {/* Footer */}
-          <footer className="bg-slate-950/80 border-t border-slate-900 py-3 px-4 sm:px-6 text-xs text-slate-400 font-mono flex flex-col sm:flex-row items-center justify-between gap-2 mb-16 md:mb-0">
-            <div className="flex items-center gap-2 text-center sm:text-left">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
-              <span className="truncate">Physics 3 RefLib • Modern Academy</span>
-            </div>
-            <div className="flex items-center gap-3 text-xs text-slate-400">
+          <footer className="bg-slate-950/90 border-t border-slate-900 pt-3 pb-[calc(5.25rem+env(safe-area-inset-bottom))] md:py-3 px-4 sm:px-6 text-xs text-slate-400 font-mono flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span className="truncate text-center sm:text-left">
+              Physics 3 RefLib • Modern Academy
+            </span>
+            <div className="flex items-center gap-3 text-xs text-slate-400 tabular-nums">
               <span>ELCn114</span>
               <span>Lectures 1–10</span>
               <span>@mhdmahran</span>

@@ -338,12 +338,9 @@ export const LaTeXPlayground: React.FC<{
   return (
     <div className={`p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 ${className}`}>
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
-          <span className="text-sm font-mono font-semibold text-slate-100">
-            Interactive LaTeX Scratchpad
-          </span>
-        </div>
+        <span className="text-sm font-mono font-semibold text-slate-100">
+          Interactive LaTeX Scratchpad
+        </span>
         <div className="flex items-center gap-2">
           <button
             type="button"

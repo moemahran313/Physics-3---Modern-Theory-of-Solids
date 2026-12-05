@@ -225,7 +225,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
     <div
       className={
         docked
-          ? "fixed bottom-0 inset-x-0 z-50 bg-slate-950/98 backdrop-blur-xl border-t border-cyan-500/40 shadow-[0_-12px_36px_rgba(0,0,0,0.75)] px-2 pt-1.5 pb-2.5 sm:px-4 select-none"
+          ? "fixed bottom-0 inset-x-0 z-50 bg-slate-950/95 backdrop-blur-xl border-t border-cyan-500/40 shadow-[0_-12px_36px_rgba(0,0,0,0.75)] px-2 pt-1.5 pb-2.5 sm:px-4 select-none"
           : "rounded-xl bg-slate-950 border border-slate-800 p-2.5 sm:p-3 space-y-2 select-none"
       }
     >
@@ -300,7 +300,7 @@ export const MobileLaTeXInput: React.FC<MobileLaTeXInputProps> = ({
                 title="Add or move to next step line"
               >
                 <CornerDownLeft className="w-3.5 h-3.5" />
-                <span className="hidden xs:inline">Next</span>
+                <span className="hidden sm:inline">Next</span>
               </button>
             )}
             <button

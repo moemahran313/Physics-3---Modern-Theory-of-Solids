@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { CRAMMING_MOCK_EXAMS } from "../lib/reflibData";
 import { MathView, FormattedContent } from "./LaTeXRenderer";
 import { useLocalStorage } from "../hooks/useLocalStorage";
@@ -30,6 +30,7 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
     points: number;
   }>>("cramming_evaluatedAnswers", {});
   const [revealedSolutions, setRevealedSolutions, resetRevealedSolutions] = useLocalStorage<Record<string, boolean>>("cramming_revealedSolutions", {});
+  const [confirmReset, setConfirmReset] = useState(false);
 
   const currentExam = CRAMMING_MOCK_EXAMS.find(e => e.id === selectedExamId) || CRAMMING_MOCK_EXAMS[0];
   const safeQuestionIdx = Math.min(Math.max(0, currentQuestionIdx), currentExam.questions.length - 1);
@@ -38,12 +39,15 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
   const currentInputValue = userInputs[currentQuestion.id] || "";
 
   const handleResetCurrentExamProgress = () => {
-    if (window.confirm("Reset all entered answers and scores for the current exam session?")) {
-      resetUserInputs();
-      resetEvaluatedAnswers();
-      resetRevealedSolutions();
-      setCurrentQuestionIdx(0);
+    if (!confirmReset) {
+      setConfirmReset(true);
+      return;
     }
+    resetUserInputs();
+    resetEvaluatedAnswers();
+    resetRevealedSolutions();
+    setCurrentQuestionIdx(0);
+    setConfirmReset(false);
   };
 
   const handleKeypadInsert = (symbol: string) => {
@@ -119,13 +123,13 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Top Banner: Cramming Arena Status */}
-      <div className="p-4 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
-        <div className="space-y-1.5">
+      {/* Top Header: Cramming Arena Status */}
+      <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+        <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
-            <span className="text-rose-400 font-semibold">Cramming Arena</span>
+            <span className="text-rose-400 font-semibold">Mock Exams</span>
             <span aria-hidden="true" className="text-slate-600">·</span>
-            <span>10 Mock Examinations</span>
+            <span>10 Practice Papers</span>
             <span aria-hidden="true" className="text-slate-600">·</span>
             <span>ELCn114 Modern Academy</span>
           </div>
@@ -137,8 +141,8 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
           </p>
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 md:pt-0">
-          <div className="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-center">
+        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2.5 pt-1 md:pt-0 shrink-0">
+          <div className="px-4 py-2 rounded-xl bg-slate-950/80 border border-slate-800/80 text-center">
             <span className="text-xs text-slate-400 uppercase font-mono block">Score</span>
             <span className="text-sm sm:text-base font-bold font-mono text-emerald-400 tabular-nums">
               {totalPoints} / {maxPoints} Pts
@@ -146,18 +150,35 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
           </div>
           <button
             onClick={onOpenConstants}
-            className="px-3.5 py-2 sm:py-2.5 rounded-xl bg-slate-800 hover:bg-slate-750 border border-slate-700 text-xs font-medium text-slate-200 transition-colors min-h-[44px]"
+            className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 transition-colors min-h-[44px]"
           >
             Constants Sheet
           </button>
-          <button
-            onClick={handleResetCurrentExamProgress}
-            title="Reset answers for current session"
-            className="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-850 hover:bg-rose-950/40 border border-slate-800 hover:border-rose-800/60 text-xs font-medium text-slate-400 hover:text-rose-300 transition-colors min-h-[44px] flex items-center gap-1.5"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Reset Progress</span>
-          </button>
+          {confirmReset ? (
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={handleResetCurrentExamProgress}
+                className="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold min-h-[44px]"
+              >
+                Confirm Reset
+              </button>
+              <button
+                onClick={() => setConfirmReset(false)}
+                className="px-2.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs text-slate-300 min-h-[44px]"
+              >
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <button
+              onClick={handleResetCurrentExamProgress}
+              title="Reset answers for current session"
+              className="px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-950/50 border border-slate-800 hover:border-rose-800/60 text-xs font-medium text-slate-300 hover:text-rose-300 transition-colors min-h-[44px] flex items-center gap-1.5"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              <span>Reset</span>
+            </button>
+          )}
         </div>
       </div>
 
@@ -185,10 +206,10 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
       {/* Main Examination Workspace */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
         {/* Left 7 cols: Question & Solution Review */}
-        <div className="lg:col-span-7 space-y-4">
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 shadow-lg">
+        <div className="lg:col-span-7 min-w-0 space-y-4">
+          <div className="sm:p-5 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 space-y-4 min-w-0">
             {/* Question Header */}
-            <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
+            <div className="flex items-center justify-between border-b border-slate-800/70 pb-3">
               <div className="flex items-center gap-2.5">
                 <span className="font-mono font-bold tabular-nums text-base text-rose-400">
                   Q{currentQuestion.questionNumber}
@@ -204,13 +225,13 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
             </div>
 
             {/* Prompt Statement */}
-            <div className="text-[15px] sm:text-base text-slate-100 leading-[1.65] font-sans overflow-x-auto">
+            <div className="text-[15px] sm:text-base text-slate-100 leading-[1.65] font-sans overflow-x-auto min-w-0">
               <FormattedContent content={currentQuestion.prompt} />
             </div>
 
             {/* Evaluation Result Feedback Banner */}
             {evaluatedAnswers[currentQuestion.id] && (
-              <div className={`p-3.5 rounded-xl border flex items-start gap-3 transition-all ${
+              <div className={`p-3.5 rounded-xl border flex items-start gap-3 transition-colors ${
                 evaluatedAnswers[currentQuestion.id].status === "perfect"
                   ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-300"
                   : evaluatedAnswers[currentQuestion.id].status === "warning"
@@ -222,7 +243,7 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
                 ) : (
                   <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 )}
-                <div className="space-y-1 text-sm leading-relaxed">
+                <div className="space-y-1 text-sm leading-relaxed min-w-0">
                   <div className="font-semibold">
                     {evaluatedAnswers[currentQuestion.id].feedback}
                   </div>
@@ -236,13 +257,13 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
             )}
 
             {/* Official Solution Disclosure Button & Nav */}
-            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-800/60">
+            <div className="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-slate-800/70">
               <button
                 onClick={() => setRevealedSolutions(prev => ({
                   ...prev,
                   [currentQuestion.id]: !prev[currentQuestion.id]
                 }))}
-                className="flex items-center gap-1.5 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors py-1 min-h-[36px]"
+                className="flex items-center gap-1.5 text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors py-1 min-h-[38px]"
               >
                 <HelpCircle className="w-4 h-4 shrink-0" />
                 <span>
@@ -270,22 +291,22 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
               </div>
             </div>
 
-            {/* Revealed Official Derivation & Steps */}
+            {/* Revealed Official Derivation & Steps (Flat hairline list) */}
             {revealedSolutions[currentQuestion.id] && (
-              <div className="p-3.5 sm:p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 pt-3 text-sm">
+              <div className="pt-3 border-t border-slate-800/70 space-y-3 text-sm min-w-0">
                 <span className="text-xs font-bold text-indigo-400 uppercase font-mono block">
-                  Official Solution Reference:
+                  Official Solution Reference
                 </span>
-                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 overflow-x-auto max-w-full">
+                <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/60 overflow-x-auto max-w-full">
                   <MathView math={currentQuestion.answerLatex} displayMode={true} />
                 </div>
                 <div className="text-sm text-slate-200 leading-relaxed">
                   <FormattedContent content={currentQuestion.explanation} />
                 </div>
-                <div className="space-y-2 pt-1">
+                <div className="divide-y divide-slate-800/60 border-t border-slate-800/60">
                   {currentQuestion.steps.map((st, i) => (
-                    <div key={i} className="p-3 rounded-lg bg-slate-900/50 border border-slate-800/60 space-y-1">
-                      <span className="text-slate-300 block text-xs font-mono">{st.step}:</span>
+                    <div key={i} className="py-2.5 space-y-1 min-w-0">
+                      <span className="text-slate-300 block text-xs font-mono tabular-nums">{i + 1}. {st.step}</span>
                       <div className="overflow-x-auto max-w-full">
                         <MathView math={st.latex} displayMode={true} />
                       </div>
@@ -298,9 +319,9 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
         </div>
 
         {/* Right 5 cols: Custom Math/Constants Keypad & Numerical Entry */}
-        <div className="lg:col-span-5 space-y-4">
-          <div className="p-4 sm:p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 shadow-lg">
-            <div className="flex items-center justify-between border-b border-slate-800/80 pb-2.5">
+        <div className="lg:col-span-5 min-w-0 space-y-4">
+          <div className="p-4 sm:p-5 rounded-2xl bg-slate-900/70 border border-slate-800/80 space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-800/70 pb-2.5">
               <div className="flex items-center gap-2">
                 <Calculator className="w-4 h-4 text-cyan-400" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 font-mono">
@@ -365,10 +386,10 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
             {/* Grade Button */}
             <button
               onClick={handleEvaluateAnswer}
-              className="w-full py-3.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 active:scale-98 text-white font-bold text-xs uppercase tracking-wider shadow-lg shadow-rose-600/30 transition-all flex items-center justify-center gap-2 min-h-[48px]"
+              className="w-full py-3.5 rounded-xl bg-rose-600 hover:bg-rose-500 active:scale-[0.98] text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 min-h-[48px]"
             >
               <Award className="w-4 h-4" />
-              <span>Submit & Grade Answer</span>
+              <span>Submit &amp; Grade Answer</span>
             </button>
           </div>
         </div>
@@ -389,7 +410,7 @@ const KeypadButton: React.FC<KeypadButtonProps> = ({ symbol, onClick, title, cla
     type="button"
     onClick={onClick}
     title={title}
-    className={`min-h-[44px] h-11 rounded-xl bg-slate-950 hover:bg-slate-850 active:bg-slate-800 border border-slate-800 text-slate-200 font-mono text-center transition-all active:scale-95 flex items-center justify-center font-semibold ${className || ""}`}
+    className={`min-h-[44px] h-11 rounded-xl bg-slate-950/80 hover:bg-slate-800 active:bg-slate-800 border border-slate-800/80 text-slate-200 font-mono text-center transition-all active:scale-95 flex items-center justify-center font-semibold ${className || ""}`}
   >
     {symbol}
   </button>

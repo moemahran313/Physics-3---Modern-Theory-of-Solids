@@ -80,7 +80,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <span className="font-bold text-sm tracking-tight text-white block truncate">
                   Physics 3 RefLib
                 </span>
-                <span className="text-[10px] text-slate-400 font-mono block truncate">
+                <span className="text-xs text-slate-400 font-mono block truncate">
                   ELCn114 Modern Academy
                 </span>
               </div>
@@ -115,7 +115,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         {/* Nav List */}
-        <div className="flex-1 overflow-y-auto px-2 py-3 space-y-5 scrollbar-thin scrollbar-thumb-slate-800">
+        <div className="flex-1 overflow-y-auto px-2 py-3 space-y-5">
           {/* Category 1: Tutorial Sheets */}
           <div>
             {(!collapsed || isMobileOpen) && (
@@ -279,12 +279,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div className="px-2 pt-1 flex items-center justify-between text-xs text-slate-400 font-mono">
               <div>
                 <span className="text-slate-300 block font-sans font-medium text-xs">RefLib by Mahran</span>
-                <span className="text-slate-500 text-[11px]">ELCn114 Modern Academy</span>
+                <span className="text-slate-500 text-xs">ELCn114 Modern Academy</span>
               </div>
               <button
                 type="button"
                 onClick={() => handleItemClick("prompts")}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] transition-colors ${
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-xs transition-colors ${
                   currentTab === "prompts"
                     ? "bg-cyan-500/20 text-cyan-300"
                     : "text-slate-500 hover:text-slate-300 hover:bg-slate-900"
@@ -347,7 +347,7 @@ const SidebarItem: React.FC<SidebarItemProps> = ({
         <div className="flex-1 flex items-baseline justify-between overflow-hidden">
           <span className="truncate text-left font-medium text-xs sm:text-[13px]">{label}</span>
           {subtitle && (
-            <span className="text-[11px] text-slate-500 font-mono shrink-0 ml-2 hidden xl:inline">
+            <span className="text-xs text-slate-500 font-mono shrink-0 ml-2 hidden xl:inline">
               {subtitle}
             </span>
           )}

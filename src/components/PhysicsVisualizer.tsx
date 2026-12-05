@@ -92,11 +92,11 @@ export const PhysicsVisualizer: React.FC<PhysicsVisualizerProps> = ({
   return (
     <div className="space-y-4">
       {!embedded && (
-        <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 w-full sm:w-fit">
+        <div className="flex items-center p-1 rounded-xl bg-slate-900/80 border border-slate-800/80 w-full sm:w-fit">
           <button
             type="button"
             onClick={() => setLabMode("visualizer")}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-cyan-600 text-white shadow-sm transition-all min-h-[38px]"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-cyan-600 text-white transition-colors min-h-[38px]"
           >
             <Activity className="w-3.5 h-3.5" />
             <span>Dynamic Visualizer</span>
@@ -104,7 +104,7 @@ export const PhysicsVisualizer: React.FC<PhysicsVisualizerProps> = ({
           <button
             type="button"
             onClick={() => setLabMode("sandboxes")}
-            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition-all min-h-[38px]"
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition-colors min-h-[38px]"
           >
             <Sliders className="w-3.5 h-3.5 text-amber-400" />
             <span>Boundary Sandboxes (7)</span>
@@ -112,125 +112,139 @@ export const PhysicsVisualizer: React.FC<PhysicsVisualizerProps> = ({
         </div>
       )}
 
-    <div className={`flex flex-col bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl ${className}`}>
-      {/* Header bar */}
-      <div className="px-4 py-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between flex-wrap gap-2">
-        <div className="flex items-center gap-2">
-          <span className="p-1.5 rounded-lg bg-cyan-500/20 text-cyan-400 border border-cyan-500/30">
-            <Activity className="w-4 h-4" />
-          </span>
-          <div>
-            <h3 className="text-sm font-bold text-white flex items-center gap-2">
-              <span>Dynamic Physics Visualizer</span>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800/40">
-                /visualize {selectedConcept}
-              </span>
-            </h3>
-            {!embedded && (
-              <p className="text-[11px] text-slate-400">
-                Real-time phase/group velocities, wave packet dispersion, probability densities, and relativistic invariants.
-              </p>
-            )}
+      <div
+        className={`flex flex-col ${
+          embedded
+            ? "bg-slate-900/70 border border-slate-800/80 rounded-2xl"
+            : "-mx-3 sm:mx-0 bg-slate-900/40 sm:bg-slate-900/70 border-y sm:border border-slate-800/80 sm:rounded-2xl"
+        } overflow-hidden ${className}`}
+      >
+        {/* Header bar */}
+        <div className="px-4 py-3.5 bg-slate-950/80 border-b border-slate-800/80 flex items-center justify-between flex-wrap gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <span className="p-1.5 rounded-lg bg-cyan-500/15 text-cyan-400 border border-cyan-500/30 shrink-0">
+              <Activity className="w-4 h-4" />
+            </span>
+            <div className="min-w-0">
+              <h3 className="text-sm sm:text-base font-bold text-white flex flex-wrap items-center gap-2">
+                <span>Dynamic Physics Visualizer</span>
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-cyan-950/80 text-cyan-300 border border-cyan-800/40">
+                  /visualize {selectedConcept}
+                </span>
+              </h3>
+              {!embedded && (
+                <p className="text-xs text-slate-400 mt-0.5">
+                  Real-time phase/group velocities, wave packet dispersion, probability densities, and relativistic invariants.
+                </p>
+              )}
+            </div>
+          </div>
+
+          {/* Concept Selector List */}
+          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5 max-w-full">
+            <button
+              type="button"
+              onClick={() => setSelectedConcept("wavepacket")}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-mono transition-colors shrink-0 ${
+                selectedConcept === "wavepacket"
+                  ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/50"
+                  : "text-slate-400 hover:text-slate-200 bg-slate-900/70 border border-slate-800/80"
+              }`}
+            >
+              Wavepacket
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedConcept("potential_well")}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-mono transition-colors shrink-0 ${
+                selectedConcept === "potential_well"
+                  ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/50"
+                  : "text-slate-400 hover:text-slate-200 bg-slate-900/70 border border-slate-800/80"
+              }`}
+            >
+              Potential Well
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedConcept("tunneling")}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-mono transition-colors shrink-0 ${
+                selectedConcept === "tunneling"
+                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/50"
+                  : "text-slate-400 hover:text-slate-200 bg-slate-900/70 border border-slate-800/80"
+              }`}
+            >
+              Tunneling
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedConcept("blackbody")}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-mono transition-colors shrink-0 ${
+                selectedConcept === "blackbody"
+                  ? "bg-amber-500/20 text-amber-300 border border-amber-500/50"
+                  : "text-slate-400 hover:text-slate-200 bg-slate-900/70 border border-slate-800/80"
+              }`}
+            >
+              Blackbody
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedConcept("compton")}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-mono transition-colors shrink-0 ${
+                selectedConcept === "compton"
+                  ? "bg-rose-500/20 text-rose-300 border border-rose-500/50"
+                  : "text-slate-400 hover:text-slate-200 bg-slate-900/70 border border-slate-800/80"
+              }`}
+            >
+              Compton
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedConcept("photoelectric")}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-mono transition-colors shrink-0 ${
+                selectedConcept === "photoelectric"
+                  ? "bg-yellow-500/20 text-yellow-300 border border-yellow-500/50"
+                  : "text-slate-400 hover:text-slate-200 bg-slate-900/70 border border-slate-800/80"
+              }`}
+            >
+              Photoelectric
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedConcept("bohr_atom")}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-mono transition-colors shrink-0 ${
+                selectedConcept === "bohr_atom"
+                  ? "bg-purple-500/20 text-purple-300 border border-purple-500/50"
+                  : "text-slate-400 hover:text-slate-200 bg-slate-900/70 border border-slate-800/80"
+              }`}
+            >
+              Bohr Atom
+            </button>
+            <button
+              type="button"
+              onClick={() => setSelectedConcept("relativity")}
+              className={`px-2.5 py-1.5 rounded-lg text-xs font-mono transition-colors shrink-0 ${
+                selectedConcept === "relativity"
+                  ? "bg-blue-500/20 text-blue-300 border border-blue-500/50"
+                  : "text-slate-400 hover:text-slate-200 bg-slate-900/70 border border-slate-800/80"
+              }`}
+            >
+              Relativity
+            </button>
           </div>
         </div>
 
-        {/* Concept Selector Pill List */}
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5">
-          <button
-            onClick={() => setSelectedConcept("wavepacket")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all shrink-0 ${
-              selectedConcept === "wavepacket"
-                ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/50 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 bg-slate-950/60"
-            }`}
-          >
-            Wavepacket
-          </button>
-          <button
-            onClick={() => setSelectedConcept("potential_well")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all shrink-0 ${
-              selectedConcept === "potential_well"
-                ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/50 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 bg-slate-950/60"
-            }`}
-          >
-            Potential Well
-          </button>
-          <button
-            onClick={() => setSelectedConcept("tunneling")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all shrink-0 ${
-              selectedConcept === "tunneling"
-                ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 bg-slate-950/60"
-            }`}
-          >
-            Tunneling
-          </button>
-          <button
-            onClick={() => setSelectedConcept("blackbody")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all shrink-0 ${
-              selectedConcept === "blackbody"
-                ? "bg-amber-500/20 text-amber-300 border border-amber-500/50 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 bg-slate-950/60"
-            }`}
-          >
-            Blackbody
-          </button>
-          <button
-            onClick={() => setSelectedConcept("compton")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all shrink-0 ${
-              selectedConcept === "compton"
-                ? "bg-rose-500/20 text-rose-300 border border-rose-500/50 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 bg-slate-950/60"
-            }`}
-          >
-            Compton
-          </button>
-          <button
-            onClick={() => setSelectedConcept("photoelectric")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all shrink-0 ${
-              selectedConcept === "photoelectric"
-                ? "bg-yellow-500/20 text-yellow-300 border border-yellow-500/50 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 bg-slate-950/60"
-            }`}
-          >
-            Photoelectric
-          </button>
-          <button
-            onClick={() => setSelectedConcept("bohr_atom")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all shrink-0 ${
-              selectedConcept === "bohr_atom"
-                ? "bg-purple-500/20 text-purple-300 border border-purple-500/50 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 bg-slate-950/60"
-            }`}
-          >
-            Bohr Atom
-          </button>
-          <button
-            onClick={() => setSelectedConcept("relativity")}
-            className={`px-2.5 py-1 rounded-lg text-xs font-mono transition-all shrink-0 ${
-              selectedConcept === "relativity"
-                ? "bg-blue-500/20 text-blue-300 border border-blue-500/50 shadow-sm"
-                : "text-slate-400 hover:text-slate-200 bg-slate-950/60"
-            }`}
-          >
-            Relativity
-          </button>
+        {/* Main Active Simulation Container */}
+        <div className="p-3.5 sm:p-5 min-w-0">
+          {selectedConcept === "wavepacket" && <WavepacketVisualizer />}
+          {selectedConcept === "potential_well" && <PotentialWellVisualizer />}
+          {selectedConcept === "tunneling" && <TunnelingVisualizer />}
+          {selectedConcept === "blackbody" && <BlackbodyVisualizer />}
+          {selectedConcept === "compton" && <ComptonVisualizer />}
+          {selectedConcept === "photoelectric" && <PhotoelectricVisualizer />}
+          {selectedConcept === "bohr_atom" && <BohrAtomVisualizer />}
+          {selectedConcept === "relativity" && <RelativityVisualizer />}
         </div>
       </div>
-
-      {/* Main Active Simulation Container */}
-      <div className="p-4 sm:p-5">
-        {selectedConcept === "wavepacket" && <WavepacketVisualizer />}
-        {selectedConcept === "potential_well" && <PotentialWellVisualizer />}
-        {selectedConcept === "tunneling" && <TunnelingVisualizer />}
-        {selectedConcept === "blackbody" && <BlackbodyVisualizer />}
-        {selectedConcept === "compton" && <ComptonVisualizer />}
-        {selectedConcept === "photoelectric" && <PhotoelectricVisualizer />}
-        {selectedConcept === "bohr_atom" && <BohrAtomVisualizer />}
-        {selectedConcept === "relativity" && <RelativityVisualizer />}
-      </div>
-    </div>
     </div>
   );
 };
@@ -239,74 +253,74 @@ export const PhysicsVisualizer: React.FC<PhysicsVisualizerProps> = ({
    1. WAVEPACKET VISUALIZER: SPATIAL & TEMPORAL EVOLUTION, VP VS VG
    ========================================================================= */
 const WavepacketVisualizer: React.FC = () => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [dispersionMode, setDispersionMode] = useState<"matter" | "em" | "anomalous">("matter");
-  const [packetWidth, setPacketWidth] = useState<number>(35); // sigma in px
-  const [centralK, setCentralK] = useState<number>(0.12); // rad/px
+  const [packetWidth, setPacketWidth] = useState<number>(35);
+  const [centralK, setCentralK] = useState<number>(0.12);
   const [showComponents, setShowComponents] = useState<boolean>(true);
   const [showEnvelope, setShowEnvelope] = useState<boolean>(true);
   const [simSpeed, setSimSpeed] = useState<number>(1.0);
   const timeRef = useRef<number>(0);
   const animFrameRef = useRef<number>(0);
+  const sizeRef = useRef<{ width: number; height: number }>({ width: 600, height: 280 });
 
-  // Physical calculations
-  // For matter wave: omega = hbar * k^2 / (2m) -> v_p = omega/k = hbar*k/(2m), v_g = d(omega)/dk = hbar*k/m = 2*v_p
-  // For EM wave: omega = c*k -> v_p = c, v_g = c (v_p = v_g)
-  // For anomalous: omega = c * sqrt(k) -> v_g = 0.5 * v_p
   const vpMultiplier = dispersionMode === "matter" ? 0.5 : dispersionMode === "em" ? 1.0 : 2.0;
   const vgMultiplier = 1.0;
   const vgVal = (centralK * 30 * vgMultiplier).toFixed(2);
   const vpVal = (centralK * 30 * vpMultiplier).toFixed(2);
-  const deltaXVal = (packetWidth * 0.1).toFixed(2); // nm
-  const deltaPVal = (1.054 / (2 * parseFloat(deltaXVal))).toFixed(2); // x 10^-25 kg*m/s
+  const deltaXVal = (packetWidth * 0.1).toFixed(2);
+  const deltaPVal = (1.054 / (2 * parseFloat(deltaXVal))).toFixed(2);
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas) return;
+    const container = containerRef.current;
+    if (!canvas || !container) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let width = (canvas.width = canvas.parentElement?.clientWidth || 600);
-    let height = (canvas.height = 320);
-
-    const handleResize = () => {
-      if (canvas && canvas.parentElement) {
-        width = canvas.width = canvas.parentElement.clientWidth;
-        height = canvas.height = 320;
-      }
+    const applySize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(260, Math.floor(container.clientWidth || 600));
+      const h = w < 480 ? 240 : 290;
+      sizeRef.current = { width: w, height: h };
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    window.addEventListener("resize", handleResize);
 
-    // Number of Fourier harmonics in packet
+    applySize();
+    const observer = new ResizeObserver(applySize);
+    observer.observe(container);
+
     const numComponents = 7;
     const dk = 0.02;
 
     const render = () => {
-      ctx.fillStyle = "#020617"; // slate-950
+      const { width, height } = sizeRef.current;
+      ctx.fillStyle = "#020617";
       ctx.fillRect(0, 0, width, height);
 
       const t = timeRef.current;
       const centerY = height / 2;
       const centerX = width / 2;
 
-      // Group velocity moves packet center horizontally
-      // Wrap around screen seamlessly
       const effectiveVg = centralK * 30 * vgMultiplier * 1.5;
       const xCenter = ((centerX + effectiveVg * t) % (width + 200)) - 100;
 
-      // Draw Grid / Coordinate Axes
+      // Grid / Axes
       ctx.strokeStyle = "#1e293b";
       ctx.lineWidth = 1;
       ctx.beginPath();
-      // Axis lines
       ctx.moveTo(0, centerY);
       ctx.lineTo(width, centerY);
       ctx.moveTo(centerX, 0);
       ctx.lineTo(centerX, height);
       ctx.stroke();
 
-      // Subtle grid markers
       for (let x = 0; x < width; x += 40) {
         ctx.beginPath();
         ctx.moveTo(x, centerY - 4);
@@ -315,26 +329,25 @@ const WavepacketVisualizer: React.FC = () => {
         ctx.stroke();
       }
 
-      // Draw Fourier constituent harmonic components if enabled
       if (showComponents) {
         const componentColors = [
-          "rgba(56, 189, 248, 0.25)", // sky
-          "rgba(168, 85, 247, 0.25)", // purple
-          "rgba(236, 72, 153, 0.25)", // pink
-          "rgba(34, 197, 94, 0.25)",  // emerald
-          "rgba(245, 158, 11, 0.25)", // amber
-          "rgba(99, 102, 241, 0.25)", // indigo
-          "rgba(20, 184, 166, 0.25)", // teal
+          "rgba(56, 189, 248, 0.25)",
+          "rgba(168, 85, 247, 0.25)",
+          "rgba(236, 72, 153, 0.25)",
+          "rgba(34, 197, 94, 0.25)",
+          "rgba(245, 158, 11, 0.25)",
+          "rgba(99, 102, 241, 0.25)",
+          "rgba(20, 184, 166, 0.25)",
         ];
 
         for (let i = 0; i < numComponents; i++) {
           const ki = centralK + (i - (numComponents - 1) / 2) * dk;
-          // Phase velocity for component i
-          const omegai = dispersionMode === "matter" 
-            ? (ki * ki * 15) 
-            : dispersionMode === "em" 
-            ? (ki * 30) 
-            : Math.sqrt(Math.abs(ki)) * 25;
+          const omegai =
+            dispersionMode === "matter"
+              ? ki * ki * 15
+              : dispersionMode === "em"
+              ? ki * 30
+              : Math.sqrt(Math.abs(ki)) * 25;
 
           ctx.beginPath();
           ctx.strokeStyle = componentColors[i % componentColors.length];
@@ -342,9 +355,8 @@ const WavepacketVisualizer: React.FC = () => {
 
           for (let x = 0; x < width; x += 2) {
             const phase = ki * (x - centerX) - omegai * t;
-            // Harmonic component amplitude modulated by spectral Gaussian weight
             const weight = Math.exp(-Math.pow((ki - centralK) / (2 * dk), 2));
-            const y = centerY + Math.cos(phase) * 28 * weight;
+            const y = centerY + Math.cos(phase) * 26 * weight;
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
@@ -352,29 +364,27 @@ const WavepacketVisualizer: React.FC = () => {
         }
       }
 
-      // Draw Gaussian Envelope if enabled
       const sigma = packetWidth;
+      const amp = Math.min(68, height * 0.24);
       if (showEnvelope) {
         ctx.beginPath();
         ctx.setLineDash([4, 4]);
-        ctx.strokeStyle = "rgba(251, 191, 36, 0.85)"; // amber-400
+        ctx.strokeStyle = "rgba(251, 191, 36, 0.85)";
         ctx.lineWidth = 1.5;
 
-        // Top envelope
         for (let x = 0; x < width; x += 2) {
           const dx = x - xCenter;
-          const env = Math.exp(-(dx * dx) / (2 * sigma * sigma)) * 68;
+          const env = Math.exp(-(dx * dx) / (2 * sigma * sigma)) * amp;
           const y = centerY - env;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
 
-        // Bottom envelope
         ctx.beginPath();
         for (let x = 0; x < width; x += 2) {
           const dx = x - xCenter;
-          const env = Math.exp(-(dx * dx) / (2 * sigma * sigma)) * 68;
+          const env = Math.exp(-(dx * dx) / (2 * sigma * sigma)) * amp;
           const y = centerY + env;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
@@ -383,18 +393,15 @@ const WavepacketVisualizer: React.FC = () => {
         ctx.setLineDash([]);
       }
 
-      // Draw Composite Gaussian Wavepacket: Psi(x,t)
       ctx.beginPath();
-      ctx.strokeStyle = "#38bdf8"; // sky-400
+      ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 2.5;
-
       const effectiveVp = centralK * 30 * vpMultiplier * 1.5;
 
       for (let x = 0; x < width; x += 1.5) {
         const dx = x - xCenter;
-        const envelope = Math.exp(-(dx * dx) / (2 * sigma * sigma)) * 68;
-        // Carrier phase wave moves at phase velocity v_p
-        const carrierPhase = centralK * (x - centerX) - (centralK * effectiveVp) * t;
+        const envelope = Math.exp(-(dx * dx) / (2 * sigma * sigma)) * amp;
+        const carrierPhase = centralK * (x - centerX) - centralK * effectiveVp * t;
         const y = centerY - envelope * Math.cos(carrierPhase);
 
         if (x === 0) ctx.moveTo(x, y);
@@ -402,28 +409,26 @@ const WavepacketVisualizer: React.FC = () => {
       }
       ctx.stroke();
 
-      // Velocity indicator arrows and tags
-      // Group Velocity arrow attached to envelope peak
       ctx.fillStyle = "#fbbf24";
-      ctx.font = "bold 11px monospace";
-      ctx.fillText(`v_g (Envelope) = ${vgVal} c`, Math.min(Math.max(xCenter - 40, 20), width - 180), centerY - 80);
+      ctx.font = "bold 11px JetBrains Mono, monospace";
+      const labelX = Math.min(Math.max(xCenter - 40, 12), Math.max(12, width - 165));
+      ctx.fillText(`v_g = ${vgVal} c`, labelX, Math.max(22, centerY - amp - 14));
 
       ctx.beginPath();
       ctx.strokeStyle = "#fbbf24";
       ctx.lineWidth = 2;
-      const arrowX = Math.min(Math.max(xCenter, 40), width - 40);
-      ctx.moveTo(arrowX, centerY - 72);
-      ctx.lineTo(arrowX + 35, centerY - 72);
-      ctx.lineTo(arrowX + 28, centerY - 76);
-      ctx.moveTo(arrowX + 35, centerY - 72);
-      ctx.lineTo(arrowX + 28, centerY - 68);
+      const arrowX = Math.min(Math.max(xCenter, 36), Math.max(36, width - 48));
+      const arrowY = Math.max(30, centerY - amp - 6);
+      ctx.moveTo(arrowX, arrowY);
+      ctx.lineTo(arrowX + 30, arrowY);
+      ctx.lineTo(arrowX + 24, arrowY - 4);
+      ctx.moveTo(arrowX + 30, arrowY);
+      ctx.lineTo(arrowX + 24, arrowY + 4);
       ctx.stroke();
 
-      // Phase Velocity label
       ctx.fillStyle = "#38bdf8";
-      ctx.fillText(`v_p (Phase/Carrier) = ${vpVal} c`, 20, 30);
+      ctx.fillText(`v_p = ${vpVal} c`, 12, 22);
 
-      // Advance time if playing
       if (isPlaying) {
         timeRef.current += 0.03 * simSpeed;
       }
@@ -435,9 +440,9 @@ const WavepacketVisualizer: React.FC = () => {
 
     return () => {
       cancelAnimationFrame(animFrameRef.current);
-      window.removeEventListener("resize", handleResize);
+      observer.disconnect();
     };
-  }, [isPlaying, dispersionMode, packetWidth, centralK, showComponents, showEnvelope, simSpeed]);
+  }, [isPlaying, dispersionMode, packetWidth, centralK, showComponents, showEnvelope, simSpeed, vgVal, vpVal]);
 
   const handleReset = () => {
     timeRef.current = 0;
@@ -445,100 +450,122 @@ const WavepacketVisualizer: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      {/* Canvas Container */}
-      <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-slate-950 shadow-inner">
-        <canvas ref={canvasRef} className="w-full block" />
-        
-        {/* Floating Quick Stats Overlay */}
-        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between flex-wrap gap-2 pointer-events-none">
-          <div className="flex items-center gap-2 bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-800 text-[11px] font-mono pointer-events-auto">
-            <span className="text-amber-400 font-bold">Group Velocity:</span>
-            <span className="text-slate-200">v_g = {vgVal} c</span>
-            <span className="text-slate-600">|</span>
-            <span className="text-sky-400 font-bold">Phase Velocity:</span>
-            <span className="text-slate-200">v_p = {vpVal} c</span>
+      {/* Canvas Container + Non-Overlapping Stat Strip */}
+      <div className="rounded-xl overflow-hidden border border-slate-800/80 bg-slate-950">
+        <div ref={containerRef} className="w-full">
+          <canvas ref={canvasRef} className="block" />
+        </div>
+
+        <div className="border-t border-slate-800/80 bg-slate-950/90 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono tabular-nums">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>
+              <strong className="text-amber-400">v_g:</strong>{" "}
+              <span className="text-slate-200">{vgVal} c</span>
+            </span>
+            <span>
+              <strong className="text-sky-400">v_p:</strong>{" "}
+              <span className="text-slate-200">{vpVal} c</span>
+            </span>
           </div>
 
-          <div className="flex items-center gap-2 bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-800 text-[11px] font-mono pointer-events-auto">
-            <span className="text-cyan-400 font-bold">&Delta;x:</span>
-            <span className="text-slate-200">{deltaXVal} nm</span>
-            <span className="text-slate-600">|</span>
-            <span className="text-purple-400 font-bold">&Delta;p:</span>
-            <span className="text-slate-200">{deltaPVal}&times;10⁻²⁵</span>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>
+              <strong className="text-cyan-400">&Delta;x:</strong>{" "}
+              <span className="text-slate-200">{deltaXVal} nm</span>
+            </span>
+            <span>
+              <strong className="text-purple-400">&Delta;p:</strong>{" "}
+              <span className="text-slate-200">{deltaPVal}&times;10⁻²⁵</span>
+            </span>
           </div>
         </div>
       </div>
 
       {/* Control Panel Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-xs">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800/80 text-xs">
         {/* Playback Controls & Dispersion Mode */}
-        <div className="space-y-3">
-          <span className="font-mono text-slate-400 uppercase text-[10px] font-bold block">
-            Playback &amp; Dispersion Regime:
+        <div className="min-w-0 space-y-3">
+          <span className="font-mono text-slate-400 uppercase text-xs font-bold block">
+            Playback &amp; Dispersion
           </span>
           <div className="flex items-center gap-2">
             <button
+              type="button"
               onClick={() => setIsPlaying(!isPlaying)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-cyan-600/30 hover:bg-cyan-600/40 text-cyan-200 border border-cyan-500/40 font-mono transition-colors"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600/25 hover:bg-cyan-600/35 text-cyan-200 border border-cyan-500/40 font-mono transition-colors"
             >
               {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               <span>{isPlaying ? "Pause" : "Play"}</span>
             </button>
             <button
+              type="button"
               onClick={handleReset}
-              className="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors"
+              className="p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors"
               title="Reset Time t = 0"
             >
               <RotateCcw className="w-3.5 h-3.5" />
             </button>
+            <select
+              aria-label="Simulation speed"
+              value={simSpeed}
+              onChange={(e) => setSimSpeed(Number(e.target.value))}
+              className="px-2.5 py-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-200 font-mono text-xs tabular-nums"
+            >
+              <option value={0.5}>0.5x</option>
+              <option value={1}>1.0x</option>
+              <option value={2}>2.0x</option>
+            </select>
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-[11px] text-slate-300 font-medium">Physical Medium:</label>
-            <div className="grid grid-cols-3 gap-1">
+            <label className="text-xs text-slate-300 font-medium block">Physical Medium</label>
+            <div className="grid grid-cols-3 gap-1.5">
               <button
+                type="button"
                 onClick={() => setDispersionMode("matter")}
-                className={`py-1 px-1.5 rounded text-[10px] font-mono font-bold transition-all ${
+                className={`py-1.5 px-1.5 rounded-lg text-xs font-mono font-bold transition-colors ${
                   dispersionMode === "matter"
                     ? "bg-cyan-500/20 text-cyan-300 border border-cyan-500/50"
                     : "bg-slate-900 text-slate-400 border border-slate-800"
                 }`}
               >
-                Matter (v_g=2v_p)
+                Matter
               </button>
               <button
+                type="button"
                 onClick={() => setDispersionMode("em")}
-                className={`py-1 px-1.5 rounded text-[10px] font-mono font-bold transition-all ${
+                className={`py-1.5 px-1.5 rounded-lg text-xs font-mono font-bold transition-colors ${
                   dispersionMode === "em"
                     ? "bg-amber-500/20 text-amber-300 border border-amber-500/50"
                     : "bg-slate-900 text-slate-400 border border-slate-800"
                 }`}
               >
-                Light (v_g=v_p)
+                Light
               </button>
               <button
+                type="button"
                 onClick={() => setDispersionMode("anomalous")}
-                className={`py-1 px-1.5 rounded text-[10px] font-mono font-bold transition-all ${
+                className={`py-1.5 px-1.5 rounded-lg text-xs font-mono font-bold transition-colors ${
                   dispersionMode === "anomalous"
                     ? "bg-purple-500/20 text-purple-300 border border-purple-500/50"
                     : "bg-slate-900 text-slate-400 border border-slate-800"
                 }`}
               >
-                Anomalous
+                Anom.
               </button>
             </div>
           </div>
         </div>
 
         {/* Sliders for Packet Width & Central Wavenumber */}
-        <div className="space-y-2.5">
-          <span className="font-mono text-slate-400 uppercase text-[10px] font-bold block">
-            Wavepacket Parameters:
+        <div className="min-w-0 space-y-3 pt-3 border-t border-slate-800/70 md:pt-0 md:border-t-0">
+          <span className="font-mono text-slate-400 uppercase text-xs font-bold block">
+            Wavepacket Parameters
           </span>
           <div>
-            <div className="flex justify-between text-[11px] text-slate-300 mb-1">
-              <span>Packet Width (&Delta;x):</span>
-              <span className="font-mono text-cyan-300">{packetWidth} px</span>
+            <div className="flex justify-between text-xs text-slate-300 mb-1.5">
+              <span>Packet Width (&Delta;x)</span>
+              <span className="font-mono text-cyan-300 tabular-nums">{packetWidth} px</span>
             </div>
             <input
               type="range"
@@ -551,9 +578,9 @@ const WavepacketVisualizer: React.FC = () => {
           </div>
 
           <div>
-            <div className="flex justify-between text-[11px] text-slate-300 mb-1">
-              <span>Central Momentum / k₀:</span>
-              <span className="font-mono text-cyan-300">{centralK.toFixed(2)} rad/px</span>
+            <div className="flex justify-between text-xs text-slate-300 mb-1.5">
+              <span>Central Wavenumber k₀</span>
+              <span className="font-mono text-cyan-300 tabular-nums">{centralK.toFixed(2)} rad/px</span>
             </div>
             <input
               type="range"
@@ -568,36 +595,35 @@ const WavepacketVisualizer: React.FC = () => {
         </div>
 
         {/* Visual Toggles & Mathematical Summary */}
-        <div className="space-y-2.5">
-          <span className="font-mono text-slate-400 uppercase text-[10px] font-bold block">
-            Display Layers &amp; Theory:
+        <div className="min-w-0 space-y-3 pt-3 border-t border-slate-800/70 md:pt-0 md:border-t-0">
+          <span className="font-mono text-slate-400 uppercase text-xs font-bold block">
+            Display Layers &amp; Relations
           </span>
-          <div className="flex items-center gap-3">
-            <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showComponents}
                 onChange={(e) => setShowComponents(e.target.checked)}
                 className="accent-cyan-500 rounded"
               />
-              <span>Harmonics (Fourier)</span>
+              <span>Fourier Harmonics</span>
             </label>
-            <label className="flex items-center gap-1.5 text-[11px] text-slate-300 cursor-pointer">
+            <label className="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
               <input
                 type="checkbox"
                 checked={showEnvelope}
                 onChange={(e) => setShowEnvelope(e.target.checked)}
                 className="accent-amber-500 rounded"
               />
-              <span>Envelope Outline</span>
+              <span>Envelope</span>
             </label>
           </div>
 
-          <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300 space-y-1 font-mono">
-            <div className="text-cyan-300 font-bold text-[10px]">GOVERNING RELATIONS:</div>
-            <div>&bull; Phase Velocity: <span className="text-cyan-300">v_p = &omega;/k = E/p</span></div>
-            <div>&bull; Group Velocity: <span className="text-cyan-300">v_g = d&omega;/dk = dE/dp = v_particle</span></div>
-            <div>&bull; Non-Relativistic Matter: <span className="text-amber-300">v_g = 2 v_p</span> (Dispersive: &omega; &prop; k²)</div>
+          <div className="pt-2.5 border-t border-slate-800/70 text-xs text-slate-300 space-y-1 font-mono">
+            <div>&bull; Phase: <span className="text-cyan-300">v_p = &omega;/k = E/p</span></div>
+            <div>&bull; Group: <span className="text-cyan-300">v_g = d&omega;/dk = dE/dp</span></div>
+            <div>&bull; Matter: <span className="text-amber-300">v_g = 2v_p (&omega; &prop; k&sup2;)</span></div>
           </div>
         </div>
       </div>
@@ -609,13 +635,15 @@ const WavepacketVisualizer: React.FC = () => {
    2. POTENTIAL WELL VISUALIZER: PROBABILITY DENSITIES, NODES, ENERGY STATES
    ========================================================================= */
 const PotentialWellVisualizer: React.FC = () => {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [quantumN, setQuantumN] = useState<number>(1);
   const [wellType, setWellType] = useState<"infinite" | "finite">("infinite");
-  const [wellWidthL, setWellWidthL] = useState<number>(0.5); // nm
-  const [barrierU0, setBarrierU0] = useState<number>(50); // eV
+  const [wellWidthL, setWellWidthL] = useState<number>(0.5);
+  const [barrierU0] = useState<number>(50);
   const [displayMode, setDisplayMode] = useState<"both" | "psi" | "prob">("both");
-  const [integrationRange, setIntegrationRange] = useState<[number, number]>([0.2, 0.8]); // fraction of L
+  const [integrationRange, setIntegrationRange] = useState<[number, number]>([0.2, 0.8]);
+  const [size, setSize] = useState<{ width: number; height: number }>({ width: 600, height: 300 });
 
   // Calculations
   const massElectron = 9.109e-31;
@@ -639,30 +667,44 @@ const PotentialWellVisualizer: React.FC = () => {
   const currentProbability = calcProbability(integrationRange[0], integrationRange[1], quantumN).toFixed(1);
 
   useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const update = () => {
+      const w = Math.max(260, Math.floor(el.clientWidth || 600));
+      const h = w < 480 ? 250 : 300;
+      setSize((prev) => (prev.width === w && prev.height === h ? prev : { width: w, height: h }));
+    };
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const width = (canvas.width = canvas.parentElement?.clientWidth || 600);
-    const height = (canvas.height = 330);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const { width, height } = size;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
     ctx.fillStyle = "#020617";
     ctx.fillRect(0, 0, width, height);
 
-    // Geometry of well on canvas
-    const wellLeft = width * 0.22;
-    const wellRight = width * 0.78;
+    const wellLeft = width * 0.2;
+    const wellRight = width * 0.8;
     const wellWidthPx = wellRight - wellLeft;
     const groundY = height * 0.82;
-    const topY = height * 0.15;
+    const topY = height * 0.16;
 
-    // Draw Potential Walls
     ctx.fillStyle = wellType === "infinite" ? "#0f172a" : "#1e1b4b";
     ctx.fillRect(0, topY, wellLeft, groundY - topY);
     ctx.fillRect(wellRight, topY, width - wellRight, groundY - topY);
 
-    // Wall lines
     ctx.strokeStyle = wellType === "infinite" ? "#64748b" : "#818cf8";
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -674,21 +716,19 @@ const PotentialWellVisualizer: React.FC = () => {
     ctx.lineTo(width, topY);
     ctx.stroke();
 
-    // Wall Labels
     ctx.fillStyle = "#94a3b8";
-    ctx.font = "bold 11px monospace";
-    ctx.fillText("x = 0", wellLeft - 18, groundY + 20);
-    ctx.fillText(`x = L (${wellWidthL} nm)`, wellRight - 35, groundY + 20);
+    ctx.font = "bold 11px JetBrains Mono, monospace";
+    ctx.fillText("x=0", wellLeft - 12, groundY + 20);
+    ctx.fillText(`x=L (${wellWidthL}nm)`, Math.min(width - 96, wellRight - 28), groundY + 20);
 
     if (wellType === "infinite") {
-      ctx.fillText("U(x) = ∞", wellLeft / 2 - 25, (topY + groundY) / 2);
-      ctx.fillText("U(x) = ∞", wellRight + 20, (topY + groundY) / 2);
+      ctx.fillText("U=∞", Math.max(8, wellLeft / 2 - 14), (topY + groundY) / 2);
+      ctx.fillText("U=∞", Math.min(width - 36, wellRight + 12), (topY + groundY) / 2);
     } else {
-      ctx.fillText(`U₀ = ${barrierU0} eV`, 15, topY - 8);
-      ctx.fillText(`U₀ = ${barrierU0} eV`, wellRight + 15, topY - 8);
+      ctx.fillText(`U₀=${barrierU0}eV`, 8, topY - 8);
+      ctx.fillText(`U₀=${barrierU0}eV`, Math.max(8, width - 74), topY - 8);
     }
 
-    // Baseline axis inside well
     ctx.strokeStyle = "#334155";
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -696,7 +736,6 @@ const PotentialWellVisualizer: React.FC = () => {
     ctx.lineTo(wellRight, groundY);
     ctx.stroke();
 
-    // Draw Integration Measurement Shading
     const x1Px = wellLeft + integrationRange[0] * wellWidthPx;
     const x2Px = wellLeft + integrationRange[1] * wellWidthPx;
 
@@ -707,7 +746,6 @@ const PotentialWellVisualizer: React.FC = () => {
     ctx.strokeRect(x1Px, topY, x2Px - x1Px, groundY - topY);
     ctx.setLineDash([]);
 
-    // Draw Classical Probability baseline (uniform 1/L)
     ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
@@ -716,45 +754,39 @@ const PotentialWellVisualizer: React.FC = () => {
     ctx.lineTo(wellRight, classicalY);
     ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = "#64748b";
-    ctx.font = "9px monospace";
-    ctx.fillText("Classical Uniform P(x)=1/L", wellLeft + 10, classicalY - 4);
 
-    // Draw Wavefunction psi_n(x)
     if (displayMode === "both" || displayMode === "psi") {
       ctx.beginPath();
-      ctx.strokeStyle = "#38bdf8"; // sky-400
+      ctx.strokeStyle = "#38bdf8";
       ctx.lineWidth = 2.2;
 
+      const waveAmp = Math.min(54, (groundY - topY) * 0.28);
       for (let x = wellLeft; x <= wellRight; x += 1.5) {
         const u = (x - wellLeft) / wellWidthPx;
         const psi = Math.sin(quantumN * Math.PI * u);
-        const y = (topY + groundY) / 2 - psi * 55;
+        const y = (topY + groundY) / 2 - psi * waveAmp;
         if (x === wellLeft) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
       ctx.stroke();
 
-      // Finite well evanescent tails
       if (wellType === "finite") {
         ctx.beginPath();
         ctx.strokeStyle = "#38bdf8";
         ctx.lineWidth = 2;
-        // Left tail
         for (let x = 0; x <= wellLeft; x += 1.5) {
-          const dx = (wellLeft - x) / 25;
+          const dx = (wellLeft - x) / 22;
           const tail = Math.exp(-dx) * Math.sin(quantumN * Math.PI * 0.05);
-          const y = (topY + groundY) / 2 - tail * 55;
+          const y = (topY + groundY) / 2 - tail * waveAmp;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
         ctx.stroke();
-        // Right tail
         ctx.beginPath();
         for (let x = wellRight; x <= width; x += 1.5) {
-          const dx = (x - wellRight) / 25;
+          const dx = (x - wellRight) / 22;
           const tail = Math.exp(-dx) * Math.sin(quantumN * Math.PI * 0.95);
-          const y = (topY + groundY) / 2 - tail * 55;
+          const y = (topY + groundY) / 2 - tail * waveAmp;
           if (x === wellRight) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
@@ -762,22 +794,19 @@ const PotentialWellVisualizer: React.FC = () => {
       }
     }
 
-    // Draw Probability Density |psi_n(x)|^2
     if (displayMode === "both" || displayMode === "prob") {
-      ctx.beginPath();
-      ctx.strokeStyle = "#a855f7"; // purple-500
+      ctx.strokeStyle = "#a855f7";
       ctx.lineWidth = 2.5;
-
-      // Fill area under curve
       ctx.fillStyle = "rgba(168, 85, 247, 0.2)";
 
+      const probHeight = Math.min(90, (groundY - topY) * 0.48);
       ctx.beginPath();
       ctx.moveTo(wellLeft, groundY);
       for (let x = wellLeft; x <= wellRight; x += 1.5) {
         const u = (x - wellLeft) / wellWidthPx;
         const psi = Math.sin(quantumN * Math.PI * u);
         const probDensity = psi * psi;
-        const y = groundY - probDensity * 90;
+        const y = groundY - probDensity * probHeight;
         ctx.lineTo(x, y);
       }
       ctx.lineTo(wellRight, groundY);
@@ -786,9 +815,8 @@ const PotentialWellVisualizer: React.FC = () => {
       ctx.stroke();
     }
 
-    // Draw Nodes markers on probability curve
     const numNodes = quantumN - 1;
-    ctx.fillStyle = "#f43f5e"; // rose-500
+    ctx.fillStyle = "#f43f5e";
     for (let k = 1; k <= numNodes; k++) {
       const nodeX = wellLeft + (k / quantumN) * wellWidthPx;
       ctx.beginPath();
@@ -796,58 +824,61 @@ const PotentialWellVisualizer: React.FC = () => {
       ctx.fill();
     }
 
-    // Legend on canvas
-    ctx.font = "10px monospace";
+    ctx.font = "11px JetBrains Mono, monospace";
     if (displayMode === "both" || displayMode === "psi") {
       ctx.fillStyle = "#38bdf8";
-      ctx.fillText("— ψ_n(x) Wavefunction", 20, 25);
+      ctx.fillText("— ψ_n(x)", 12, 20);
     }
     if (displayMode === "both" || displayMode === "prob") {
       ctx.fillStyle = "#a855f7";
-      ctx.fillText("■ |ψ_n(x)|² Probability Density", 20, 40);
+      ctx.fillText("■ |ψ_n|²", 88, 20);
     }
     ctx.fillStyle = "#f43f5e";
-    ctx.fillText(`• ${numNodes} Internal Nodes`, 20, 55);
-
-  }, [quantumN, wellType, wellWidthL, barrierU0, displayMode, integrationRange]);
+    ctx.fillText(`• ${numNodes} Nodes`, 166, 20);
+  }, [quantumN, wellType, wellWidthL, barrierU0, displayMode, integrationRange, size]);
 
   return (
     <div className="space-y-4">
-      {/* Canvas */}
-      <div className="relative rounded-xl overflow-hidden border border-slate-800 bg-slate-950 shadow-inner">
-        <canvas ref={canvasRef} className="w-full block" />
-        
-        {/* Dynamic Measurement Banner */}
-        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between flex-wrap gap-2 pointer-events-none">
-          <div className="bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-slate-800 text-[11px] font-mono pointer-events-auto">
+      {/* Canvas + Non-Overlapping Stat Strip */}
+      <div className="rounded-xl overflow-hidden border border-slate-800/80 bg-slate-950">
+        <div ref={containerRef} className="w-full">
+          <canvas
+            ref={canvasRef}
+            style={{ width: `${size.width}px`, height: `${size.height}px` }}
+            className="block"
+          />
+        </div>
+
+        <div className="border-t border-slate-800/80 bg-slate-950/90 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-mono tabular-nums">
+          <div>
             <span className="text-indigo-400 font-bold">State n={quantumN}:</span>{" "}
             <span className="text-slate-200">E_{quantumN} = {currentEnergy_eV} eV</span>
             <span className="text-slate-600 mx-2">|</span>
             <span className="text-cyan-400 font-bold">E₁ = {e1_eV.toFixed(2)} eV</span>
           </div>
 
-          <div className="bg-slate-900/90 backdrop-blur-md px-3 py-1.5 rounded-lg border border-indigo-500/30 text-[11px] font-mono pointer-events-auto text-indigo-300">
+          <div className="text-indigo-300">
             <span>P({integrationRange[0]}L &le; x &le; {integrationRange[1]}L) = </span>
-            <strong className="text-amber-300 text-xs">{currentProbability}%</strong>
+            <strong className="text-amber-300">{currentProbability}%</strong>
           </div>
         </div>
       </div>
 
       {/* Control Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5 bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-xs">
-        {/* State Selection */}
-        <div className="space-y-2.5">
-          <span className="font-mono text-slate-400 uppercase text-[10px] font-bold block">
-            Quantum Energy State (n):
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-950/80 p-4 rounded-xl border border-slate-800/80 text-xs">
+        <div className="min-w-0 space-y-2.5">
+          <span className="font-mono text-slate-400 uppercase text-xs font-bold block">
+            Quantum State (n)
           </span>
-          <div className="grid grid-cols-6 gap-1.5">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-1.5">
             {[1, 2, 3, 4, 5, 6].map((n) => (
               <button
                 key={n}
+                type="button"
                 onClick={() => setQuantumN(n)}
-                className={`py-1.5 rounded-lg font-mono font-bold text-xs transition-all ${
+                className={`py-2 rounded-lg font-mono font-bold text-xs transition-colors tabular-nums ${
                   quantumN === n
-                    ? "bg-indigo-600 text-white shadow-lg shadow-indigo-600/30 border border-indigo-400"
+                    ? "bg-indigo-600 text-white border border-indigo-400"
                     : "bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800"
                 }`}
               >
@@ -856,42 +887,43 @@ const PotentialWellVisualizer: React.FC = () => {
             ))}
           </div>
 
-          <div className="space-y-1">
-            <label className="text-[11px] text-slate-300 font-medium">Potential Profile:</label>
+          <div className="space-y-1.5">
+            <label className="text-xs text-slate-300 font-medium block">Potential Profile</label>
             <div className="grid grid-cols-2 gap-1.5">
               <button
+                type="button"
                 onClick={() => setWellType("infinite")}
-                className={`py-1 px-2 rounded-lg font-mono text-[11px] font-bold transition-all ${
+                className={`py-1.5 px-2 rounded-lg font-mono text-xs font-bold transition-colors ${
                   wellType === "infinite"
                     ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/50"
                     : "bg-slate-900 text-slate-400 border border-slate-800"
                 }`}
               >
-                Infinite (U=∞)
+                Infinite
               </button>
               <button
+                type="button"
                 onClick={() => setWellType("finite")}
-                className={`py-1 px-2 rounded-lg font-mono text-[11px] font-bold transition-all ${
+                className={`py-1.5 px-2 rounded-lg font-mono text-xs font-bold transition-colors ${
                   wellType === "finite"
                     ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/50"
                     : "bg-slate-900 text-slate-400 border border-slate-800"
                 }`}
               >
-                Finite (U₀={barrierU0}eV)
+                Finite ({barrierU0} eV)
               </button>
             </div>
           </div>
         </div>
 
-        {/* Physical Well Dimensions & Range */}
-        <div className="space-y-2.5">
-          <span className="font-mono text-slate-400 uppercase text-[10px] font-bold block">
-            Well Geometry &amp; Range Probe:
+        <div className="min-w-0 space-y-3 pt-3 border-t border-slate-800/70 md:pt-0 md:border-t-0">
+          <span className="font-mono text-slate-400 uppercase text-xs font-bold block">
+            Well Geometry &amp; Probe
           </span>
           <div>
-            <div className="flex justify-between text-[11px] text-slate-300 mb-1">
-              <span>Well Width (L):</span>
-              <span className="font-mono text-indigo-300">{wellWidthL.toFixed(2)} nm</span>
+            <div className="flex justify-between text-xs text-slate-300 mb-1.5">
+              <span>Well Width (L)</span>
+              <span className="font-mono text-indigo-300 tabular-nums">{wellWidthL.toFixed(2)} nm</span>
             </div>
             <input
               type="range"
@@ -905,9 +937,9 @@ const PotentialWellVisualizer: React.FC = () => {
           </div>
 
           <div>
-            <div className="flex justify-between text-[11px] text-slate-300 mb-1">
-              <span>Integration Probe [{integrationRange[0]}L, {integrationRange[1]}L]:</span>
-              <span className="font-mono text-amber-300">{currentProbability}%</span>
+            <div className="flex justify-between text-xs text-slate-300 mb-1.5">
+              <span>Probe [{integrationRange[0]}L, {integrationRange[1]}L]</span>
+              <span className="font-mono text-amber-300 tabular-nums">{currentProbability}%</span>
             </div>
             <div className="grid grid-cols-2 gap-2">
               <input
@@ -932,15 +964,15 @@ const PotentialWellVisualizer: React.FC = () => {
           </div>
         </div>
 
-        {/* Display Modes & Theoretical Summary */}
-        <div className="space-y-2.5">
-          <span className="font-mono text-slate-400 uppercase text-[10px] font-bold block">
-            Plot Mode &amp; Boundary Equations:
+        <div className="min-w-0 space-y-3 pt-3 border-t border-slate-800/70 md:pt-0 md:border-t-0">
+          <span className="font-mono text-slate-400 uppercase text-xs font-bold block">
+            Plot Mode &amp; Equations
           </span>
-          <div className="grid grid-cols-3 gap-1">
+          <div className="grid grid-cols-3 gap-1.5">
             <button
+              type="button"
               onClick={() => setDisplayMode("both")}
-              className={`py-1 px-1 rounded text-[10px] font-mono font-bold transition-all ${
+              className={`py-1.5 px-1.5 rounded-lg text-xs font-mono font-bold transition-colors ${
                 displayMode === "both"
                   ? "bg-indigo-500/20 text-indigo-300 border border-indigo-500/50"
                   : "bg-slate-900 text-slate-400 border border-slate-800"
@@ -949,32 +981,33 @@ const PotentialWellVisualizer: React.FC = () => {
               Both
             </button>
             <button
+              type="button"
               onClick={() => setDisplayMode("psi")}
-              className={`py-1 px-1 rounded text-[10px] font-mono font-bold transition-all ${
+              className={`py-1.5 px-1.5 rounded-lg text-xs font-mono font-bold transition-colors ${
                 displayMode === "psi"
                   ? "bg-sky-500/20 text-sky-300 border border-sky-500/50"
                   : "bg-slate-900 text-slate-400 border border-slate-800"
               }`}
             >
-              ψ_n(x) Only
+              &psi;_n(x)
             </button>
             <button
+              type="button"
               onClick={() => setDisplayMode("prob")}
-              className={`py-1 px-1 rounded text-[10px] font-mono font-bold transition-all ${
+              className={`py-1.5 px-1.5 rounded-lg text-xs font-mono font-bold transition-colors ${
                 displayMode === "prob"
                   ? "bg-purple-500/20 text-purple-300 border border-purple-500/50"
                   : "bg-slate-900 text-slate-400 border border-slate-800"
               }`}
             >
-              |ψ|² Only
+              |&psi;|²
             </button>
           </div>
 
-          <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300 space-y-1 font-mono">
-            <div className="text-indigo-300 font-bold text-[10px]">KEY AXIOMS:</div>
+          <div className="pt-2.5 border-t border-slate-800/70 text-xs text-slate-300 space-y-1 font-mono">
             <div>&bull; &psi;_n(x) = &radic;(2/L) sin(n&pi;x / L)</div>
             <div>&bull; E_n = (n² h²) / (8mL²) = n² E₁</div>
-            <div>&bull; Even states (n=2, 4) have a node at center x=L/2 (P=0).</div>
+            <div>&bull; Even states have a node at x = L/2</div>
           </div>
         </div>
       </div>
@@ -1116,25 +1149,22 @@ const TunnelingVisualizer: React.FC = () => {
    4. BLACKBODY VISUALIZER
    ========================================================================= */
 const BlackbodyVisualizer: React.FC = () => {
-  const [temperature, setTemperature] = useState<number>(5500); // Kelvin
+  const [temperature, setTemperature] = useState<number>(5500);
 
-  // Wien's Displacement Law: lambda_max * T = 2.898 x 10^-3 m*K
   const lambdaMax_nm = (2.898e6 / temperature).toFixed(0);
-  const totalPowerRel = Math.pow(temperature / 5778, 4).toFixed(2); // relative to Sun (5778 K)
+  const totalPowerRel = Math.pow(temperature / 5778, 4).toFixed(2);
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-        <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2">
-          <span className="text-amber-400 font-bold">Absolute Temp: T = {temperature} K</span>
-          <span className="text-cyan-400 font-bold">Peak Wavelength: &lambda;_{"{max}"} = {lambdaMax_nm} nm</span>
-          <span className="text-rose-400 font-bold">Total Emitted Power: P &prop; T⁴ ({totalPowerRel}&times; Sun)</span>
+      <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800/80 space-y-3">
+        <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2 tabular-nums">
+          <span className="text-amber-400 font-bold">T = {temperature} K</span>
+          <span className="text-cyan-400 font-bold">&lambda;_max = {lambdaMax_nm} nm</span>
+          <span className="text-rose-400 font-bold">P &prop; T⁴ ({totalPowerRel}&times; Sun)</span>
         </div>
 
-        {/* SVG Spectrum Curve */}
-        <div className="h-44 w-full bg-slate-900 rounded-lg p-2 relative overflow-hidden border border-slate-800">
+        <div className="h-44 w-full bg-slate-900/70 rounded-lg p-2 relative overflow-hidden border border-slate-800/80">
           <svg className="w-full h-full" viewBox="0 0 500 160">
-            {/* Color spectrum band along x axis */}
             <defs>
               <linearGradient id="spectrumGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#7e22ce" />
@@ -1146,18 +1176,16 @@ const BlackbodyVisualizer: React.FC = () => {
               </linearGradient>
             </defs>
             <rect x="50" y="140" width="420" height="8" fill="url(#spectrumGradient)" rx="3" />
-            <text x="50" y="156" fill="#94a3b8" fontSize="8" fontFamily="monospace">100 nm (UV)</text>
-            <text x="210" y="156" fill="#94a3b8" fontSize="8" fontFamily="monospace">500 nm (Visible)</text>
-            <text x="420" y="156" fill="#94a3b8" fontSize="8" fontFamily="monospace">1500 nm (IR)</text>
+            <text x="50" y="156" fill="#94a3b8" fontSize="9" fontFamily="monospace">100 nm (UV)</text>
+            <text x="210" y="156" fill="#94a3b8" fontSize="9" fontFamily="monospace">500 nm (Visible)</text>
+            <text x="415" y="156" fill="#94a3b8" fontSize="9" fontFamily="monospace">1500 nm (IR)</text>
 
-            {/* Planck Curve */}
             <path
               d={`M 50 140 Q ${Math.min(350, Math.max(90, parseInt(lambdaMax_nm) / 3.5))} ${Math.max(20, 140 - (temperature / 5500) * 110)} 450 135`}
               fill="rgba(245, 158, 11, 0.2)"
               stroke="#f59e0b"
               strokeWidth="2.5"
             />
-            {/* Rayleigh-Jeans Catastrophe Curve */}
             <path
               d="M 80 15 Q 120 70 450 132"
               fill="none"
@@ -1165,16 +1193,16 @@ const BlackbodyVisualizer: React.FC = () => {
               strokeWidth="1.5"
               strokeDasharray="4 3"
             />
-            <text x="130" y="30" fill="#ef4444" fontSize="9" fontFamily="monospace">Classical Rayleigh-Jeans (UV Catastrophe)</text>
+            <text x="125" y="30" fill="#ef4444" fontSize="10" fontFamily="monospace">Rayleigh-Jeans (UV Catastrophe)</text>
             <text x="320" y="65" fill="#f59e0b" fontSize="10" fontFamily="monospace">Planck Quantum Law</text>
           </svg>
         </div>
       </div>
 
-      <div className="bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-xs">
-        <div className="flex justify-between text-slate-300 mb-1">
-          <span>Cavity Temperature (T):</span>
-          <span className="font-mono text-amber-300">{temperature} K</span>
+      <div className="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80 text-xs">
+        <div className="flex justify-between text-slate-300 mb-1.5">
+          <span>Cavity Temperature (T)</span>
+          <span className="font-mono text-amber-300 tabular-nums">{temperature} K</span>
         </div>
         <input
           type="range"
@@ -1196,31 +1224,27 @@ const BlackbodyVisualizer: React.FC = () => {
 const ComptonVisualizer: React.FC = () => {
   const [angleDeg, setAngleDeg] = useState<number>(90);
 
-  const lambdaC = 0.0243; // Compton wavelength in Angstroms
+  const lambdaC = 0.0243;
   const thetaRad = (angleDeg * Math.PI) / 180;
-  const deltaLambda = (lambdaC * (1 - Math.cos(thetaRad))).toFixed(4); // Angstroms
+  const deltaLambda = (lambdaC * (1 - Math.cos(thetaRad))).toFixed(4);
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-        <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2">
-          <span className="text-rose-400 font-bold">Scattering Angle: &theta; = {angleDeg}&deg;</span>
-          <span className="text-cyan-400 font-bold">Compton Shift: &Delta;&lambda; = {deltaLambda} &Aring;</span>
+      <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800/80 space-y-3">
+        <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2 tabular-nums">
+          <span className="text-rose-400 font-bold">Angle &theta; = {angleDeg}&deg;</span>
+          <span className="text-cyan-400 font-bold">&Delta;&lambda; = {deltaLambda} &Aring;</span>
           <span className="text-amber-400 font-bold">&lambda;_c = 0.0243 &Aring;</span>
         </div>
 
-        {/* 2D Collision Diagram */}
-        <div className="h-44 w-full bg-slate-900 rounded-lg p-2 relative overflow-hidden border border-slate-800 flex items-center justify-center">
+        <div className="h-44 w-full bg-slate-900/70 rounded-lg p-2 relative overflow-hidden border border-slate-800/80 flex items-center justify-center">
           <svg className="w-full h-full" viewBox="0 0 400 160">
-            {/* Center target electron */}
             <circle cx="180" cy="80" r="8" fill="#3b82f6" />
-            <text x="180" y="105" fill="#93c5fd" fontSize="9" textAnchor="middle" fontFamily="monospace">e⁻ (m₀c²)</text>
+            <text x="180" y="105" fill="#93c5fd" fontSize="10" textAnchor="middle" fontFamily="monospace">e⁻ (m₀c²)</text>
 
-            {/* Incident photon arrow */}
             <line x1="40" y1="80" x2="165" y2="80" stroke="#f43f5e" strokeWidth="2.5" />
             <text x="100" y="70" fill="#f43f5e" fontSize="10" textAnchor="middle" fontFamily="monospace">hf (λ)</text>
 
-            {/* Scattered photon path at angle theta */}
             {(() => {
               const rad = (angleDeg * Math.PI) / 180;
               const x2 = 180 + Math.cos(rad) * 110;
@@ -1229,7 +1253,7 @@ const ComptonVisualizer: React.FC = () => {
                 <>
                   <line x1="180" y1="80" x2={x2} y2={y2} stroke="#fb7185" strokeWidth="2" strokeDasharray="3 2" />
                   <circle cx={x2} cy={y2} r="4" fill="#fb7185" />
-                  <text x={x2 + 10} y={y2} fill="#fb7185" fontSize="9" fontFamily="monospace">hf' (λ')</text>
+                  <text x={Math.min(345, x2 + 10)} y={Math.max(16, y2)} fill="#fb7185" fontSize="10" fontFamily="monospace">hf&apos; (λ&apos;)</text>
                 </>
               );
             })()}
@@ -1237,10 +1261,10 @@ const ComptonVisualizer: React.FC = () => {
         </div>
       </div>
 
-      <div className="bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-xs">
-        <div className="flex justify-between text-slate-300 mb-1">
-          <span>Scattering Angle (&theta;):</span>
-          <span className="font-mono text-rose-300">{angleDeg}&deg;</span>
+      <div className="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80 text-xs">
+        <div className="flex justify-between text-slate-300 mb-1.5">
+          <span>Scattering Angle (&theta;)</span>
+          <span className="font-mono text-rose-300 tabular-nums">{angleDeg}&deg;</span>
         </div>
         <input
           type="range"
@@ -1259,8 +1283,8 @@ const ComptonVisualizer: React.FC = () => {
    6. PHOTOELECTRIC EFFECT VISUALIZER
    ========================================================================= */
 const PhotoelectricVisualizer: React.FC = () => {
-  const [wavelength, setWavelength] = useState<number>(300); // nm
-  const [workFunction, setWorkFunction] = useState<number>(2.3); // eV (e.g. Sodium)
+  const [wavelength, setWavelength] = useState<number>(300);
+  const [workFunction, setWorkFunction] = useState<number>(2.3);
 
   const photonEnergy = (1240 / wavelength).toFixed(2);
   const kMax = Math.max(0, parseFloat(photonEnergy) - workFunction).toFixed(2);
@@ -1269,46 +1293,42 @@ const PhotoelectricVisualizer: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-        <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2">
-          <span className="text-yellow-400 font-bold">Photon Energy: E = {photonEnergy} eV</span>
-          <span className="text-cyan-400 font-bold">Work Function: &phi; = {workFunction} eV</span>
+      <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800/80 space-y-3">
+        <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2 tabular-nums">
+          <span className="text-yellow-400 font-bold">Photon E = {photonEnergy} eV</span>
+          <span className="text-cyan-400 font-bold">Work Function &phi; = {workFunction} eV</span>
           <span className={`font-bold ${isEjecting ? "text-emerald-400" : "text-rose-400"}`}>
-            {isEjecting ? `K_max = ${kMax} eV (Vs = ${stoppingV} V)` : "No Photoelectrons (E < ϕ)"}
+            {isEjecting ? `K_max = ${kMax} eV (Vs = ${stoppingV} V)` : "No Emission (E < φ)"}
           </span>
         </div>
 
-        <div className="h-40 w-full bg-slate-900 rounded-lg p-3 relative overflow-hidden border border-slate-800 flex items-center justify-center">
+        <div className="h-40 w-full bg-slate-900/70 rounded-lg p-3 relative overflow-hidden border border-slate-800/80 flex items-center justify-center">
           <svg className="w-full h-full" viewBox="0 0 450 140">
-            {/* Cathode Metal Plate */}
             <rect x="80" y="25" width="20" height="90" fill="#475569" stroke="#94a3b8" rx="2" />
-            <text x="90" y="130" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="monospace">Cathode (ϕ)</text>
+            <text x="90" y="130" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="monospace">Cathode (φ)</text>
 
-            {/* Anode Collector */}
             <rect x="350" y="25" width="20" height="90" fill="#334155" stroke="#64748b" rx="2" />
-            <text x="360" y="130" fill="#94a3b8" fontSize="9" textAnchor="middle" fontFamily="monospace">Anode</text>
+            <text x="360" y="130" fill="#94a3b8" fontSize="10" textAnchor="middle" fontFamily="monospace">Anode</text>
 
-            {/* Incident Light Beam */}
             <line x1="20" y1="40" x2="80" y2="70" stroke="#facc15" strokeWidth="3" />
-            <text x="40" y="35" fill="#facc15" fontSize="10" fontFamily="monospace">hν ({wavelength} nm)</text>
+            <text x="36" y="32" fill="#facc15" fontSize="10" fontFamily="monospace">hν ({wavelength} nm)</text>
 
-            {/* Photoelectron tracks */}
             {isEjecting && (
               <>
                 <circle cx="150" cy="70" r="4" fill="#38bdf8" />
                 <line x1="100" y1="70" x2="250" y2="70" stroke="#38bdf8" strokeWidth="1.5" strokeDasharray="3 2" />
-                <text x="200" y="60" fill="#38bdf8" fontSize="9" fontFamily="monospace">v_max = √2K/m</text>
+                <text x="200" y="58" fill="#38bdf8" fontSize="10" fontFamily="monospace">v_max = √(2K/m)</text>
               </>
             )}
           </svg>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-xs">
-        <div>
-          <div className="flex justify-between text-slate-300 mb-1">
-            <span>Light Wavelength (&lambda;):</span>
-            <span className="font-mono text-yellow-300">{wavelength} nm</span>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-slate-950/80 p-4 rounded-xl border border-slate-800/80 text-xs">
+        <div className="min-w-0">
+          <div className="flex justify-between text-slate-300 mb-1.5">
+            <span>Light Wavelength (&lambda;)</span>
+            <span className="font-mono text-yellow-300 tabular-nums">{wavelength} nm</span>
           </div>
           <input
             type="range"
@@ -1320,10 +1340,10 @@ const PhotoelectricVisualizer: React.FC = () => {
           />
         </div>
 
-        <div>
-          <div className="flex justify-between text-slate-300 mb-1">
-            <span>Work Function (&phi;):</span>
-            <span className="font-mono text-cyan-300">{workFunction} eV</span>
+        <div className="min-w-0">
+          <div className="flex justify-between text-slate-300 mb-1.5">
+            <span>Work Function (&phi;)</span>
+            <span className="font-mono text-cyan-300 tabular-nums">{workFunction} eV</span>
           </div>
           <input
             type="range"
@@ -1350,48 +1370,46 @@ const BohrAtomVisualizer: React.FC = () => {
   const eI = (-13.6 / (initialN * initialN)).toFixed(2);
   const eF = (-13.6 / (finalN * finalN)).toFixed(2);
   const deltaE = (parseFloat(eI) - parseFloat(eF)).toFixed(2);
-  const emittedLambda = (1240 / parseFloat(deltaE)).toFixed(1);
+  const emittedLambda = parseFloat(deltaE) > 0 ? (1240 / parseFloat(deltaE)).toFixed(1) : "∞";
 
   const seriesName = finalN === 1 ? "Lyman (UV)" : finalN === 2 ? "Balmer (Visible)" : "Paschen (IR)";
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-        <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2">
+      <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800/80 space-y-3">
+        <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2 tabular-nums">
           <span className="text-purple-400 font-bold">Transition: n={initialN} &rarr; n={finalN}</span>
           <span className="text-cyan-400 font-bold">&Delta;E = {deltaE} eV</span>
           <span className="text-amber-400 font-bold">&lambda; = {emittedLambda} nm ({seriesName})</span>
         </div>
 
-        {/* Concentric Orbits SVG */}
-        <div className="h-44 w-full bg-slate-900 rounded-lg p-2 relative overflow-hidden border border-slate-800 flex items-center justify-center">
+        <div className="h-44 w-full bg-slate-900/70 rounded-lg p-2 relative overflow-hidden border border-slate-800/80 flex items-center justify-center">
           <svg className="w-full h-full" viewBox="0 0 300 160">
-            {/* Nucleus */}
             <circle cx="150" cy="80" r="6" fill="#ef4444" />
             <text x="150" y="83" fill="#ffffff" fontSize="6" textAnchor="middle" fontWeight="bold">+e</text>
 
-            {/* Orbits n=1, 2, 3, 4 */}
             <circle cx="150" cy="80" r="22" fill="none" stroke="#475569" strokeWidth="1" strokeDasharray="2 2" />
             <circle cx="150" cy="80" r="42" fill="none" stroke="#64748b" strokeWidth="1" strokeDasharray="2 2" />
             <circle cx="150" cy="80" r="62" fill="none" stroke="#94a3b8" strokeWidth="1" strokeDasharray="2 2" />
 
-            {/* Electron on initial orbit */}
-            <circle cx="150" cy={80 - initialN * 20} r="4" fill="#a855f7" />
-            <text x="165" y={80 - initialN * 20} fill="#c084fc" fontSize="8" fontFamily="monospace">e⁻ (n={initialN})</text>
+            <circle cx="150" cy={Math.max(12, 80 - initialN * 14)} r="4" fill="#a855f7" />
+            <text x="162" y={Math.max(16, 80 - initialN * 14)} fill="#c084fc" fontSize="9" fontFamily="monospace">e⁻ (n={initialN})</text>
           </svg>
         </div>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-xs">
-        <div>
-          <label className="text-slate-300 mb-1 block">Initial Level (n_i):</label>
-          <div className="flex gap-1">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-slate-950/80 p-4 rounded-xl border border-slate-800/80 text-xs">
+        <div className="min-w-0">
+          <label className="text-slate-300 mb-1.5 block">Initial Level (n_i)</label>
+          <div className="flex gap-1.5">
             {[2, 3, 4, 5].map((n) => (
               <button
                 key={n}
+                type="button"
+                disabled={n <= finalN}
                 onClick={() => setInitialN(n)}
-                className={`flex-1 py-1 rounded font-mono text-xs ${
-                  initialN === n ? "bg-purple-600 text-white" : "bg-slate-900 text-slate-400"
+                className={`flex-1 py-1.5 rounded-lg font-mono text-xs tabular-nums disabled:opacity-30 ${
+                  initialN === n ? "bg-purple-600 text-white" : "bg-slate-900 text-slate-400 border border-slate-800"
                 }`}
               >
                 n={n}
@@ -1400,15 +1418,19 @@ const BohrAtomVisualizer: React.FC = () => {
           </div>
         </div>
 
-        <div>
-          <label className="text-slate-300 mb-1 block">Final Level (n_f):</label>
-          <div className="flex gap-1">
+        <div className="min-w-0">
+          <label className="text-slate-300 mb-1.5 block">Final Level (n_f)</label>
+          <div className="flex gap-1.5">
             {[1, 2, 3].map((n) => (
               <button
                 key={n}
-                onClick={() => setFinalN(n)}
-                className={`flex-1 py-1 rounded font-mono text-xs ${
-                  finalN === n ? "bg-cyan-600 text-white" : "bg-slate-900 text-slate-400"
+                type="button"
+                onClick={() => {
+                  setFinalN(n);
+                  if (initialN <= n) setInitialN(n + 1);
+                }}
+                className={`flex-1 py-1.5 rounded-lg font-mono text-xs tabular-nums ${
+                  finalN === n ? "bg-cyan-600 text-white" : "bg-slate-900 text-slate-400 border border-slate-800"
                 }`}
               >
                 n={n}
@@ -1425,7 +1447,7 @@ const BohrAtomVisualizer: React.FC = () => {
    8. SPECIAL RELATIVITY VISUALIZER
    ========================================================================= */
 const RelativityVisualizer: React.FC = () => {
-  const [speedBeta, setSpeedBeta] = useState<number>(0.8); // v/c
+  const [speedBeta, setSpeedBeta] = useState<number>(0.8);
 
   const gamma = 1 / Math.sqrt(Math.max(0.001, 1 - speedBeta * speedBeta));
   const timeDilationFactor = gamma.toFixed(3);
@@ -1433,40 +1455,38 @@ const RelativityVisualizer: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
-        <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2">
-          <span className="text-blue-400 font-bold">Relative Velocity: v = {speedBeta} c</span>
-          <span className="text-amber-400 font-bold">Lorentz Factor: &gamma; = {timeDilationFactor}</span>
-          <span className="text-emerald-400 font-bold">Length Contraction: L/L₀ = {lengthContractionFactor}</span>
+      <div className="p-4 rounded-xl bg-slate-950/90 border border-slate-800/80 space-y-3">
+        <div className="flex items-center justify-between text-xs font-mono flex-wrap gap-2 tabular-nums">
+          <span className="text-blue-400 font-bold">v = {speedBeta} c</span>
+          <span className="text-amber-400 font-bold">&gamma; = {timeDilationFactor}</span>
+          <span className="text-emerald-400 font-bold">L/L₀ = {lengthContractionFactor}</span>
         </div>
 
-        <div className="h-40 w-full bg-slate-900 rounded-lg p-3 relative overflow-hidden border border-slate-800 flex items-center justify-around">
-          {/* Rest Frame Clock */}
-          <div className="text-center space-y-1">
-            <div className="text-[10px] font-mono text-slate-400">Rest Frame S' (Δt_p)</div>
-            <div className="w-16 h-20 border border-slate-700 bg-slate-950 rounded flex flex-col justify-between items-center py-1">
-              <div className="w-12 h-1 bg-slate-600 rounded" />
-              <div className="text-[10px] font-mono text-blue-400">&Delta;t_p = 1.0 s</div>
-              <div className="w-12 h-1 bg-slate-600 rounded" />
+        <div className="min-h-[148px] w-full bg-slate-900/70 rounded-lg p-3 relative overflow-hidden border border-slate-800/80 flex flex-wrap items-center justify-around gap-4 tabular-nums">
+          <div className="text-center space-y-1.5">
+            <div className="text-xs font-mono text-slate-300">Rest Frame S&apos; (&Delta;t_p)</div>
+            <div className="w-24 h-20 border border-slate-700 bg-slate-950 rounded-lg flex flex-col justify-between items-center py-1.5 mx-auto">
+              <div className="w-14 h-1 bg-slate-600 rounded" />
+              <div className="text-xs font-mono text-blue-400">&Delta;t_p = 1.0 s</div>
+              <div className="w-14 h-1 bg-slate-600 rounded" />
             </div>
           </div>
 
-          {/* Lab Frame Clock (Transverse diagonal path) */}
-          <div className="text-center space-y-1">
-            <div className="text-[10px] font-mono text-slate-400">Lab Frame S (Δt = γ Δt_p)</div>
-            <div className="w-28 h-20 border border-blue-900 bg-slate-950 rounded flex flex-col justify-between items-center py-1">
+          <div className="text-center space-y-1.5">
+            <div className="text-xs font-mono text-slate-300">Lab Frame S (&Delta;t = &gamma;&Delta;t_p)</div>
+            <div className="w-32 h-20 border border-blue-900 bg-slate-950 rounded-lg flex flex-col justify-between items-center py-1.5 mx-auto">
               <div className="w-24 h-1 bg-blue-500 rounded" />
-              <div className="text-[10px] font-mono text-amber-400">&Delta;t = {timeDilationFactor} s</div>
+              <div className="text-xs font-mono text-amber-400">&Delta;t = {timeDilationFactor} s</div>
               <div className="w-24 h-1 bg-blue-500 rounded" />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-xs">
-        <div className="flex justify-between text-slate-300 mb-1">
-          <span>Velocity Ratio (v/c):</span>
-          <span className="font-mono text-blue-300">{speedBeta} c</span>
+      <div className="bg-slate-950/80 p-4 rounded-xl border border-slate-800/80 text-xs">
+        <div className="flex justify-between text-slate-300 mb-1.5">
+          <span>Velocity Ratio (v/c)</span>
+          <span className="font-mono text-blue-300 tabular-nums">{speedBeta} c</span>
         </div>
         <input
           type="range"

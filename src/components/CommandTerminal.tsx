@@ -291,28 +291,28 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
             </button>
             <button
               onClick={() => handleCommandShortcut("/visualize", "compton")}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/50 font-mono text-[11px] transition-colors whitespace-nowrap shadow-sm"
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/50 font-mono text-xs transition-colors whitespace-nowrap shadow-sm"
             >
               <Activity className="w-3 h-3 text-cyan-400" />
               <span>/visualize compton (Kinematics)</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/visualize", "photoelectric")}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/50 font-mono text-[11px] transition-colors whitespace-nowrap shadow-sm"
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/50 font-mono text-xs transition-colors whitespace-nowrap shadow-sm"
             >
               <Activity className="w-3 h-3 text-cyan-400" />
               <span>/visualize photoelectric (V_s vs f)</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/visualize", "bohr_atom")}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/50 font-mono text-[11px] transition-colors whitespace-nowrap shadow-sm"
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/50 font-mono text-xs transition-colors whitespace-nowrap shadow-sm"
             >
               <Activity className="w-3 h-3 text-cyan-400" />
               <span>/visualize bohr_atom (Transitions)</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/visualize", "relativity")}
-              className="flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/50 font-mono text-[11px] transition-colors whitespace-nowrap shadow-sm"
+              className="flex items-center gap-1 px-2.5 py-1 rounded bg-cyan-950/70 hover:bg-cyan-900/70 text-cyan-300 border border-cyan-700/50 font-mono text-xs transition-colors whitespace-nowrap shadow-sm"
             >
               <Activity className="w-3 h-3 text-cyan-400" />
               <span>/visualize relativity (Light Clock)</span>
@@ -323,72 +323,72 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
         {/* Module 2: The /sandbox Socratic Engine Triggers */}
         {activeModuleTab === "module2" && (
           <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1">
-            <span className="text-amber-500/80 font-mono text-[10px] font-bold whitespace-nowrap">Ch1:</span>
+            <span className="text-amber-500/80 font-mono text-xs font-bold whitespace-nowrap">Ch1:</span>
             <button
               onClick={() => handleCommandShortcut("/sandbox", "The Blackbody Furnace")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <FlaskConical className="w-3 h-3 text-amber-400" />
               <span>/sandbox Furnace (T₁→2T₁)</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/sandbox", "The Photoelectric Circuit")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <FlaskConical className="w-3 h-3 text-amber-400" />
               <span>/sandbox Photoelectric Circuit</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/sandbox", "Billiard Ball Photons")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <FlaskConical className="w-3 h-3 text-amber-400" />
               <span>/sandbox Compton Backscatter</span>
             </button>
 
-            <span className="text-amber-500/80 font-mono text-[10px] font-bold whitespace-nowrap ml-1">Ch2:</span>
+            <span className="text-amber-500/80 font-mono text-xs font-bold whitespace-nowrap ml-1">Ch2:</span>
             <button
               onClick={() => handleCommandShortcut("/sandbox", "The Shrinking Box")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <FlaskConical className="w-3 h-3 text-amber-400" />
               <span>/sandbox Shrinking Box (L→L/2)</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/sandbox", "The Leaky Wall")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <FlaskConical className="w-3 h-3 text-amber-400" />
               <span>/sandbox Leaky Wall (Tunneling)</span>
             </button>
 
-            <span className="text-amber-500/80 font-mono text-[10px] font-bold whitespace-nowrap ml-1">Ch3:</span>
+            <span className="text-amber-500/80 font-mono text-xs font-bold whitespace-nowrap ml-1">Ch3:</span>
             <button
               onClick={() => handleCommandShortcut("/sandbox", "The Electron Elevator")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <FlaskConical className="w-3 h-3 text-amber-400" />
               <span>/sandbox Electron Elevator (n=4)</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/sandbox", "Quantum Address Invalid")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <FlaskConical className="w-3 h-3 text-amber-400" />
               <span>/sandbox Address (n=2, l=2)</span>
             </button>
 
-            <span className="text-amber-500/80 font-mono text-[10px] font-bold whitespace-nowrap ml-1">Ch4:</span>
+            <span className="text-amber-500/80 font-mono text-xs font-bold whitespace-nowrap ml-1">Ch4:</span>
             <button
               onClick={() => handleCommandShortcut("/sandbox", "The Relativistic Train")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <FlaskConical className="w-3 h-3 text-amber-400" />
               <span>/sandbox Relativistic Train (0.8c)</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/sandbox", "The Heavy Sprinter")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-amber-950/60 hover:bg-amber-900/60 text-amber-300 border border-amber-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <FlaskConical className="w-3 h-3 text-amber-400" />
               <span>/sandbox Heavy Sprinter (0.99c)</span>
@@ -397,7 +397,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
             {/* Quick Socratic Resolution trigger */}
             <button
               onClick={() => handleCommandShortcut("/sandbox", "resolution")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-700/50 font-mono text-[11px] transition-colors whitespace-nowrap ml-2 shadow-sm"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-950/70 hover:bg-emerald-900/70 text-emerald-300 border border-emerald-700/50 font-mono text-xs transition-colors whitespace-nowrap ml-2 shadow-sm"
             >
               <BrainCircuit className="w-3 h-3 text-emerald-400" />
               <span>💡 Reveal Socratic Resolution</span>
@@ -408,93 +408,93 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
         {/* Module 1: /lecture & /derive Quick Buttons */}
         {activeModuleTab === "module1" && (
           <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-1">
-            <span className="text-slate-500 font-mono text-[10px] whitespace-nowrap">Ch1:</span>
+            <span className="text-slate-500 font-mono text-xs whitespace-nowrap">Ch1:</span>
             <button
               onClick={() => handleCommandShortcut("/derive", "Relativistic Compton Shift Formula")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <Binary className="w-3 h-3 text-purple-400" />
               <span>/derive Compton</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/lecture", "Photoelectric Effect and Work Function")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 border border-sky-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 border border-sky-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <BookOpen className="w-3 h-3 text-sky-400" />
               <span>/lecture Photoelectric</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/derive", "Wien Displacement and Stefan-Boltzmann Laws")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <Binary className="w-3 h-3 text-purple-400" />
               <span>/derive Wien &amp; Stefan</span>
             </button>
 
-            <span className="text-slate-500 font-mono text-[10px] whitespace-nowrap ml-1">Ch2:</span>
+            <span className="text-slate-500 font-mono text-xs whitespace-nowrap ml-1">Ch2:</span>
             <button
               onClick={() => handleCommandShortcut("/derive", "Infinite Square Well Wavefunctions and Energy Eigenvalues")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <Binary className="w-3 h-3 text-purple-400" />
               <span>/derive Infinite Well</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/derive", "De Broglie Matter Wavelength")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <Binary className="w-3 h-3 text-purple-400" />
               <span>/derive de Broglie</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/lecture", "Quantum Barrier Tunneling and Transmission Coefficient")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 border border-sky-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 border border-sky-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <BookOpen className="w-3 h-3 text-sky-400" />
               <span>/lecture Tunneling</span>
             </button>
 
-            <span className="text-slate-500 font-mono text-[10px] whitespace-nowrap ml-1">Ch3:</span>
+            <span className="text-slate-500 font-mono text-xs whitespace-nowrap ml-1">Ch3:</span>
             <button
               onClick={() => handleCommandShortcut("/derive", "Bohr Hydrogen Orbit Radii and Energy States")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <Binary className="w-3 h-3 text-purple-400" />
               <span>/derive Bohr Radii</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/derive", "Rydberg Formula and Spectral Transitions")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <Binary className="w-3 h-3 text-purple-400" />
               <span>/derive Rydberg Series</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/lecture", "Four Quantum Numbers and Dipole Selection Rules")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 border border-sky-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-sky-950/60 hover:bg-sky-900/60 text-sky-300 border border-sky-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <BookOpen className="w-3 h-3 text-sky-400" />
               <span>/lecture Quantum Numbers</span>
             </button>
 
-            <span className="text-slate-500 font-mono text-[10px] whitespace-nowrap ml-1">Ch4:</span>
+            <span className="text-slate-500 font-mono text-xs whitespace-nowrap ml-1">Ch4:</span>
             <button
               onClick={() => handleCommandShortcut("/derive", "Relativistic Time Dilation via Transverse Light-Clock")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <Binary className="w-3 h-3 text-purple-400" />
               <span>/derive Time Dilation</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/derive", "Relativistic Length Contraction")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <Binary className="w-3 h-3 text-purple-400" />
               <span>/derive Length Contraction</span>
             </button>
             <button
               onClick={() => handleCommandShortcut("/derive", "Lorentz Coordinate Transformations and Velocity Addition")}
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-[11px] transition-colors whitespace-nowrap"
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-purple-950/60 hover:bg-purple-900/60 text-purple-300 border border-purple-800/40 font-mono text-xs transition-colors whitespace-nowrap"
             >
               <Binary className="w-3 h-3 text-purple-400" />
               <span>/derive Lorentz Transforms</span>
@@ -534,7 +534,7 @@ export const CommandTerminal: React.FC<CommandTerminalProps> = ({
                     : "bg-slate-950/80 border border-slate-800/90 text-slate-200 rounded-tl-none"
                 }`}
               >
-                <div className="flex items-center justify-between mb-2 text-[11px] opacity-70">
+                <div className="flex items-center justify-between mb-2 text-xs opacity-70">
                   <span className="font-semibold uppercase tracking-wider font-mono">
                     {m.sender === "user" ? "Engineering Student" : "Autonomous Core Engine"}
                   </span>

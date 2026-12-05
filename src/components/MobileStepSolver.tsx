@@ -399,7 +399,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
                 <div className="flex items-center gap-2 shrink-0">
                   {localCheck.badgeText && (
                     <span
-                      className={`text-[11px] font-mono font-semibold ${
+                      className={`text-xs font-mono font-semibold ${
                         localCheck.status === "value-correct" ||
                         localCheck.status === "formula-match"
                           ? "text-emerald-400"
@@ -414,7 +414,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
 
                   {!localCheck.badgeText && aiStepCheck && (
                     <span
-                      className={`text-[11px] font-mono ${
+                      className={`text-xs font-mono ${
                         aiStepCheck.isCorrect ? "text-emerald-400" : "text-amber-400"
                       }`}
                     >
@@ -565,7 +565,7 @@ export const MobileStepSolver: React.FC<MobileStepSolverProps> = ({
                       const target = focusedLineIdx ?? lines.length - 1;
                       handleLineChange(target, s.latex);
                     }}
-                    className="text-[11px] font-mono text-cyan-400 hover:underline"
+                    className="text-xs font-mono text-cyan-400 hover:underline"
                   >
                     Copy to line
                   </button>

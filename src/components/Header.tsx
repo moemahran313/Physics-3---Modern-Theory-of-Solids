@@ -258,7 +258,7 @@ export const Header: React.FC<HeaderProps> = ({
 
           {/* Instant Search Results Dropdown (Desktop) */}
           {isSearchOpen && hasQuery && (
-            <div className="absolute left-0 right-0 top-full mt-2 bg-slate-900/98 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden z-50 max-h-[75vh] overflow-y-auto backdrop-blur-md divide-y divide-slate-800/80">
+            <div className="absolute left-0 right-0 top-full mt-2 bg-slate-900/95 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden z-50 max-h-[75vh] overflow-y-auto backdrop-blur-md divide-y divide-slate-800/80">
               <div className="px-4 py-2 bg-slate-950/80 flex items-center justify-between text-xs text-slate-400">
                 <span>
                   Results for &quot;<strong className="text-white">{searchQuery}</strong>&quot;
@@ -434,7 +434,7 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Expandable Search Input for Mobile Phones & Tablets */}
       {isMobileSearchActive && (
-        <div className="lg:hidden px-3 pb-3 pt-1 border-t border-slate-800/80 bg-slate-950 animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className="lg:hidden px-3 pb-3 pt-1 border-t border-slate-800/80 bg-slate-950 transition-all">
           <div className="relative">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
             <input

@@ -113,10 +113,10 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Sheet Header Hero */}
-      <div className="mobile-pad-hero p-4 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-xl">
+      {/* Sheet Header */}
+      <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5">
+          <div className="space-y-1.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
               <span className="text-cyan-400 font-semibold">Sheet {sheet.number}</span>
               <span aria-hidden="true" className="text-slate-600">·</span>
@@ -136,25 +136,25 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-2 pt-2 md:pt-0">
+          <div className="flex flex-wrap items-center gap-2 pt-1 md:pt-0 shrink-0">
             <button
               onClick={() => window.print()}
               title="Print Sheet / Export to PDF"
-              className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition-colors min-h-[44px] flex items-center gap-1.5"
+              className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 transition-colors min-h-[44px] flex items-center gap-1.5"
             >
               <Printer className="w-3.5 h-3.5" />
               <span>Print / PDF</span>
             </button>
             <button
               onClick={onOpenConstants}
-              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-medium text-slate-200 transition-colors min-h-[44px] text-center"
+              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 transition-colors min-h-[44px] text-center"
             >
-              Constants Keypad
+              Constants
             </button>
             {onOpenChapterExam && (
               <button
                 onClick={() => onOpenChapterExam(`ch${sheet.number}` as ChapterId)}
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors min-h-[44px] flex items-center justify-center gap-1.5 shadow-md shadow-indigo-600/20"
+                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors min-h-[44px] flex items-center justify-center gap-1.5"
                 title={`Launch Chapter ${sheet.number} Examination & Assessment`}
               >
                 <ShieldCheck className="w-4 h-4 text-cyan-300" />
@@ -164,65 +164,65 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
             {onOpenExamTrainer && (
               <button
                 onClick={onOpenExamTrainer}
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-medium text-white transition-colors min-h-[44px] text-center"
+                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition-colors min-h-[44px] text-center"
               >
-                Cram This Sheet
+                Mocks
               </button>
             )}
           </div>
         </div>
 
         {/* Filter & Search Toolbar */}
-        <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3">
-          {/* Scrollable pill buttons */}
-          <div className="flex items-center p-1 rounded-xl bg-slate-950 border border-slate-800 w-full sm:w-auto overflow-x-auto scrollbar-none">
+        <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3">
+          {/* Segmented Section Tabs */}
+          <div className="flex items-center p-1 rounded-xl bg-slate-950/80 border border-slate-800/80 w-full sm:w-auto overflow-x-auto scrollbar-none">
             <button
               onClick={() => setActiveSection("all")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all min-h-[36px] ${
-                activeSection === "all" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
+              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[36px] ${
+                activeSection === "all" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <span className="sm:hidden">All ({totalCount})</span>
-              <span className="hidden sm:inline">Full Masterclass ({totalCount})</span>
+              <span className="sm:hidden tabular-nums">All ({totalCount})</span>
+              <span className="hidden sm:inline tabular-nums">Full Masterclass ({totalCount})</span>
             </button>
             <button
               onClick={() => setActiveSection("theory")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all min-h-[36px] ${
-                activeSection === "theory" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
+              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[36px] ${
+                activeSection === "theory" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <span className="sm:hidden">Theory ({sheet.theoryParts.length})</span>
-              <span className="hidden sm:inline">Part (I): Theory & Proofs ({sheet.theoryParts.length})</span>
+              <span className="sm:hidden tabular-nums">Theory ({sheet.theoryParts.length})</span>
+              <span className="hidden sm:inline tabular-nums">Part (I): Theory &amp; Proofs ({sheet.theoryParts.length})</span>
             </button>
             <button
               onClick={() => setActiveSection("problems")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all min-h-[36px] ${
-                activeSection === "problems" ? "bg-indigo-600 text-white shadow-sm" : "text-slate-400 hover:text-slate-200"
+              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[36px] ${
+                activeSection === "problems" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <span className="sm:hidden">Problems ({sheet.solvedProblems.length})</span>
-              <span className="hidden sm:inline">Part (II): Problems ({sheet.solvedProblems.length})</span>
+              <span className="sm:hidden tabular-nums">Problems ({sheet.solvedProblems.length})</span>
+              <span className="hidden sm:inline tabular-nums">Part (II): Problems ({sheet.solvedProblems.length})</span>
             </button>
             <button
               onClick={() => setActiveSection("exam")}
-              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all min-h-[36px] flex items-center justify-center gap-1.5 ${
-                activeSection === "exam" ? "bg-cyan-600 text-white shadow-sm" : "text-cyan-400 hover:text-cyan-200"
+              className={`flex-1 sm:flex-none px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors min-h-[36px] flex items-center justify-center gap-1.5 ${
+                activeSection === "exam" ? "bg-cyan-600 text-white" : "text-cyan-400 hover:text-cyan-200"
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span className="sm:hidden">Examine ({chapterExamCount})</span>
-              <span className="hidden sm:inline">Part (III): Examine Sheet {sheet.number} ({chapterExamCount})</span>
+              <span className="sm:hidden tabular-nums">Examine ({chapterExamCount})</span>
+              <span className="hidden sm:inline tabular-nums">Part (III): Examine Sheet {sheet.number} ({chapterExamCount})</span>
             </button>
           </div>
 
           <div className="relative w-full sm:w-64">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
             <input
               type="text"
               placeholder={`Filter in Sheet ${sheet.number}...`}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-indigo-500"
             />
           </div>
         </div>
@@ -231,17 +231,17 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
       {/* Part (I): Theory & Official Proofs */}
       {(activeSection === "all" || activeSection === "theory") && (
         <section className="space-y-3 sm:space-y-4">
-          <div className="flex items-center gap-2 pb-1 border-b border-slate-800">
+          <div className="flex items-center gap-2 pb-1.5 border-b border-slate-800/80">
             <BookOpen className="w-4 h-4 text-cyan-400 shrink-0" />
             <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
               Part (I): Theory, Proofs &amp; Course Derivations
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0">
             {filteredTheory.map((item) => (
-              <TheoryCard 
-                key={item.id} 
+              <TheoryCard
+                key={item.id}
                 item={item}
                 isHighlighted={highlightedId === item.id}
                 onCopy={copyToClipboard}
@@ -255,41 +255,41 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
       {/* Part (II): Solved Analytical Problems */}
       {(activeSection === "all" || activeSection === "problems") && (
         <section className="space-y-3 sm:space-y-4 pt-2">
-          {/* Chapter Examination Callout Banner */}
+          {/* Chapter Examination Callout Row */}
           {onOpenChapterExam && (
-            <div className="p-4 rounded-2xl bg-indigo-950/40 border border-indigo-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-lg">
-              <div className="space-y-1">
+            <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-900/70 border border-indigo-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="space-y-1 min-w-0">
                 <div className="flex items-center gap-2 text-xs font-mono text-cyan-300 font-semibold">
-                  <ShieldCheck className="w-4 h-4 text-cyan-400" />
+                  <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
                   <span>Interactive Testing Engine for Sheet {sheet.number}</span>
                 </div>
-                <p className="text-xs text-slate-300">
-                  Test your answers on Sheet {sheet.number} problems with real-time numerical analysis, analytical tolerances, and Modern Academy exam trap warnings.
+                <p className="text-sm text-slate-300 leading-relaxed">
+                  Test your answers on Sheet {sheet.number} problems with step-by-step AI grading and exam trap feedback.
                 </p>
               </div>
               <button
                 onClick={() => onOpenChapterExam(`ch${sheet.number}` as ChapterId)}
-                className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition-colors shrink-0 flex items-center justify-center gap-2 shadow-md shadow-indigo-600/30 min-h-[44px]"
+                className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition-colors shrink-0 flex items-center justify-center gap-2 min-h-[44px]"
               >
-                <span>Launch Sheet {sheet.number} Exam Suite</span>
+                <span>Launch Sheet {sheet.number} Exam</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           )}
 
-          <div className="flex items-center justify-between pb-1.5 border-b border-slate-800">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between pb-1.5 border-b border-slate-800/80">
+            <div className="flex items-center gap-2 min-w-0">
               <FileCheck2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
+              <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight truncate">
                 Part (II): Solved Numerical Problems
               </h2>
             </div>
-            <span className="text-xs text-slate-400 font-mono tabular-nums">
+            <span className="text-xs text-slate-400 font-mono tabular-nums shrink-0">
               {filteredProblems.length} Items
             </span>
           </div>
 
-          <div className="space-y-3 sm:space-y-4">
+          <div className="divide-y divide-slate-800/70 sm:divide-y-0 sm:space-y-4">
             {filteredProblems.map((prob) => {
               const isExpanded = !!expandedProblems[prob.id];
               return (
@@ -336,13 +336,13 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
   return (
     <div
       id={item.id}
-      className={`mobile-optimized-card scroll-mt-20 p-4 sm:p-5 rounded-2xl bg-slate-900 border transition-all flex flex-col justify-between space-y-3.5 h-full ${
+      className={`min-w-0 scroll-mt-20 py-4 sm:p-5 sm:rounded-2xl sm:bg-slate-900/70 sm:border transition-colors flex flex-col justify-between space-y-3.5 h-full ${
         isHighlighted
-          ? "border-indigo-400 ring-2 ring-indigo-500/40"
-          : "border-slate-800 hover:border-slate-700/80"
+          ? "sm:border-indigo-400 ring-2 ring-indigo-500/40"
+          : "sm:border-slate-800/80 sm:hover:border-slate-700"
       }`}
     >
-      <div className="space-y-3">
+      <div className="space-y-3 min-w-0">
         {/* Title & Copy */}
         <div className="flex items-start justify-between gap-2.5">
           <h3 className="text-base sm:text-lg font-semibold text-white leading-snug tracking-tight">
@@ -350,7 +350,7 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
           </h3>
           <button
             onClick={() => onCopy(item.statement, item.id)}
-            className="p-1.5 rounded-lg bg-slate-950 text-slate-400 hover:text-slate-200 border border-slate-800/80 transition-colors shrink-0 active:scale-95"
+            className="p-2 rounded-lg bg-slate-950/80 text-slate-400 hover:text-slate-200 border border-slate-800/80 transition-colors shrink-0 min-h-[38px] min-w-[38px] flex items-center justify-center"
             title="Copy statement"
             aria-label="Copy statement"
           >
@@ -358,18 +358,18 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
           </button>
         </div>
 
-        {/* Statement (With inline Math support) */}
-        <div className="text-[15px] sm:text-base text-slate-200 leading-[1.65]">
+        {/* Statement */}
+        <div className="text-[15px] sm:text-base text-slate-200 leading-[1.65] min-w-0">
           <FormattedContent content={item.statement} />
         </div>
 
-        {/* Official Proof / Derivation */}
+        {/* Official Proof / Derivation (Hairline divider instead of inner card box) */}
         {item.proofOrDerivation && (
-          <div className="rounded-xl bg-slate-950/95 border border-indigo-900/50 shadow-inner overflow-hidden">
-            <div className="flex items-center justify-between px-3 py-2 bg-indigo-950/40 border-b border-indigo-900/40">
+          <div className="pt-3 border-t border-slate-800/70 space-y-2 min-w-0">
+            <div className="flex items-center justify-between gap-2">
               <button
                 onClick={() => setIsDerivationOpen(!isDerivationOpen)}
-                className="flex items-center gap-2 text-left group"
+                className="flex items-center gap-2 text-left group min-h-[34px]"
                 aria-expanded={isDerivationOpen}
               >
                 <Sparkles className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
@@ -384,7 +384,7 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
               </button>
               <button
                 onClick={() => onCopy(item.proofOrDerivation!, `${item.id}-proof`)}
-                className="p-1.5 rounded-md text-slate-400 hover:text-indigo-200 hover:bg-indigo-900/40 transition-colors shrink-0"
+                className="p-1.5 rounded-md text-slate-400 hover:text-indigo-200 hover:bg-slate-800 transition-colors shrink-0"
                 title="Copy official derivation LaTeX"
                 aria-label="Copy derivation"
               >
@@ -395,20 +395,20 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
                 )}
               </button>
             </div>
-            <div className={`p-3.5 sm:p-4 text-[15px] sm:text-base text-slate-200 leading-[1.65] overflow-x-auto max-w-full ${isDerivationOpen ? "block" : "hidden print:block"}`}>
+            <div className={`text-[15px] sm:text-base text-slate-200 leading-[1.65] overflow-x-auto max-w-full ${isDerivationOpen ? "block" : "hidden print:block"}`}>
               <FormattedContent content={item.proofOrDerivation} />
             </div>
           </div>
         )}
 
         {/* Governing Equations */}
-        <div className="space-y-1.5 pt-1">
+        <div className="space-y-1.5 pt-2 border-t border-slate-800/70 min-w-0">
           <span className="text-xs font-bold tracking-wider text-slate-400 uppercase font-mono block">
             Governing Equations:
           </span>
           <div className="space-y-1.5">
             {item.keyFormulas.map((formula, idx) => (
-              <div key={idx} className="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800/80 overflow-x-auto max-w-full text-center scrollbar-none">
+              <div key={idx} className="px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800/60 overflow-x-auto max-w-full text-center scrollbar-none">
                 <MathView math={formula} displayMode={true} />
               </div>
             ))}
@@ -417,7 +417,7 @@ const TheoryCard: React.FC<TheoryCardProps> = ({ item, isHighlighted = false, on
       </div>
 
       {/* Course Takeaway */}
-      <div className="mt-auto pt-3 border-t border-slate-800/80 text-sm text-amber-300/95 leading-relaxed">
+      <div className="mt-auto pt-3 border-t border-slate-800/70 text-sm text-amber-300/95 leading-relaxed min-w-0">
         <span className="font-semibold text-amber-200">Takeaway: </span>
         <FormattedContent content={item.takeaway} />
       </div>
@@ -459,16 +459,16 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
   return (
     <div
       id={problem.id}
-      className={`mobile-optimized-card scroll-mt-20 rounded-2xl bg-slate-900 border overflow-hidden transition-all shadow-sm ${
+      className={`min-w-0 scroll-mt-20 sm:rounded-2xl sm:bg-slate-900/70 sm:border overflow-hidden transition-colors ${
         isHighlighted
-          ? "border-cyan-400 ring-2 ring-cyan-500/40"
-          : "border-slate-800"
+          ? "sm:border-cyan-400 ring-2 ring-cyan-500/40"
+          : "sm:border-slate-800/80"
       }`}
     >
       {/* Problem Header (Tap to toggle) */}
       <div
         onClick={onToggle}
-        className="p-3.5 sm:p-4 cursor-pointer hover:bg-slate-800/40 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 select-none"
+        className="py-3.5 sm:p-4 cursor-pointer hover:bg-slate-900/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 select-none"
       >
         <div className="flex items-start sm:items-center gap-3 min-w-0">
           <span className="font-mono text-sm sm:text-base font-bold tabular-nums text-cyan-400 shrink-0 mt-0.5 sm:mt-0">
@@ -484,10 +484,10 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 pt-1.5 sm:pt-0 border-t sm:border-t-0 border-slate-800/60">
+        <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 pt-1.5 sm:pt-0">
           {stepScore !== null && (
             <span className="text-xs font-mono font-bold tabular-nums px-2 py-0.5 rounded bg-indigo-950 text-cyan-300 border border-indigo-500/50">
-              {stepScore}% Step Credit
+              {stepScore}% Credit
             </span>
           )}
           <span className="text-xs font-mono tabular-nums text-slate-400">
@@ -506,16 +506,16 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
       <div
         className={`${
           isExpanded ? "block" : "hidden print:block"
-        } px-3.5 py-3.5 sm:p-5 border-t border-slate-800/80 bg-slate-950/50 space-y-4 text-[15px] sm:text-base`}
+        } py-3.5 sm:p-5 border-t border-slate-800/70 space-y-4 text-[15px] sm:text-base min-w-0`}
       >
-        {/* Statement (Unboxed for full mobile width) */}
-        <div className="text-slate-100 leading-[1.65] text-[15px] sm:text-base">
+        {/* Statement */}
+        <div className="text-slate-100 leading-[1.65] text-[15px] sm:text-base min-w-0">
           <FormattedContent content={problem.statement} />
         </div>
 
         {/* Unboxed Given & Required Bar */}
-        <div className="py-2.5 border-y border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs sm:text-sm">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <div className="py-2.5 border-y border-slate-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs sm:text-sm min-w-0">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
             <span className="text-indigo-400 font-bold uppercase text-xs">Given:</span>
             {problem.givenParameters.map((p, i) => (
               <span key={i} className="inline-flex items-center gap-1 text-slate-200">
@@ -524,7 +524,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-800/50">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-800/50 min-w-0">
             <span className="text-cyan-400 font-bold uppercase text-xs">Find:</span>
             {problem.requiredAnswers.map((r, i) => (
               <span key={i} className="inline-flex items-center gap-1 text-slate-100">
@@ -534,9 +534,9 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           </div>
         </div>
 
-        {/* Clean Segmented Switcher: Solution Steps vs Interactive Notebook */}
+        {/* Clean Segmented Switcher */}
         <div className="flex items-center justify-between gap-2">
-          <div className="inline-flex p-1 rounded-lg bg-slate-900 border border-slate-800">
+          <div className="inline-flex p-1 rounded-lg bg-slate-950/80 border border-slate-800/80">
             <button
               type="button"
               onClick={() => {
@@ -579,7 +579,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
                   problem.id
                 );
               }}
-              className="flex items-center gap-1 text-xs text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 active:scale-95"
+              className="flex items-center gap-1 text-xs text-slate-400 hover:text-white px-2.5 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800/80 min-h-[34px]"
             >
               {copiedId === problem.id ? (
                 <Check className="w-3.5 h-3.5 text-emerald-400" />
@@ -610,11 +610,11 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           />
         )}
 
-        {/* Clean Unboxed Step-by-Step Solution Breakdown (Hairline dividers, zero box-in-box) */}
+        {/* Clean Unboxed Step-by-Step Solution Breakdown */}
         {showSolutionSteps && (
-          <div className="divide-y divide-slate-800/70 border-t border-slate-800">
+          <div className="divide-y divide-slate-800/70 border-t border-slate-800/80">
             {/* Step 0: Starting Formula */}
-            <div className="py-3 space-y-1.5">
+            <div className="py-3 space-y-1.5 min-w-0">
               <span className="text-xs font-mono font-bold uppercase text-indigo-300 block">
                 Governing Law
               </span>
@@ -625,7 +625,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
 
             {/* Numbered Step Rows */}
             {problem.officialSolution.calculationSteps.map((s, idx) => (
-              <div key={idx} className="py-3 space-y-1.5">
+              <div key={idx} className="py-3 space-y-1.5 min-w-0">
                 <div className="flex items-baseline gap-2 text-sm sm:text-[15px]">
                   <span className="font-mono text-cyan-400 font-bold tabular-nums">{idx + 1}.</span>
                   <span className="font-semibold text-white">{s.step}</span>
@@ -647,7 +647,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
             {problem.pitfallWarning && (
               <div className="pt-3 text-amber-300/95 flex items-start gap-2 text-sm leading-relaxed">
                 <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
-                <div className="leading-relaxed">
+                <div className="leading-relaxed min-w-0">
                   <strong className="font-mono text-xs uppercase text-amber-300 mr-1.5">
                     Exam Trap:
                   </strong>

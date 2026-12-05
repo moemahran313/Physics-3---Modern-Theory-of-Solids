@@ -89,54 +89,6 @@ html, body {
 }
 
 /* ==========================================================================
-   Mobile-first Ergonomic Spacing (360px - 430px device widths)
-   ========================================================================== */
-@media (max-width: 639px) {
-  .main-workspace-container {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
-    padding-top: 0.625rem;
-    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom, 0px));
-  }
-
-  .mobile-tight-grid {
-    gap: 0.625rem;
-  }
-
-  .mobile-text-title {
-    font-size: 1.25rem;
-    line-height: 1.35;
-  }
-
-  .mobile-text-body {
-    font-size: 0.9375rem; /* 15px */
-    line-height: 1.65;
-  }
-
-  .mobile-pad-hero {
-    padding: 0.875rem;
-  }
-
-  .latex-display-container {
-    padding: 0.25rem 0;
-    margin: 0.25rem 0;
-  }
-}
-
-/* Ultra-compact viewport tweak (< 375px) */
-@media (max-width: 374px) {
-  .main-workspace-container {
-    padding-left: 0.5rem;
-    padding-right: 0.5rem;
-  }
-
-  .katex {
-    font-size: 0.98em;
-  }
-}
-
-
-/* ==========================================================================
    Physical Paper Print Stylesheet (@media print)
    Optimized for high-yield study sheets, exam derivations, and formula sheets
    ========================================================================== */
@@ -176,7 +128,7 @@ html, body {
   }
 
   /* Unconstrain workspace layout for continuous paper flow */
-  .main-workspace-container {
+  main {
     padding: 0 !important;
     margin: 0 !important;
     max-width: 100% !important;
@@ -188,9 +140,7 @@ html, body {
   .rounded-xl,
   .rounded-lg,
   .bg-slate-900,
-  .bg-slate-950,
-  .bg-slate-850,
-  .mobile-optimized-card {
+  .bg-slate-950 {
     background: #ffffff !important;
     color: #0f172a !important;
     border: 1px solid #cbd5e1 !important;

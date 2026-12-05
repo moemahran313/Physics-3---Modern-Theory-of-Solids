@@ -87,15 +87,16 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Top Banner */}
-      <div className="p-4 sm:p-6 rounded-2xl bg-gradient-to-br from-emerald-950/40 via-slate-950 to-indigo-950/30 border border-emerald-900/40 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono text-xs border border-emerald-500/30 flex items-center gap-1.5">
-              <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Global Equation Master</span>
+      {/* Top Header */}
+      <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+        <div className="space-y-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+            <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
+              <FileSpreadsheet className="w-3.5 h-3.5" />
+              <span>Global Equations</span>
             </span>
-            <span className="text-xs text-slate-400 font-mono tabular-nums">{GLOBAL_FORMULAS_MASTER.length} Formulas</span>
+            <span aria-hidden="true" className="text-slate-600">·</span>
+            <span className="tabular-nums">{GLOBAL_FORMULAS_MASTER.length} Formulas</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
             Authoritative Equations Cheatsheet
@@ -105,18 +106,18 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 self-start md:self-auto">
+        <div className="flex items-center gap-2 self-start md:self-auto shrink-0">
           <button
             onClick={() => window.print()}
             title="Print Formula Sheet / PDF"
-            className="px-3.5 py-2 sm:py-2.5 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/40 border border-emerald-500/50 text-emerald-200 text-xs font-medium transition-colors min-h-[40px] flex items-center gap-1.5"
+            className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-emerald-300 text-xs font-medium transition-colors min-h-[44px] flex items-center gap-1.5"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Print Sheet</span>
           </button>
           <button
             onClick={onOpenConstants}
-            className="px-4 py-2 sm:py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 text-xs font-medium transition-colors min-h-[40px]"
+            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors min-h-[44px]"
           >
             View Constants
           </button>
@@ -125,16 +126,16 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3">
-        {/* Chapter Pills */}
+        {/* Chapter Tabs */}
         <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
           {chapters.map((ch) => (
             <button
               key={ch.id}
               onClick={() => setSelectedChapter(ch.id)}
-              className={`px-3 py-1.5 sm:py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-all min-h-[36px] ${
+              className={`px-3 py-1.5 sm:py-2 rounded-xl text-xs font-medium whitespace-nowrap transition-colors min-h-[38px] ${
                 selectedChapter === ch.id
-                  ? "bg-emerald-600 text-white shadow-sm"
-                  : "bg-slate-900 text-slate-400 hover:text-slate-200 border border-slate-800"
+                  ? "bg-emerald-600 text-white"
+                  : "bg-slate-900/70 text-slate-400 hover:text-slate-200 border border-slate-800/80"
               }`}
             >
               {ch.label}
@@ -144,33 +145,33 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
 
         {/* Search Input */}
         <div className="relative w-full sm:w-72">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+          <Search className="w-4 h-4 text-slate-400 absolute left-3 top-3" />
           <input
             type="text"
             placeholder="Search equations, symbols, units..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+            className="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950/80 border border-slate-800 text-sm text-slate-200 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
           />
         </div>
       </div>
 
       {/* Equation Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0">
         {filteredFormulas.map((eq) => (
           <div
             key={eq.id}
             id={eq.id}
-            className={`scroll-mt-20 p-4 sm:p-5 rounded-2xl bg-slate-900 border transition-all flex flex-col justify-between space-y-3 sm:space-y-4 ${
+            className={`min-w-0 scroll-mt-20 py-4 sm:p-5 sm:rounded-2xl sm:bg-slate-900/70 sm:border transition-colors flex flex-col justify-between space-y-3.5 ${
               highlightedId === eq.id
-                ? "border-emerald-400 ring-2 ring-emerald-500/40"
-                : "border-slate-800 hover:border-slate-700"
+                ? "sm:border-emerald-400 ring-2 ring-emerald-500/40"
+                : "sm:border-slate-800/80 sm:hover:border-slate-700"
             }`}
           >
-            <div>
+            <div className="min-w-0">
               <div className="flex items-start justify-between gap-2">
-                <div>
-                  <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider block">
+                <div className="min-w-0">
+                  <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider block truncate">
                     {getChapterName(eq.chapterId)}
                   </span>
                   <h3 className="text-base sm:text-lg font-semibold text-white tracking-tight mt-0.5">
@@ -179,7 +180,7 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
                 </div>
                 <button
                   onClick={() => handleCopy(eq.latex, eq.id)}
-                  className="p-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors border border-slate-800 shrink-0 min-h-[38px] min-w-[38px] flex items-center justify-center"
+                  className="p-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors border border-slate-800/80 shrink-0 min-h-[40px] min-w-[40px] flex items-center justify-center"
                   title="Copy LaTeX formula"
                   aria-label="Copy LaTeX formula"
                 >
@@ -191,26 +192,26 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
                 </button>
               </div>
 
-              {/* LaTeX Formula Display (Horizontal scroll for long equations) */}
-              <div className="mt-3 p-3 rounded-xl bg-slate-950 border border-slate-800/80 overflow-x-auto max-w-full flex items-center justify-center">
+              {/* Elevated Math Inset */}
+              <div className="mt-3 px-3 py-2.5 rounded-xl bg-slate-950/80 border border-slate-800/60 overflow-x-auto max-w-full flex items-center justify-center">
                 <MathView math={eq.latex} displayMode={true} />
               </div>
             </div>
 
-            {/* Variable Definitions & Notes */}
-            <div className="space-y-2.5 pt-2.5 border-t border-slate-800/80 text-sm">
+            {/* Variable Definitions & Notes (Unboxed with hairline divider) */}
+            <div className="space-y-2 pt-3 border-t border-slate-800/70 text-sm min-w-0">
               <div className="space-y-1">
                 <span className="text-xs font-bold text-slate-400 uppercase font-mono block">
                   Variables &amp; SI Units ({eq.typicalUnits}):
                 </span>
-                <p className="text-xs sm:text-sm font-mono text-indigo-300 leading-relaxed bg-slate-950/60 p-2.5 rounded-lg border border-slate-800/60 break-words">
+                <p className="text-sm font-mono text-indigo-300 leading-relaxed break-words">
                   {eq.variables}
                 </p>
               </div>
 
               {eq.notes && (
-                <div className="text-sm text-slate-200 leading-relaxed bg-slate-950/40 p-2.5 rounded-lg border border-slate-800/50">
-                  💡 {eq.notes}
+                <div className="text-sm text-slate-300 leading-relaxed pt-1 border-t border-slate-800/40">
+                  {eq.notes}
                 </div>
               )}
             </div>

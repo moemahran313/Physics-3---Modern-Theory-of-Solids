@@ -246,24 +246,21 @@ export const ScientificCalculator: React.FC<ScientificCalculatorProps> = ({
     <div
       className={`${
         floating
-          ? "fixed bottom-4 right-4 z-50 w-[95vw] max-w-md shadow-2xl rounded-2xl border border-cyan-500/40 bg-slate-950/95 backdrop-blur-xl animate-in fade-in slide-in-from-bottom-5"
+          ? "fixed bottom-4 right-4 z-50 w-[95vw] max-w-md shadow-2xl rounded-2xl border border-cyan-500/40 bg-slate-950/95 backdrop-blur-xl"
           : "w-full rounded-2xl border border-slate-800 bg-slate-950/90 shadow-xl overflow-hidden"
       }`}
     >
       {/* Header */}
       <div className="flex items-center justify-between px-3.5 py-2.5 bg-slate-900/90 border-b border-slate-800 text-slate-200">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center border border-cyan-500/30">
+        <div className="flex items-center gap-2 min-w-0">
+          <div className="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center border border-cyan-500/30 shrink-0">
             <Calculator className="w-4 h-4" />
           </div>
-          <div>
-            <div className="font-bold text-xs flex items-center gap-1.5 font-mono">
-              <span>PHYSICS 3 SCIENTIFIC CALCULATOR</span>
-              <span className="px-1.5 py-0.2 rounded text-[9px] bg-cyan-950 text-cyan-300 border border-cyan-800">
-                PRO
-              </span>
+          <div className="min-w-0">
+            <div className="font-bold text-xs font-mono text-white truncate">
+              Physics 3 Scientific Calculator
             </div>
-            <div className="text-[10px] text-slate-400">Quantum Constants &bull; LaTeX Display &bull; Unit Inverters</div>
+            <div className="text-xs text-slate-400 truncate">Constants • LaTeX • Unit Inverters</div>
           </div>
         </div>
 
@@ -324,7 +321,7 @@ export const ScientificCalculator: React.FC<ScientificCalculatorProps> = ({
             </div>
 
             {/* Evaluated Value Output */}
-            <div className="text-right font-mono text-xl sm:text-2xl font-bold text-cyan-300 tracking-wider overflow-x-auto scrollbar-none pt-1 border-t border-slate-800/80">
+            <div className="text-right font-mono tabular-nums text-xl sm:text-2xl font-bold text-cyan-300 tracking-wider overflow-x-auto scrollbar-none pt-1 border-t border-slate-800/80">
               {result ? `= ${result}` : "—"}
             </div>
           </div>

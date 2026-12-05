@@ -236,9 +236,9 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
       ) : (
         <>
       {/* 1. Header & Leitner Overview */}
-      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 md:p-6 shadow-xl">
+      <div className="sm:bg-slate-900/70 sm:border sm:border-slate-800/80 sm:rounded-2xl sm:p-6 pb-4 border-b border-slate-800/80 sm:border-b">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-1.5">
               <span className="text-cyan-400 font-semibold">Leitner System</span>
               <span aria-hidden="true" className="text-slate-600">·</span>
@@ -249,15 +249,15 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
               Active Recall Quantum Flashcards
             </h1>
-            <p className="text-xs sm:text-sm text-slate-400 mt-1 max-w-2xl">
-              Reinforce formulas, boundary limits, and conceptual traps with 3D tactile flipping, cloze testing, and interval progression.
+            <p className="text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
+              Reinforce formulas, boundary limits, and conceptual traps with tactile flipping, cloze testing, and interval progression.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
             <button
               onClick={() => setShowKeyboardHelp(!showKeyboardHelp)}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-slate-300 transition-colors min-h-[44px]"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800/80 text-xs font-mono text-slate-300 transition-colors min-h-[44px]"
               title="View Keyboard Hotkeys"
             >
               <Keyboard className="w-3.5 h-3.5 text-cyan-400" />
@@ -266,7 +266,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
 
             <button
               onClick={handleShuffle}
-              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-xs font-mono text-indigo-300 transition-colors min-h-[44px]"
+              className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-950/80 hover:bg-slate-800 border border-slate-800/80 text-xs font-mono text-indigo-300 transition-colors min-h-[44px]"
               title="Shuffle Cards"
             >
               <Shuffle className="w-3.5 h-3.5" />
@@ -275,10 +275,10 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
 
             <button
               onClick={() => setIsClozeMode(!isClozeMode)}
-              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-bold transition-all border min-h-[44px] ${
+              className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono font-bold transition-colors border min-h-[44px] ${
                 isClozeMode
-                  ? "bg-amber-500 text-slate-950 border-amber-400 shadow-sm"
-                  : "bg-slate-950 hover:bg-slate-800 text-amber-300 border-amber-500/30"
+                  ? "bg-amber-500 text-slate-950 border-amber-400"
+                  : "bg-slate-950/80 hover:bg-slate-800 text-amber-300 border-amber-500/30"
               }`}
               title="Mask key variables in equations to test memory"
             >
@@ -290,44 +290,44 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
 
         {/* Keyboard Hotkey Drawer */}
         {showKeyboardHelp && (
-          <div className="mt-4 p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-slate-300 grid grid-cols-2 sm:grid-cols-4 gap-2 animate-in fade-in">
-            <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">Space</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">Enter</kbd> Flip Card</div>
+          <div className="mt-4 p-3.5 rounded-xl bg-slate-950/80 border border-slate-800/80 text-xs font-mono text-slate-300 grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">Space</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">Enter</kbd> Flip</div>
             <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">1</kbd> Again (10m)</div>
             <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">2</kbd> Hard (1d)</div>
             <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">3</kbd> Good (Box+1)</div>
             <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">4</kbd> Easy (Box+2)</div>
             <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">&larr;</kbd> / <kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">&rarr;</kbd> Prev / Next</div>
-            <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">S</kbd> Shuffle Deck</div>
-            <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">C</kbd> Toggle Cloze</div>
+            <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">S</kbd> Shuffle</div>
+            <div><kbd className="px-1.5 py-0.5 rounded bg-slate-800 text-cyan-300">C</kbd> Cloze</div>
           </div>
         )}
 
         {/* 5-Box Mastery Progress Bar */}
-        <div className="mt-5 pt-4 border-t border-slate-800/80">
-          <div className="flex items-center justify-between text-xs font-mono mb-2">
+        <div className="mt-4 pt-4 border-t border-slate-800/70">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono mb-2">
             <span className="text-slate-400">Box Retention Distribution</span>
             <span className="text-cyan-400 font-bold tabular-nums">
               {masteredCount} Mastered · {learningCount} Learning · {newCount} New
             </span>
           </div>
 
-          <div className="grid grid-cols-5 gap-2 text-center text-xs font-mono">
+          <div className="grid grid-cols-5 gap-1.5 sm:gap-2 text-center text-xs font-mono tabular-nums">
             {[1, 2, 3, 4, 5].map((boxNum) => {
               const countInBox = Object.values(leitnerMap).filter((s) => s.box === boxNum).length;
               const isCurrentBox = currentLeitner.box === boxNum;
               return (
                 <div
                   key={boxNum}
-                  className={`p-2 rounded-xl border transition-all ${
+                  className={`p-2 rounded-xl border transition-colors ${
                     isCurrentBox
-                      ? "bg-indigo-600/30 border-indigo-400 text-white ring-1 ring-indigo-400"
-                      : "bg-slate-950 border-slate-800 text-slate-400"
+                      ? "bg-indigo-600/25 border-indigo-400 text-white"
+                      : "bg-slate-950/80 border-slate-800/80 text-slate-400"
                   }`}
                 >
-                  <div className="text-[10px] text-slate-400">Box {boxNum}</div>
+                  <div className="text-xs text-slate-400">Box {boxNum}</div>
                   <div className="text-sm font-bold text-white mt-0.5">{countInBox}</div>
-                  <div className="text-[9px] text-slate-400 truncate">
-                    {boxNum === 1 ? "Daily" : boxNum === 2 ? "2d" : boxNum === 3 ? "4d" : boxNum === 4 ? "7d" : "14d"}
+                  <div className="text-xs text-slate-400 truncate">
+                    {boxNum === 1 ? "1d" : boxNum === 2 ? "2d" : boxNum === 3 ? "4d" : boxNum === 4 ? "7d" : "14d"}
                   </div>
                 </div>
               );
@@ -336,12 +336,12 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
         </div>
 
         {/* Filter Navigation */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-800/80 text-xs font-mono">
-          <div className="flex items-center gap-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 mt-4 pt-3 border-t border-slate-800/70 text-xs font-mono">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-slate-400">Filter:</span>
             {[
               { id: "all", label: "All Cards" },
-              { id: "due", label: "Due for Review" },
+              { id: "due", label: "Due" },
               { id: "mastered", label: "Mastered" },
             ].map(({ id, label }) => (
               <button
@@ -351,10 +351,10 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
                   setCurrentIndex(0);
                   setIsFlipped(false);
                 }}
-                className={`px-2.5 py-1 rounded-lg transition-colors ${
+                className={`px-2.5 py-1.5 rounded-lg transition-colors min-h-[34px] ${
                   filterMode === id
                     ? "bg-cyan-600 text-white font-bold"
-                    : "bg-slate-950 text-slate-400 hover:text-slate-200"
+                    : "bg-slate-950/80 text-slate-400 hover:text-slate-200"
                 }`}
               >
                 {label}
@@ -362,7 +362,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             ))}
           </div>
 
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-slate-400">Chapter:</span>
             {["all", "ch1", "ch2", "ch3", "ch4"].map((ch) => (
               <button
@@ -372,10 +372,10 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
                   setCurrentIndex(0);
                   setIsFlipped(false);
                 }}
-                className={`px-2.5 py-1 rounded-lg transition-colors ${
+                className={`px-2.5 py-1.5 rounded-lg transition-colors min-h-[34px] ${
                   selectedChapter === ch
                     ? "bg-indigo-600 text-white font-bold"
-                    : "bg-slate-950 text-slate-400 hover:text-slate-200"
+                    : "bg-slate-950/80 text-slate-400 hover:text-slate-200"
                 }`}
               >
                 {ch === "all" ? "All" : ch.toUpperCase()}
@@ -392,15 +392,15 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
         <div className="flex flex-col items-center justify-center space-y-4">
           {/* Card Container with Perspective */}
           <div
-            className="w-full max-w-2xl min-h-[380px] cursor-pointer select-none"
+            className="w-full max-w-2xl min-h-[340px] sm:min-h-[380px] cursor-pointer select-none"
             style={{ perspective: "1200px" }}
             onClick={() => setIsFlipped(!isFlipped)}
           >
             <div
-              className={`w-full min-h-[380px] rounded-2xl border transition-all duration-500 relative shadow-2xl flex flex-col justify-between p-6 sm:p-8 ${
+              className={`w-full min-h-[340px] sm:min-h-[380px] rounded-2xl border transition-all duration-500 relative flex flex-col justify-between p-4 sm:p-8 ${
                 isFlipped
-                  ? "bg-slate-900 border-indigo-500/80 shadow-indigo-500/10"
-                  : "bg-slate-950 border-slate-800 hover:border-slate-700"
+                  ? "bg-slate-900/90 border-indigo-500/80"
+                  : "bg-slate-900/70 border-slate-800/80 hover:border-slate-700"
               }`}
               style={{
                 transformStyle: "preserve-3d",
@@ -409,38 +409,39 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             >
               {/* FRONT OF CARD */}
               <div
-                className={`flex-1 flex flex-col justify-between ${isFlipped ? "hidden" : "flex"}`}
+                className={`flex-1 flex flex-col justify-between min-w-0 ${isFlipped ? "hidden" : "flex"}`}
               >
-                <div className="flex items-center justify-between text-xs font-mono">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800 font-bold">
-                      {activeCard.chapterId.toUpperCase()} &bull; Box {currentLeitner.box}
+                <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <span className="text-indigo-300 font-bold shrink-0">
+                      {activeCard.chapterId.toUpperCase()} · Box {currentLeitner.box}
                     </span>
-                    <span className="text-slate-400 font-medium">{activeCard.front.concept}</span>
+                    <span className="text-slate-400 font-medium truncate">{activeCard.front.concept}</span>
                   </div>
-                  <div className="text-slate-400 text-[11px] flex items-center gap-1">
+                  <div className="text-slate-400 text-xs flex items-center gap-1 shrink-0">
                     <RotateCw className="w-3.5 h-3.5 text-cyan-400" />
-                    <span>Click or Space to Flip</span>
+                    <span className="hidden sm:inline">Click or Space to Flip</span>
+                    <span className="sm:hidden">Tap to flip</span>
                   </div>
                 </div>
 
-                <div className="py-8 text-center space-y-5">
+                <div className="py-6 sm:py-8 text-center space-y-5 min-w-0">
                   <h3 className="text-lg sm:text-xl font-bold text-white max-w-lg mx-auto leading-relaxed">
                     {activeCard.front.prompt}
                   </h3>
 
                   {activeCard.front.latexSnippet && (
-                    <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 max-w-md mx-auto shadow-inner">
+                    <div className="p-3.5 sm:p-4 rounded-xl bg-slate-950/80 border border-slate-800/60 max-w-md mx-auto overflow-x-auto">
                       <MathView math={renderClozeEquation(activeCard.front.latexSnippet)} displayMode={true} />
                     </div>
                   )}
 
                   <p className="text-xs text-slate-400 font-mono">
-                    {isClozeMode ? "🎯 Formulate the masked formula variable in your mind, then flip to check." : "Formulate the definition & governing formula, then flip to verify."}
+                    {isClozeMode ? "Formulate the masked variable in your mind, then flip." : "Formulate the definition & governing formula, then flip."}
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between text-xs font-mono text-slate-400 border-t border-slate-800/80 pt-3">
+                <div className="flex items-center justify-between text-xs font-mono tabular-nums text-slate-400 border-t border-slate-800/70 pt-3">
                   <span>Card {safeIndex + 1} of {filteredCards.length}</span>
                   <span className="text-indigo-400">RefLib Physics 3</span>
                 </div>
@@ -448,124 +449,125 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
 
               {/* BACK OF CARD (Flipped) */}
               <div
-                className={`flex-1 flex flex-col justify-between ${isFlipped ? "flex" : "hidden"}`}
+                className={`flex-1 flex flex-col justify-between min-w-0 ${isFlipped ? "flex" : "hidden"}`}
                 style={{ transform: "rotateY(180deg)" }}
               >
-                <div className="flex items-center justify-between text-xs font-mono">
-                  <span className="px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-bold">
-                    MODEL ANSWER &bull; {activeCard.front.concept}
+                <div className="flex items-center justify-between gap-2 text-xs font-mono">
+                  <span className="text-emerald-400 font-bold truncate">
+                    Model Answer · {activeCard.front.concept}
                   </span>
-                  <span className="text-slate-400 text-[11px]">Click or Space to flip back</span>
+                  <span className="text-slate-400 text-xs shrink-0">Tap to flip back</span>
                 </div>
 
-                <div className="py-4 space-y-4 text-left">
+                <div className="py-4 space-y-4 text-left min-w-0">
                   <div>
-                    <span className="text-[10px] font-mono text-cyan-400 uppercase font-bold block mb-1">
-                      PHYSICAL DEFINITION:
+                    <span className="text-xs font-mono text-cyan-400 uppercase font-bold block mb-1">
+                      Physical Definition
                     </span>
-                    <p className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans">
+                    <p className="text-sm sm:text-[15px] text-slate-200 leading-relaxed font-sans">
                       {activeCard.back.definition}
                     </p>
                   </div>
 
                   {activeCard.back.governingEquation && (
-                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-center">
+                    <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800/60 text-center overflow-x-auto">
                       <MathView math={activeCard.back.governingEquation} displayMode={true} />
                     </div>
                   )}
 
-                  <div className="grid grid-cols-2 gap-2 text-xs font-mono">
-                    <div className="p-2 rounded-lg bg-slate-950 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block">Physical Limit:</span>
-                      <span className="text-slate-300 font-semibold">{activeCard.back.physicalLimit}</span>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800/70 text-xs font-mono">
+                    <div className="min-w-0">
+                      <span className="text-xs text-slate-400 block">Physical Limit:</span>
+                      <span className="text-slate-200 font-semibold">{activeCard.back.physicalLimit}</span>
                     </div>
-                    <div className="p-2 rounded-lg bg-slate-950 border border-slate-800">
-                      <span className="text-[10px] text-slate-400 block">SI Units:</span>
-                      <span className="text-slate-300 font-semibold">{activeCard.back.siUnits}</span>
+                    <div className="min-w-0">
+                      <span className="text-xs text-slate-400 block">SI Units:</span>
+                      <span className="text-slate-200 font-semibold">{activeCard.back.siUnits}</span>
                     </div>
                   </div>
 
                   {activeCard.back.examWarning && (
-                    <div className="p-2.5 rounded-xl bg-rose-950/30 border border-rose-800/40 text-rose-300 text-xs flex items-start gap-2">
+                    <div className="pt-2 border-t border-rose-500/20 text-rose-300 text-sm flex items-start gap-2 leading-relaxed">
                       <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
                       <div>
-                        <strong>EXAM TRAP:</strong> {activeCard.back.examWarning}
+                        <strong className="font-mono text-xs uppercase mr-1">Exam Trap:</strong>
+                        {activeCard.back.examWarning}
                       </div>
                     </div>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between text-xs font-mono text-slate-400 border-t border-slate-800/80 pt-3">
+                <div className="flex items-center justify-between text-xs font-mono tabular-nums text-slate-400 border-t border-slate-800/70 pt-3">
                   <span>Card {safeIndex + 1} of {filteredCards.length}</span>
-                  <span className="text-emerald-400 font-bold">Grade recall below &darr;</span>
+                  <span className="text-emerald-400 font-bold">Grade recall below ↓</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Response Grading Controls (Active when flipped or on demand) */}
-          <div className="w-full max-w-2xl bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-xl">
-            <div className="text-[11px] font-mono text-slate-400 mb-2.5 text-center flex items-center justify-center gap-1.5">
-              <span>HOW WELL DID YOU RECALL THIS CONCEPT?</span>
-              <span className="text-slate-500">(Press 1, 2, 3, or 4 on keyboard)</span>
+          {/* Response Grading Controls */}
+          <div className="w-full max-w-2xl bg-slate-900/70 border border-slate-800/80 rounded-2xl p-4">
+            <div className="text-xs font-mono text-slate-400 mb-3 text-center flex flex-wrap items-center justify-center gap-1.5">
+              <span>How well did you recall this concept?</span>
+              <span className="text-slate-500">(Keys 1–4)</span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
               <button
                 onClick={() => handleGradeCard(1)}
-                className="p-3 rounded-xl bg-slate-950 hover:bg-rose-950/80 border border-slate-800 hover:border-rose-500 text-slate-300 hover:text-rose-200 text-left transition-all group"
+                className="p-3 rounded-xl bg-slate-950/80 hover:bg-rose-950/60 border border-slate-800/80 hover:border-rose-500 text-slate-300 hover:text-rose-200 text-left transition-colors min-h-[44px]"
               >
-                <div className="flex items-center justify-between font-mono text-[10px] text-rose-400 mb-0.5">
+                <div className="flex items-center justify-between font-mono text-xs text-rose-400 mb-0.5 tabular-nums">
                   <span className="font-bold">[1] Again</span>
-                  <span>10 mins</span>
+                  <span>10m</span>
                 </div>
-                <div className="text-xs font-semibold text-slate-200">Failed / Blank</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Resets to Box 1</div>
+                <div className="text-xs font-semibold text-slate-200">Blank</div>
+                <div className="text-xs text-slate-400 mt-0.5">Box 1</div>
               </button>
 
               <button
                 onClick={() => handleGradeCard(2)}
-                className="p-3 rounded-xl bg-slate-950 hover:bg-amber-950/80 border border-slate-800 hover:border-amber-500 text-slate-300 hover:text-amber-200 text-left transition-all group"
+                className="p-3 rounded-xl bg-slate-950/80 hover:bg-amber-950/60 border border-slate-800/80 hover:border-amber-500 text-slate-300 hover:text-amber-200 text-left transition-colors min-h-[44px]"
               >
-                <div className="flex items-center justify-between font-mono text-[10px] text-amber-400 mb-0.5">
+                <div className="flex items-center justify-between font-mono text-xs text-amber-400 mb-0.5 tabular-nums">
                   <span className="font-bold">[2] Hard</span>
-                  <span>1 day</span>
+                  <span>1d</span>
                 </div>
                 <div className="text-xs font-semibold text-slate-200">With Effort</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Maintain level</div>
+                <div className="text-xs text-slate-400 mt-0.5">Keep Box</div>
               </button>
 
               <button
                 onClick={() => handleGradeCard(3)}
-                className="p-3 rounded-xl bg-slate-950 hover:bg-indigo-950/80 border border-slate-800 hover:border-indigo-500 text-slate-300 hover:text-indigo-200 text-left transition-all group"
+                className="p-3 rounded-xl bg-slate-950/80 hover:bg-indigo-950/60 border border-slate-800/80 hover:border-indigo-500 text-slate-300 hover:text-indigo-200 text-left transition-colors min-h-[44px]"
               >
-                <div className="flex items-center justify-between font-mono text-[10px] text-indigo-400 mb-0.5">
+                <div className="flex items-center justify-between font-mono text-xs text-indigo-400 mb-0.5 tabular-nums">
                   <span className="font-bold">[3] Good</span>
-                  <span>4 days</span>
+                  <span>4d</span>
                 </div>
                 <div className="text-xs font-semibold text-slate-200">Correct</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Move to Box +1</div>
+                <div className="text-xs text-slate-400 mt-0.5">Box +1</div>
               </button>
 
               <button
                 onClick={() => handleGradeCard(4)}
-                className="p-3 rounded-xl bg-slate-950 hover:bg-emerald-950/80 border border-slate-800 hover:border-emerald-500 text-slate-300 hover:text-emerald-200 text-left transition-all group"
+                className="p-3 rounded-xl bg-slate-950/80 hover:bg-emerald-950/60 border border-slate-800/80 hover:border-emerald-500 text-slate-300 hover:text-emerald-200 text-left transition-colors min-h-[44px]"
               >
-                <div className="flex items-center justify-between font-mono text-[10px] text-emerald-400 mb-0.5">
+                <div className="flex items-center justify-between font-mono text-xs text-emerald-400 mb-0.5 tabular-nums">
                   <span className="font-bold">[4] Easy</span>
-                  <span>7 days</span>
+                  <span>7d</span>
                 </div>
-                <div className="text-xs font-semibold text-slate-200">Instant Recall</div>
-                <div className="text-[10px] text-slate-400 mt-0.5">Skip to Box +2</div>
+                <div className="text-xs font-semibold text-slate-200">Instant</div>
+                <div className="text-xs text-slate-400 mt-0.5">Box +2</div>
               </button>
             </div>
 
             {/* Previous / Flip / Next Nav */}
-            <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-800/80 text-xs font-mono">
+            <div className="flex items-center justify-between mt-3 pt-3 border-t border-slate-800/70 text-xs font-mono">
               <button
                 disabled={safeIndex === 0}
                 onClick={handlePrev}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 disabled:opacity-40 text-slate-300 border border-slate-800 transition-colors"
+                className="flex items-center gap-1 px-3 py-2 rounded-lg bg-slate-950/80 hover:bg-slate-800 disabled:opacity-40 text-slate-300 border border-slate-800/80 transition-colors min-h-[40px]"
               >
                 <ChevronLeft className="w-3.5 h-3.5" />
                 <span>Prev</span>
@@ -573,7 +575,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
 
               <button
                 onClick={() => setIsFlipped(!isFlipped)}
-                className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors shadow-md"
+                className="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition-colors min-h-[40px]"
               >
                 {isFlipped ? "Flip to Front" : "Flip to Answer"}
               </button>
@@ -581,7 +583,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
               <button
                 disabled={safeIndex >= filteredCards.length - 1}
                 onClick={handleNext}
-                className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 disabled:opacity-40 text-slate-300 border border-slate-800 transition-colors"
+                className="flex items-center gap-1 px-3 py-2 rounded-lg bg-slate-950/80 hover:bg-slate-800 disabled:opacity-40 text-slate-300 border border-slate-800/80 transition-colors min-h-[40px]"
               >
                 <span>Next</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -590,10 +592,10 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
           </div>
         </div>
       ) : (
-        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-3">
+        <div className="bg-slate-900/70 border border-slate-800/80 rounded-2xl p-8 text-center space-y-3">
           <Award className="w-8 h-8 text-emerald-400 mx-auto" />
           <h3 className="text-lg font-bold text-white">No Cards In Current Filter Queue</h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-sm text-slate-400">
             You have mastered or reviewed all cards in this category!
           </p>
           <button
@@ -601,7 +603,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
               setFilterMode("all");
               setSelectedChapter("all");
             }}
-            className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-mono font-bold"
+            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold min-h-[44px]"
           >
             Reset Filters
           </button>
