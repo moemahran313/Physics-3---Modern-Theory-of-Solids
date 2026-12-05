@@ -1598,6 +1598,860 @@ export const CHAPTER_EXAM_QUESTIONS: ChapterExamQuestion[] = [
       }
     ]
   },
+  {
+    id: "ch3-a3-p1",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-1",
+    officialSource: "Assignment 3 — Problem 1",
+    title: "Largest Wavelength in the Paschen Series",
+    topic: "Hydrogen Spectral Series (Paschen)",
+    difficulty: "introductory",
+    points: 10,
+    prompt: "Determine the value of the largest wavelength $\\lambda_{\\max}$ found in the Paschen series of hydrogen (using $R_H = 1.097 \\times 10^7\\text{ m}^{-1}$).",
+    given: [
+      { symbol: "n_f", value: "3", description: "Paschen series lower state" },
+      { symbol: "n_i", value: "4", description: "Smallest energy jump produces largest wavelength" },
+      { symbol: "R_H", value: "1.097 \\times 10^7 m^{-1}", description: "Rydberg constant" }
+    ],
+    targetUnknown: "Largest Paschen Wavelength \\lambda_{\\max}",
+    expectedValue: 1875,
+    units: "nm",
+    tolerance: 0.025,
+    alternateUnits: [
+      { unit: "μm", multiplier: 0.001 },
+      { unit: "m", multiplier: 1e-9 },
+      { unit: "Å", multiplier: 10 }
+    ],
+    governingFormula: "\\frac{1}{\\lambda_{\\max}} = R_H \\left(\\frac{1}{3^2} - \\frac{1}{4^2}\\right) = \\frac{7}{144} R_H",
+    pitfallWarning: "Largest wavelength corresponds to the SMALLEST energy jump (n_i = 4 to n_f = 3), not n_i = ∞! Remember to invert 1/λ at the end.",
+    tips: [
+      "Paschen series always ends at n_f = 3 (Infrared region).",
+      "1/9 - 1/16 = 7/144, so λ_max = 144 / (7 R_H) = 1875 nm = 1.875 μm."
+    ],
+    progressiveHints: [
+      "Paschen series corresponds to n_f = 3. The longest wavelength comes from the smallest transition: n_i = 4 \\to n_f = 3.",
+      "Substitute into Rydberg formula: \\frac{1}{\\lambda} = R_H \\left(\\frac{1}{9} - \\frac{1}{16}\\right) = \\frac{7}{144} R_H.",
+      "Invert: \\lambda_{\\max} = \\frac{144}{7 \\times 1.097 \\times 10^7} = 1.875 \\times 10^{-6}\\text{ m} = 1875\\text{ nm}."
+    ],
+    solutionSteps: [
+      {
+        step: "Identify Transition for Maximum Wavelength",
+        latex: "n_f = 3 \\text{ (Paschen)}, \\quad n_i = 4 \\text{ (smallest } \\Delta E \\implies \\text{largest } \\lambda\\text{)}",
+        explanation: "Because E = hc/λ, minimum energy difference yields maximum wavelength."
+      },
+      {
+        step: "Apply Rydberg Formula",
+        latex: "\\frac{1}{\\lambda_{\\max}} = R_H \\left(\\frac{1}{3^2} - \\frac{1}{4^2}\\right) = R_H \\left(\\frac{1}{9} - \\frac{1}{16}\\right) = \\frac{7}{144} R_H",
+        explanation: "Common denominator is 144."
+      },
+      {
+        step: "Solve for Wavelength",
+        latex: "\\lambda_{\\max} = \\frac{144}{7 (1.097 \\times 10^7\\text{ m}^{-1})} = 1.875 \\times 10^{-6}\\text{ m} = 1875\\text{ nm} = 1.875\\,\\mu\\text{m}",
+        explanation: "Lies in the near-infrared spectrum."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p2",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-2",
+    officialSource: "Assignment 3 — Problem 2",
+    title: "Shortest Wavelength & Energy in Balmer Series",
+    topic: "Balmer Series Limit",
+    difficulty: "introductory",
+    points: 10,
+    prompt: "Find the shortest-wavelength photon emitted in the Balmer series ($\\lambda_{\\min}$ in nm) and determine its energy ($E$ in eV).",
+    given: [
+      { symbol: "n_f", value: "2", description: "Balmer series lower state" },
+      { symbol: "n_i", value: "\\infty", description: "Series limit gives shortest wavelength" },
+      { symbol: "R_H", value: "1.097 \\times 10^7 m^{-1}", description: "Rydberg constant" }
+    ],
+    targetUnknown: "Shortest Balmer Wavelength \\lambda_{\\min}",
+    expectedValue: 364.6,
+    units: "nm",
+    tolerance: 0.025,
+    alternateUnits: [
+      { unit: "m", multiplier: 1e-9 },
+      { unit: "Å", multiplier: 10 }
+    ],
+    governingFormula: "\\frac{1}{\\lambda_{\\min}} = R_H \\left(\\frac{1}{2^2} - \\frac{1}{\\infty^2}\\right) = \\frac{R_H}{4}, \\quad E = \\frac{hc}{\\lambda_{\\min}}",
+    pitfallWarning: "Shortest wavelength means MAXIMUM energy transition (n_i = ∞ to n_f = 2). Its energy is simply |E_2| = 13.6 / 4 = 3.40 eV!",
+    tips: [
+      "1/λ_min = R_H / 4  =>  λ_min = 4 / R_H = 364.6 nm (near-UV).",
+      "Photon energy E = E_∞ - E_2 = 0 - (-3.40 eV) = 3.40 eV (5.45 × 10^-19 J)."
+    ],
+    progressiveHints: [
+      "For Balmer series limit: set n_f = 2 and n_i = \\infty so 1/n_i^2 = 0.",
+      "Calculate wavelength: \\lambda_{\\min} = \\frac{4}{R_H} = \\frac{4}{1.097 \\times 10^7} = 3.646 \\times 10^{-7}\\text{ m} = 364.6\\text{ nm}.",
+      "Compute energy: E = \\frac{1240\\text{ eV}\\cdot\\text{nm}}{364.6\\text{ nm}} = 3.40\\text{ eV}."
+    ],
+    solutionSteps: [
+      {
+        step: "Balmer Series Limit Condition",
+        latex: "\\frac{1}{\\lambda_{\\min}} = R_H \\left(\\frac{1}{2^2} - \\frac{1}{\\infty}\\right) = \\frac{R_H}{4}",
+        explanation: "Shortest wavelength occurs for capture from the ionization edge (n = ∞) to n = 2."
+      },
+      {
+        step: "Compute Shortest Wavelength",
+        latex: "\\lambda_{\\min} = \\frac{4}{1.097 \\times 10^7\\text{ m}^{-1}} = 3.646 \\times 10^{-7}\\text{ m} = 364.6\\text{ nm}",
+        explanation: "Balmer continuum edge in the near-ultraviolet."
+      },
+      {
+        step: "Determine Photon Energy",
+        latex: "E = \\frac{hc}{\\lambda_{\\min}} = \\frac{1240\\text{ eV}\\cdot\\text{nm}}{364.6\\text{ nm}} = 3.40\\text{ eV} = 5.45 \\times 10^{-19}\\text{ J}",
+        explanation: "Matches |E_2| = 13.6 / 2² = 3.40 eV."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p3",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-3",
+    officialSource: "Assignment 3 — Problem 3",
+    title: "Identify Upper Level n for Lyman Line (94.96 nm)",
+    topic: "Lyman, Paschen & Brackett Series Bounds",
+    difficulty: "standard",
+    points: 15,
+    prompt: "What value of $n$ is associated with Lyman series lines in a hydrogen atom whose wavelength is $\\lambda = 94.96\\text{ nm}$? Could this wavelength be associated with the Paschen or Brackett series?",
+    given: [
+      { symbol: "\\lambda", value: "94.96 nm = 9.496 \\times 10^{-8} m", description: "Observed spectral wavelength" },
+      { symbol: "n_f", value: "1", description: "Lyman series ground state" },
+      { symbol: "R_H", value: "1.097 \\times 10^7 m^{-1}", description: "Rydberg constant" }
+    ],
+    targetUnknown: "Initial Quantum Number n",
+    expectedValue: 5,
+    units: "n (integer)",
+    tolerance: 0.02,
+    governingFormula: "\\frac{1}{\\lambda} = R_H \\left(\\frac{1}{1^2} - \\frac{1}{n^2}\\right)",
+    pitfallWarning: "No! Paschen (n_f=3) starts at λ_min = 820.4 nm and Brackett (n_f=4) starts at λ_min = 1458.5 nm. Both are strictly infrared (> 820 nm), whereas 94.96 nm is ultraviolet!",
+    tips: [
+      "1/(R_H * λ) = 1 / (1.097e7 * 9.496e-8) = 0.9600 = 1 - 1/n^2.",
+      "1/n^2 = 0.04 = 1/25  =>  n = 5."
+    ],
+    progressiveHints: [
+      "Set n_f = 1 (Lyman) in \\frac{1}{\\lambda} = R_H\\left(1 - \\frac{1}{n^2}\\right).",
+      "Compute \\frac{1}{R_H \\lambda} = \\frac{1}{(1.097 \\times 10^7)(94.96 \\times 10^{-9})} = 0.9600.",
+      "Solve 1 - \\frac{1}{n^2} = 0.9600 \\implies \\frac{1}{n^2} = 0.04 \\implies n = 5. Also check \\lambda_{\\min} for Paschen (820 nm) and Brackett (1458 nm)."
+    ],
+    solutionSteps: [
+      {
+        step: "Solve Rydberg Formula for n",
+        latex: "1 - \\frac{1}{n^2} = \\frac{1}{R_H \\lambda} = \\frac{1}{(1.09737 \\times 10^7)(9.496 \\times 10^{-8})} = 0.960",
+        explanation: "Compute dimensionless transition ratio."
+      },
+      {
+        step: "Determine Quantum Number n",
+        latex: "\\frac{1}{n^2} = 1 - 0.960 = 0.040 = \\frac{1}{25} \\implies n = 5",
+        explanation: "The transition is n = 5 → n = 1 (Lyman-delta)."
+      },
+      {
+        step: "Check Paschen and Brackett Series Limits",
+        latex: "\\lambda_{\\min,\\text{Paschen}} = \\frac{9}{R_H} = 820.4\\text{ nm}, \\quad \\lambda_{\\min,\\text{Brackett}} = \\frac{16}{R_H} = 1458.5\\text{ nm}",
+        explanation: "Since 94.96 nm is far shorter than both series limits, this line CANNOT belong to Paschen or Brackett."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p4",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-4",
+    officialSource: "Assignment 3 — Problem 4",
+    title: "First Bohr Orbit: Radius, Velocity & Energy",
+    topic: "Bohr Model Fundamentals",
+    difficulty: "standard",
+    points: 15,
+    prompt: "Using Bohr's theory, determine the radius $r_1$, orbital velocity $v_1$, and total energy $E_1$ of the electron when it is in the first Bohr orbit ($n = 1$) of the hydrogen atom. Enter the velocity $v_1$ in $\\text{m/s}$ below.",
+    given: [
+      { symbol: "n", value: "1", description: "First Bohr orbit (ground state)" },
+      { symbol: "m_e", value: "9.109 \\times 10^{-31} kg", description: "Electron mass" },
+      { symbol: "e", value: "1.602 \\times 10^{-19} C", description: "Elementary charge" },
+      { symbol: "\\varepsilon_0", value: "8.854 \\times 10^{-12} C^2/(N\\cdot m^2)", description: "Vacuum permittivity" }
+    ],
+    targetUnknown: "First Orbit Speed v_1",
+    expectedValue: 2.188e6,
+    units: "m/s",
+    tolerance: 0.03,
+    alternateUnits: [
+      { unit: "km/s", multiplier: 0.001 }
+    ],
+    governingFormula: "r_1 = \\frac{\\varepsilon_0 h^2}{\\pi m_e e^2} = 0.0529\\text{ nm}, \\quad v_1 = \\frac{e^2}{2\\varepsilon_0 h}, \\quad E_1 = -13.6\\text{ eV}",
+    pitfallWarning: "Notice the three classic ground-state values: r_1 = 0.0529 nm (0.529 Å), v_1 = 2.19 × 10^6 m/s (≈ c/137), and E_1 = -13.6 eV (-2.18 × 10^-18 J).",
+    tips: [
+      "Bohr radius: r_1 = a_0 = 5.29 × 10^-11 m = 0.0529 nm.",
+      "Speed: v_1 = ħ / (m_e a_0) = 2.19 × 10^6 m/s.",
+      "Energy: E_1 = -k e^2 / (2 a_0) = -2.18 × 10^-18 J = -13.6 eV."
+    ],
+    progressiveHints: [
+      "First compute Bohr radius: r_1 = \\frac{\\varepsilon_0 h^2}{\\pi m_e e^2} = 5.29 \\times 10^{-11}\\text{ m}.",
+      "Use angular momentum quantization m_e v_1 r_1 = \\hbar \\implies v_1 = \\frac{\\hbar}{m_e r_1}.",
+      "Evaluate v_1 = \\frac{1.055 \\times 10^{-34}}{(9.109 \\times 10^{-31})(5.292 \\times 10^{-11})} = 2.188 \\times 10^6\\text{ m/s}, and E_1 = -13.6\\text{ eV}."
+    ],
+    solutionSteps: [
+      {
+        step: "First Bohr Orbit Radius r_1",
+        latex: "r_1 = \\frac{\\varepsilon_0 h^2}{\\pi m_e e^2} = 5.29 \\times 10^{-11}\\text{ m} = 0.0529\\text{ nm}",
+        explanation: "Radius of the n = 1 stationary orbit (Bohr radius a₀)."
+      },
+      {
+        step: "Electron Velocity in First Orbit v_1",
+        latex: "v_1 = \\frac{e^2}{2\\varepsilon_0 h} = \\frac{\\hbar}{m_e r_1} = 2.188 \\times 10^6\\text{ m/s}",
+        explanation: "Approximately 1/137 the speed of light."
+      },
+      {
+        step: "Total Electron Energy E_1",
+        latex: "E_1 = -\\frac{k_e e^2}{2 r_1} = -2.18 \\times 10^{-18}\\text{ J} = -13.6\\text{ eV}",
+        explanation: "Negative sign indicates a bound atomic state."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p5",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-5",
+    officialSource: "Assignment 3 — Problem 5",
+    title: "Ground-State Energy & Excitation to Next Orbit",
+    topic: "Bohr Energy & Excitation",
+    difficulty: "introductory",
+    points: 10,
+    prompt: "An electron moves in the first orbit in a hydrogen atom with radius $r_1 = 0.053\\text{ nm}$. Determine the energy $E_1$ of the electron, and find what energy $\\Delta E$ (in eV) must be added to the atom for the electron to jump to the next allowed orbit ($n = 2$).",
+    given: [
+      { symbol: "r_1", value: "0.053 nm = 5.3 \\times 10^{-11} m", description: "First orbit radius" },
+      { symbol: "n_i \\to n_f", value: "1 \\to 2", description: "Next allowed orbit" },
+      { symbol: "k_e", value: "8.99 \\times 10^9 N\\cdot m^2/C^2", description: "Coulomb constant" }
+    ],
+    targetUnknown: "Required Excitation Energy \\Delta E",
+    expectedValue: 10.2,
+    units: "eV",
+    tolerance: 0.03,
+    alternateUnits: [
+      { unit: "J", multiplier: 1.602e-19 }
+    ],
+    governingFormula: "E_1 = -\\frac{k_e e^2}{2 r_1}, \\quad \\Delta E = E_2 - E_1 = E_1\\left(\\frac{1}{2^2} - 1\\right)",
+    pitfallWarning: "Energy of the electron is E_1 = -13.6 eV. Energy needed to reach n = 2 (E_2 = -3.4 eV) is ΔE = -3.4 - (-13.6) = +10.2 eV.",
+    tips: [
+      "E_1 = -k e^2 / (2 r_1) = -2.177 × 10^-18 J = -13.6 eV.",
+      "Next orbit is n = 2: E_2 = -13.6 / 4 = -3.40 eV.",
+      "Added energy: ΔE = E_2 - E_1 = 10.2 eV (1.63 × 10^-18 J)."
+    ],
+    progressiveHints: [
+      "Compute ground energy from radius: E_1 = -\\frac{k_e e^2}{2 r_1} = -2.18 \\times 10^{-18}\\text{ J} = -13.6\\text{ eV}.",
+      "Next allowed orbit is n = 2, whose energy is E_2 = \\frac{E_1}{2^2} = -3.40\\text{ eV}.",
+      "Subtract: \\Delta E = E_2 - E_1 = -3.40 - (-13.6) = 10.2\\text{ eV}."
+    ],
+    solutionSteps: [
+      {
+        step: "Determine Electron Energy in First Orbit",
+        latex: "E_1 = -\\frac{(8.99 \\times 10^9)(1.602 \\times 10^{-19})^2}{2(0.053 \\times 10^{-9})} = -2.177 \\times 10^{-18}\\text{ J} = -13.6\\text{ eV}",
+        explanation: "Sum of kinetic energy (+13.6 eV) and Coulomb potential energy (-27.2 eV)."
+      },
+      {
+        step: "Energy of Next Allowed Orbit (n = 2)",
+        latex: "E_2 = \\frac{E_1}{2^2} = \\frac{-13.6\\text{ eV}}{4} = -3.40\\text{ eV}",
+        explanation: "Second stationary Bohr level."
+      },
+      {
+        step: "Calculate Required Energy Input",
+        latex: "\\Delta E = E_2 - E_1 = -3.40 - (-13.6) = 10.2\\text{ eV} = 1.63 \\times 10^{-18}\\text{ J}",
+        explanation: "Minimum excitation energy of hydrogen."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p6",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-6",
+    officialSource: "Assignment 3 — Problem 6",
+    title: "Balmer Lines (4→2 and 5→2) & Spectral Colors",
+    topic: "Balmer Visible Transitions",
+    difficulty: "introductory",
+    points: 15,
+    prompt: "Using the Bohr model of the hydrogen atom, find the wavelength of the spectral lines associated with transitions from:\n(a) $n_i = 4$ to $n_f = 2$,\n(b) $n_i = 5$ to $n_f = 2$, and\n(c) identify the color of radiation in each case. Enter $\\lambda_a$ (for $4 \\to 2$) in nm below.",
+    given: [
+      { symbol: "n_i \\text{ (a, b)}", value: "4, \\; 5", description: "Initial upper states" },
+      { symbol: "n_f", value: "2", description: "Final Balmer state" },
+      { symbol: "R_H", value: "1.097 \\times 10^7 m^{-1}", description: "Rydberg constant" }
+    ],
+    targetUnknown: "Transition (a) Wavelength \\lambda_a (4 \\to 2)",
+    expectedValue: 486.2,
+    units: "nm",
+    tolerance: 0.02,
+    alternateUnits: [
+      { unit: "Å", multiplier: 10 },
+      { unit: "m", multiplier: 1e-9 }
+    ],
+    governingFormula: "\\frac{1}{\\lambda} = R_H \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right)",
+    pitfallWarning: "a) 4 → 2 gives λ_a = 486.2 nm (Blue-Green / Cyan, H_β). b) 5 → 2 gives λ_b = 434.1 nm (Violet, H_γ).",
+    tips: [
+      "4 → 2: 1/λ_a = R_H (1/4 - 1/16) = (3/16) R_H => λ_a = 486.2 nm (Blue-Green).",
+      "5 → 2: 1/λ_b = R_H (1/4 - 1/25) = (21/100) R_H => λ_b = 434.1 nm (Violet)."
+    ],
+    progressiveHints: [
+      "For (a): \\frac{1}{\\lambda_a} = R_H\\left(\\frac{1}{4} - \\frac{1}{16}\\right) = \\frac{3}{16}R_H.",
+      "For (b): \\frac{1}{\\lambda_b} = R_H\\left(\\frac{1}{4} - \\frac{1}{25}\\right) = \\frac{21}{100}R_H.",
+      "Invert: \\lambda_a = 486.2\\text{ nm (Blue-Green)}, \\lambda_b = 434.1\\text{ nm (Violet)}."
+    ],
+    solutionSteps: [
+      {
+        step: "Part (a): Transition n_i = 4 to n_f = 2 (H_β)",
+        latex: "\\frac{1}{\\lambda_a} = R_H \\left(\\frac{1}{4} - \\frac{1}{16}\\right) = \\frac{3}{16} R_H \\implies \\lambda_a = \\frac{16}{3(1.097 \\times 10^7)} = 486.2\\text{ nm}",
+        explanation: "Second Balmer line."
+      },
+      {
+        step: "Part (b): Transition n_i = 5 to n_f = 2 (H_γ)",
+        latex: "\\frac{1}{\\lambda_b} = R_H \\left(\\frac{1}{4} - \\frac{1}{25}\\right) = \\frac{21}{100} R_H \\implies \\lambda_b = \\frac{100}{21(1.097 \\times 10^7)} = 434.1\\text{ nm}",
+        explanation: "Third Balmer line."
+      },
+      {
+        step: "Part (c): Visible Spectrum Colors",
+        latex: "486.2\\text{ nm} \\to \\text{Blue-Green (Cyan)}, \\qquad 434.1\\text{ nm} \\to \\text{Violet}",
+        explanation: "Both fall inside the 400–700 nm visible window."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p7",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-7",
+    officialSource: "Assignment 3 — Problem 7",
+    title: "2p → 1s Transition: Energy, Frequency & Wavelength",
+    topic: "Lyman-Alpha Emission Kinematics",
+    difficulty: "standard",
+    points: 15,
+    prompt: "For a hydrogen atom, find:\n(i) the energy of an electron in the $2p$ state ($n=2$),\n(a) the energy lost as it drops from $2p$ to $1s$,\n(b) the frequency $f$ of the emitted photon, and\n(c) the wavelength $\\lambda$ of the emitted photon (in nm). Enter $\\lambda$ in nm below.",
+    given: [
+      { symbol: "n_i", value: "2 \\; (2p\\text{ state})", description: "Initial energy level" },
+      { symbol: "n_f", value: "1 \\; (1s\\text{ state})", description: "Ground state" },
+      { symbol: "h", value: "6.626 \\times 10^{-34} J\\cdot s", description: "Planck constant" }
+    ],
+    targetUnknown: "Emitted Photon Wavelength \\lambda",
+    expectedValue: 121.6,
+    units: "nm",
+    tolerance: 0.025,
+    alternateUnits: [
+      { unit: "Å", multiplier: 10 },
+      { unit: "m", multiplier: 1e-9 }
+    ],
+    governingFormula: "E_n = -\\frac{13.6}{n^2}\\text{ eV}, \\quad \\Delta E = E_2 - E_1 = hf = \\frac{hc}{\\lambda}",
+    pitfallWarning: "In hydrogen, orbital energy depends ONLY on principal quantum number n (so E_2p = E_2s = -3.40 eV). Dropping 2p → 1s loses 10.2 eV, emitting f = 2.47 × 10^15 Hz and λ = 121.6 nm (UV).",
+    tips: [
+      "E_2p = -13.6 / 2^2 = -3.40 eV.",
+      "Energy lost ΔE = -3.40 - (-13.6) = 10.2 eV = 1.634 × 10^-18 J.",
+      "Frequency f = ΔE / h = 2.466 × 10^15 Hz; Wavelength λ = c / f = 121.6 nm."
+    ],
+    progressiveHints: [
+      "Energy of 2p (n=2): E_2 = -\\frac{13.6}{2^2} = -3.40\\text{ eV}.",
+      "Energy lost from 2p to 1s: \\Delta E = 10.2\\text{ eV} = 1.634 \\times 10^{-18}\\text{ J}.",
+      "Frequency f = \\frac{\\Delta E}{h} = 2.47 \\times 10^{15}\\text{ Hz}; \\lambda = \\frac{1240}{10.2} = 121.6\\text{ nm}."
+    ],
+    solutionSteps: [
+      {
+        step: "Energy in 2p State (n = 2)",
+        latex: "E_{2p} = -\\frac{13.6\\text{ eV}}{2^2} = -3.40\\text{ eV} = -5.45 \\times 10^{-19}\\text{ J}",
+        explanation: "Energy in hydrogen depends only on n."
+      },
+      {
+        step: "Part (a): Energy Lost in 2p → 1s Drop",
+        latex: "\\Delta E = E_2 - E_1 = -3.40 - (-13.6) = 10.2\\text{ eV} = 1.634 \\times 10^{-18}\\text{ J}",
+        explanation: "Carried away by a single Lyman-alpha photon."
+      },
+      {
+        step: "Part (b): Frequency of Emitted Photon",
+        latex: "f = \\frac{\\Delta E}{h} = \\frac{1.634 \\times 10^{-18}\\text{ J}}{6.626 \\times 10^{-34}\\text{ J}\\cdot\\text{s}} = 2.466 \\times 10^{15}\\text{ Hz}",
+        explanation: "Ultraviolet frequency."
+      },
+      {
+        step: "Part (c): Wavelength of Emitted Photon",
+        latex: "\\lambda = \\frac{c}{f} = \\frac{3.00 \\times 10^8}{2.466 \\times 10^{15}} = 1.216 \\times 10^{-7}\\text{ m} = 121.6\\text{ nm}",
+        explanation: "Lyman-alpha ultraviolet line."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p8",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-8",
+    officialSource: "Assignment 3 — Problem 8",
+    title: "Radiation Series for Outer-Orbit Drops to n=1 & n=3",
+    topic: "Hydrogen Spectral Series Classification",
+    difficulty: "introductory",
+    points: 10,
+    prompt: "What radiation is emitted by a hydrogen atom in the transition of electrons from the outer orbits:\n(a) To the first orbit ($n_f = 1$),\n(b) To the third orbit ($n_f = 3$)?\nState the series name and spectral region, and enter the shortest Lyman wavelength $\\lambda_{\\min,\\text{Lyman}}$ in nm below.",
+    given: [
+      { symbol: "n_f \\text{ (a)}", value: "1 \\; (\\text{Lyman Series})", description: "Ultraviolet spectrum" },
+      { symbol: "n_f \\text{ (b)}", value: "3 \\; (\\text{Paschen Series})", description: "Infrared spectrum" },
+      { symbol: "R_H", value: "1.097 \\times 10^7 m^{-1}", description: "Rydberg constant" }
+    ],
+    targetUnknown: "Lyman Shortest Wavelength \\lambda_{\\min} (nm)",
+    expectedValue: 91.16,
+    units: "nm",
+    tolerance: 0.03,
+    governingFormula: "\\frac{1}{\\lambda} = R_H \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right)",
+    pitfallWarning: "a) Drops to n_f = 1 emit the Lyman Series (Ultraviolet: 91.2 nm to 121.6 nm). b) Drops to n_f = 3 emit the Paschen Series (Infrared: 820.4 nm to 1875 nm).",
+    tips: [
+      "n_f = 1 → Lyman series (Ultraviolet radiation).",
+      "n_f = 2 → Balmer series (Visible light).",
+      "n_f = 3 → Paschen series (Infrared radiation)."
+    ],
+    progressiveHints: [
+      "Part (a): Transitions ending at n_f = 1 produce high-energy Ultraviolet photons (Lyman series).",
+      "Part (b): Transitions ending at n_f = 3 produce lower-energy Infrared photons (Paschen series).",
+      "Lyman wavelength range: \\lambda_{\\min} = 1/R_H = 91.2\\text{ nm} up to \\lambda_{\\max} = 4/(3R_H) = 121.6\\text{ nm}."
+    ],
+    solutionSteps: [
+      {
+        step: "Part (a): Transitions to First Orbit (n_f = 1)",
+        latex: "\\text{Lyman Series (Ultraviolet)}: \\; \\lambda \\in [91.2\\text{ nm}, \\; 121.6\\text{ nm}]",
+        explanation: "Shortest limit λ_min = 1/R_H = 91.16 nm; longest line (2→1) = 121.6 nm."
+      },
+      {
+        step: "Part (b): Transitions to Third Orbit (n_f = 3)",
+        latex: "\\text{Paschen Series (Infrared)}: \\; \\lambda \\in [820.4\\text{ nm}, \\; 1875\\text{ nm}]",
+        explanation: "Shortest limit λ_min = 9/R_H = 820.4 nm; longest line (4→3) = 1875 nm."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p9",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-9",
+    officialSource: "Assignment 3 — Problem 9",
+    title: "Capture Wavelength from Ionized Hydrogen (13.5 V)",
+    topic: "Ionization Potential & Capture Photon",
+    difficulty: "introductory",
+    points: 10,
+    prompt: "Determine the wavelength $\\lambda$ (in nm) of the radiation produced in the transition of an ionized hydrogen atom ($n = \\infty$) to the normal ground state ($n = 1$), given that the ionization potential of hydrogen in the normal state is $V_i = 13.5\\text{ V}$.",
+    given: [
+      { symbol: "V_i", value: "13.5 V \\implies \\Delta E = 13.5 eV", description: "Given ionization energy" },
+      { symbol: "h", value: "6.626 \\times 10^{-34} J\\cdot s", description: "Planck constant" },
+      { symbol: "c", value: "3.00 \\times 10^8 m/s", description: "Speed of light" }
+    ],
+    targetUnknown: "Emitted Wavelength \\lambda",
+    expectedValue: 91.9,
+    units: "nm",
+    tolerance: 0.03,
+    alternateUnits: [
+      { unit: "m", multiplier: 1e-9 },
+      { unit: "Å", multiplier: 10 }
+    ],
+    governingFormula: "\\Delta E = e V_i = \\frac{hc}{\\lambda} \\implies \\lambda = \\frac{hc}{e V_i}",
+    pitfallWarning: "Use the problem's given ionization potential 13.5 V (E = 13.5 eV = 2.16 × 10^-18 J), giving λ = 1240 / 13.5 = 91.9 nm (9.19 × 10^-8 m).",
+    tips: [
+      "Transition from ionized state (n=∞, E=0) to normal state (n=1, E=-13.5 eV) releases 13.5 eV.",
+      "Shortcut: λ = 1240 / 13.5 = 91.85 nm (or 92.0 nm using 1.6e-19 C)."
+    ],
+    progressiveHints: [
+      "Ionization potential V_i = 13.5\\text{ V} means the transition from free (n=\\infty) to ground (n=1) releases \\Delta E = 13.5\\text{ eV}.",
+      "Convert to Joules if needed: \\Delta E = 13.5 \\times 1.602 \\times 10^{-19} = 2.163 \\times 10^{-18}\\text{ J}.",
+      "Compute \\lambda = \\frac{hc}{\\Delta E} = \\frac{1240}{13.5} = 91.85\\text{ nm}."
+    ],
+    solutionSteps: [
+      {
+        step: "Determine Transition Energy",
+        latex: "\\Delta E = e V_i = 13.5\\text{ eV} = 2.163 \\times 10^{-18}\\text{ J}",
+        explanation: "Energy liberated when a free proton captures an electron into the n=1 state."
+      },
+      {
+        step: "Compute Wavelength",
+        latex: "\\lambda = \\frac{hc}{\\Delta E} = \\frac{(6.626 \\times 10^{-34})(3.00 \\times 10^8)}{2.163 \\times 10^{-18}} = 9.19 \\times 10^{-8}\\text{ m} = 91.9\\text{ nm}",
+        explanation: "Lyman series limit in the extreme ultraviolet."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p10",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-10",
+    officialSource: "Assignment 3 — Problem 10",
+    title: "Excitation Energy from Ground State to First Excited State",
+    topic: "Hydrogen Excitation Energy",
+    difficulty: "introductory",
+    points: 10,
+    prompt: "Calculate the energy required to excite the hydrogen atom from the ground state ($n = 1$) to the first excited state ($n = 2$).",
+    given: [
+      { symbol: "n_i", value: "1", description: "Ground state" },
+      { symbol: "n_f", value: "2", description: "First excited state" },
+      { symbol: "E_1", value: "-13.6 eV", description: "Ground-state energy" }
+    ],
+    targetUnknown: "Excitation Energy \\Delta E",
+    expectedValue: 10.2,
+    units: "eV",
+    tolerance: 0.025,
+    alternateUnits: [
+      { unit: "J", multiplier: 1.602e-19 }
+    ],
+    governingFormula: "\\Delta E = E_2 - E_1 = (-13.6\\text{ eV})\\left(\\frac{1}{2^2} - \\frac{1}{1^2}\\right)",
+    pitfallWarning: "First excited state is n = 2 (NOT n = 1!). E_2 = -13.6 / 4 = -3.40 eV, so ΔE = -3.40 - (-13.6) = 10.2 eV.",
+    tips: [
+      "n=1: Ground state (-13.6 eV).",
+      "n=2: First excited state (-3.40 eV).",
+      "ΔE = 10.2 eV = 1.634 × 10^-18 J."
+    ],
+    progressiveHints: [
+      "Compute E_1 = -13.6\\text{ eV} and E_2 = -13.6 / 2^2 = -3.40\\text{ eV}.",
+      "Excitation energy is positive: \\Delta E = E_2 - E_1.",
+      "\\Delta E = -3.40 - (-13.6) = 10.2\\text{ eV} = 1.63 \\times 10^{-18}\\text{ J}."
+    ],
+    solutionSteps: [
+      {
+        step: "Evaluate Bohr Energy Levels",
+        latex: "E_1 = -13.6\\text{ eV}, \\qquad E_2 = -\\frac{13.6}{2^2} = -3.40\\text{ eV}",
+        explanation: "Ground state and first excited state energies."
+      },
+      {
+        step: "Compute Required Excitation Energy",
+        latex: "\\Delta E = E_2 - E_1 = -3.40 - (-13.6) = 10.2\\text{ eV} = 1.634 \\times 10^{-18}\\text{ J}",
+        explanation: "First excitation potential of hydrogen is 10.2 V."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p11",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-11",
+    officialSource: "Assignment 3 — Problem 11",
+    title: "Complete Bohr State Analysis for n = 4 (3rd Excited State)",
+    topic: "Bohr Radius, Velocity, Energies & Transition",
+    difficulty: "exam-hall",
+    points: 20,
+    prompt: "A hydrogen atom is in the third excited state ($n = 4$). According to Bohr's model, find:\n(a) the speed $v_4$, (b) the orbit radius $r_4$, (c) kinetic energy $K_4$, (d) potential energy $U_4$, (e) total energy $E_4$ in eV, and (f) the wavelength $\\lambda$ emitted when transitioning to the ground state ($n=1$). Enter $\\lambda$ (part f) in nm below.",
+    given: [
+      { symbol: "n", value: "4", description: "Third excited state" },
+      { symbol: "a_0, v_1, E_1", value: "0.0529 nm, \\; 2.188\\times 10^6 m/s, \\; -13.6 eV", description: "Ground-state constants" }
+    ],
+    targetUnknown: "Transition Wavelength \\lambda (4 \\to 1)",
+    expectedValue: 97.2,
+    units: "nm",
+    tolerance: 0.03,
+    alternateUnits: [
+      { unit: "m", multiplier: 1e-9 },
+      { unit: "Å", multiplier: 10 }
+    ],
+    governingFormula: "v_n = \\frac{v_1}{n}, \\; r_n = n^2 a_0, \\; E_n = \\frac{-13.6}{n^2}, \\; K_n = -E_n, \\; U_n = 2E_n",
+    pitfallWarning: "Third excited state means n = 4 (1st excited = n=2, 2nd = n=3, 3rd = n=4)! Remember K = +0.85 eV, U = -1.70 eV, E = -0.85 eV, and ΔE(4→1) = 12.75 eV → λ = 97.2 nm.",
+    tips: [
+      "a) v_4 = v_1 / 4 = 5.47 × 10^5 m/s.",
+      "b) r_4 = 16 a_0 = 0.846 nm.",
+      "c,d,e) E_4 = -0.85 eV, K_4 = +0.85 eV, U_4 = -1.70 eV.",
+      "f) λ(4→1) = 1240 / 12.75 = 97.25 nm (or 16 / (15 R_H) = 97.20 nm)."
+    ],
+    progressiveHints: [
+      "Compute v_4 = \\frac{2.188 \\times 10^6}{4} = 5.47 \\times 10^5\\text{ m/s} and r_4 = 4^2 (0.0529\\text{ nm}) = 0.846\\text{ nm}.",
+      "Use Virial theorem: E_4 = -\\frac{13.6}{16} = -0.85\\text{ eV}, K_4 = -E_4 = +0.85\\text{ eV}, U_4 = 2 E_4 = -1.70\\text{ eV}.",
+      "For 4 \\to 1: \\Delta E = -0.85 - (-13.6) = 12.75\\text{ eV} \\implies \\lambda = \\frac{1240}{12.75} = 97.2\\text{ nm}."
+    ],
+    solutionSteps: [
+      {
+        step: "Parts (a) & (b): Orbital Speed and Radius at n = 4",
+        latex: "v_4 = \\frac{v_1}{4} = 5.47 \\times 10^5\\text{ m/s}, \\qquad r_4 = 4^2 a_0 = 16(0.0529\\text{ nm}) = 0.846\\text{ nm}",
+        explanation: "Velocity scales as 1/n while radius scales as n²."
+      },
+      {
+        step: "Parts (c), (d), (e): Kinetic, Potential & Total Energy",
+        latex: "E_4 = -\\frac{13.6}{4^2} = -0.85\\text{ eV}, \\quad K_4 = -E_4 = +0.85\\text{ eV}, \\quad U_4 = 2E_4 = -1.70\\text{ eV}",
+        explanation: "Virial theorem for inverse-square Coulomb force: K = -E and U = 2E."
+      },
+      {
+        step: "Part (f): Emitted Wavelength for n = 4 → n = 1",
+        latex: "\\Delta E = E_4 - E_1 = 12.75\\text{ eV} \\implies \\lambda = \\frac{1240\\text{ eV}\\cdot\\text{nm}}{12.75\\text{ eV}} = 97.25\\text{ nm} \\; (97.20\\text{ nm via } R_H)",
+        explanation: "Lyman-gamma UV photon."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p12",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-12",
+    officialSource: "Assignment 3 — Problem 12",
+    title: "Helium Ion (He⁺) Transition n = 2 → n = 1",
+    topic: "Hydrogen-Like Ions (Z Scaling)",
+    difficulty: "standard",
+    points: 15,
+    prompt: "Calculate the wavelength $\\lambda$ (in nm) of the photon emitted as a singly ionized helium ion ($\\text{He}^+$, $Z = 2$) makes a transition from the first excited state ($n = 2$) to the ground state ($n = 1$).",
+    given: [
+      { symbol: "Z", value: "2 \\; (\\text{Helium ion } \\text{He}^+)", description: "Nuclear charge" },
+      { symbol: "n_i \\to n_f", value: "2 \\to 1", description: "Transition levels" },
+      { symbol: "R_H", value: "1.097 \\times 10^7 m^{-1}", description: "Rydberg constant" }
+    ],
+    targetUnknown: "Emitted Photon Wavelength \\lambda",
+    expectedValue: 30.39,
+    units: "nm",
+    tolerance: 0.03,
+    alternateUnits: [
+      { unit: "m", multiplier: 1e-9 },
+      { unit: "Å", multiplier: 10 }
+    ],
+    governingFormula: "\\frac{1}{\\lambda} = R_H Z^2 \\left(\\frac{1}{n_f^2} - \\frac{1}{n_i^2}\\right)",
+    pitfallWarning: "Do NOT forget Z² = 2² = 4! Because He⁺ has Z = 2 protons, its energy levels are 4× deeper than hydrogen, making the wavelength 4× shorter (121.6 nm / 4 = 30.4 nm).",
+    tips: [
+      "Hydrogen-like ion Rydberg formula includes Z².",
+      "Z² (1/1² - 1/2²) = 4 × (3/4) = 3.",
+      "λ = 1 / (3 R_H) = 30.39 nm (Extreme UV)."
+    ],
+    progressiveHints: [
+      "Include Z^2 for \\text{He}^+ (Z=2): \\frac{1}{\\lambda} = R_H (2)^2 \\left(\\frac{1}{1^2} - \\frac{1}{2^2}\\right).",
+      "Simplify factor: 4 \\times \\frac{3}{4} = 3, so \\frac{1}{\\lambda} = 3 R_H.",
+      "Calculate: \\lambda = \\frac{1}{3(1.097 \\times 10^7)} = 3.039 \\times 10^{-8}\\text{ m} = 30.39\\text{ nm}."
+    ],
+    solutionSteps: [
+      {
+        step: "Apply Hydrogen-Like Rydberg Formula (Z = 2)",
+        latex: "\\frac{1}{\\lambda} = R_H Z^2 \\left(\\frac{1}{1^2} - \\frac{1}{2^2}\\right) = R_H (2^2)\\left(\\frac{3}{4}\\right) = 3 R_H",
+        explanation: "Singly ionized helium has one bound electron orbiting charge +2e."
+      },
+      {
+        step: "Compute Wavelength",
+        latex: "\\lambda = \\frac{1}{3(1.097 \\times 10^7\\text{ m}^{-1})} = 3.039 \\times 10^{-8}\\text{ m} = 30.4\\text{ nm}",
+        explanation: "Exactly 1/4 of hydrogen's Lyman-alpha wavelength (121.6 nm)."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p13",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-13",
+    officialSource: "Assignment 3 — Problem 13",
+    title: "Ionization Energy from the n = 2 State of Hydrogen",
+    topic: "Excited-State Ionization Energy",
+    difficulty: "introductory",
+    points: 10,
+    prompt: "Calculate the required energy (in eV) to completely remove an electron in the $n = 2$ state from a hydrogen atom.",
+    given: [
+      { symbol: "n", value: "2", description: "Initial excited state" },
+      { symbol: "E_1", value: "-13.6 eV", description: "Hydrogen ground state energy" }
+    ],
+    targetUnknown: "Ionization Energy from n = 2",
+    expectedValue: 3.40,
+    units: "eV",
+    tolerance: 0.025,
+    alternateUnits: [
+      { unit: "J", multiplier: 1.602e-19 }
+    ],
+    governingFormula: "\\Delta E = E_\\infty - E_2 = 0 - \\left(-\\frac{13.6\\text{ eV}}{2^2}\\right)",
+    pitfallWarning: "Removing the electron means moving it to n = ∞ (E_∞ = 0). Since E_2 = -3.40 eV, you need +3.40 eV (5.45 × 10^-19 J), NOT 13.6 eV!",
+    tips: [
+      "E_2 = -13.6 / 4 = -3.40 eV.",
+      "Required energy = |E_2| = +3.40 eV."
+    ],
+    progressiveHints: [
+      "Find the electron's energy in the n = 2 state: E_2 = -\\frac{13.6\\text{ eV}}{2^2} = -3.40\\text{ eV}.",
+      "Removal requires raising its total energy to 0 eV (n = \\infty).",
+      "\\Delta E = 0 - (-3.40\\text{ eV}) = 3.40\\text{ eV}."
+    ],
+    solutionSteps: [
+      {
+        step: "Compute Energy of n = 2 Orbit",
+        latex: "E_2 = -\\frac{13.6\\text{ eV}}{2^2} = -3.40\\text{ eV}",
+        explanation: "Binding energy at n = 2."
+      },
+      {
+        step: "Compute Energy to Remove Electron (n = 2 → ∞)",
+        latex: "E_{\\text{remove}} = E_\\infty - E_2 = 0 - (-3.40\\text{ eV}) = 3.40\\text{ eV} = 5.45 \\times 10^{-19}\\text{ J}",
+        explanation: "Only one-fourth of the ground-state ionization energy is needed."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p14",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-14",
+    officialSource: "Assignment 3 — Problem 14",
+    title: "Possible Quantum Number Sets for n = 1, 2, 3, 4, 5",
+    topic: "Quantum Numbers & Shell Capacity 2n²",
+    difficulty: "standard",
+    points: 15,
+    prompt: "How many sets of quantum numbers $(n, \\ell, m_\\ell, m_s)$ are possible for an electron for which:\n(a) $n=1$, (b) $n=2$, (c) $n=3$, (d) $n=4$, (e) $n=5$?\nCheck that your results agree with the general rule $N = 2n^2$. Enter the count for part (e) ($n=5$) below.",
+    given: [
+      { symbol: "\\ell", value: "0, 1, \\dots, n-1", description: "Orbital quantum number" },
+      { symbol: "m_\\ell", value: "-\\ell, \\dots, 0, \\dots, +\\ell \\; (2\\ell+1\\text{ values})", description: "Magnetic quantum number" },
+      { symbol: "m_s", value: "\\pm 1/2 \\; (2\\text{ values})", description: "Spin quantum number" }
+    ],
+    targetUnknown: "Number of States for n = 5",
+    expectedValue: 50,
+    units: "states",
+    tolerance: 0.01,
+    governingFormula: "N(n) = \\sum_{\\ell=0}^{n-1} 2(2\\ell + 1) = 2n^2",
+    pitfallWarning: "For each subshell ℓ there are (2ℓ+1) orbitals and 2 spin states each = 2(2ℓ+1). Results: n=1→2, n=2→8, n=3→18, n=4→32, n=5→50.",
+    tips: [
+      "Sum 2(2ℓ+1) from ℓ=0 to n-1: 2 + 6 + 10 + 14 + 18 = 50.",
+      "2n^2 check: 2(1)^2=2, 2(2)^2=8, 2(3)^2=18, 2(4)^2=32, 2(5)^2=50."
+    ],
+    progressiveHints: [
+      "Each \\ell subshell contributes 2(2\\ell+1) unique quantum number sets: s(\\ell=0)=2, p(\\ell=1)=6, d(\\ell=2)=10, f(\\ell=3)=14, g(\\ell=4)=18.",
+      "Add subshells up to \\ell = n-1 for each shell: (a) 2, (b) 2+6=8, (c) 2+6+10=18, (d) 18+14=32.",
+      "For (e) n = 5: 32 + 18 = 50, matching 2(5)^2 = 50."
+    ],
+    solutionSteps: [
+      {
+        step: "Subshell Multiplicity Formula",
+        latex: "\\text{States in subshell } \\ell = 2(2\\ell+1) \\implies s:2, \\; p:6, \\; d:10, \\; f:14, \\; g:18",
+        explanation: "Because m_ℓ has 2ℓ+1 values and m_s has 2 values (±1/2)."
+      },
+      {
+        step: "Explicit Shell Counts (a) through (e)",
+        latex: "n=1: 2, \\quad n=2: 2+6=8, \\quad n=3: 8+10=18, \\quad n=4: 18+14=32, \\quad n=5: 32+18=50",
+        explanation: "Adding each newly allowed subshell."
+      },
+      {
+        step: "Verify General Rule 2n²",
+        latex: "2(1)^2=2, \\; 2(2)^2=8, \\; 2(3)^2=18, \\; 2(4)^2=32, \\; 2(5)^2=50 \\; \\checkmark",
+        explanation: "Exact agreement across all shells."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p15",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-15",
+    officialSource: "Assignment 3 — Problem 15",
+    title: "Maximum Electrons in the n = 3 (M) Shell",
+    topic: "Pauli Exclusion & Shell Occupancy",
+    difficulty: "introductory",
+    points: 10,
+    prompt: "Determine the total number of electrons that can occupy the $n = 3$ shell.",
+    given: [
+      { symbol: "n", value: "3", description: "Principal quantum number (M-shell)" },
+      { symbol: "\\text{Subshells}", value: "3s\\;(\\ell=0), \\; 3p\\;(\\ell=1), \\; 3d\\;(\\ell=2)", description: "Allowed orbital subshells" }
+    ],
+    targetUnknown: "Maximum Electrons in n = 3 Shell",
+    expectedValue: 18,
+    units: "electrons",
+    tolerance: 0.01,
+    governingFormula: "N_{\\max} = 2n^2 = 2(3)^2 = 18",
+    pitfallWarning: "By the Pauli Exclusion Principle, max occupancy of shell n is 2n². For n = 3: 3s² (2) + 3p⁶ (6) + 3d¹⁰ (10) = 18 electrons.",
+    tips: [
+      "2n² = 2 × 3² = 18.",
+      "Subshell breakdown: 3s (2) + 3p (6) + 3d (10) = 18."
+    ],
+    progressiveHints: [
+      "Use the Pauli Exclusion shell capacity rule N = 2n^2.",
+      "Substitute n = 3: N = 2(3)^2 = 2 \\times 9.",
+      "N = 18 electrons (3s^2 \\, 3p^6 \\, 3d^{10})."
+    ],
+    solutionSteps: [
+      {
+        step: "Apply Shell Capacity Formula",
+        latex: "N_{\\max} = 2n^2 = 2(3)^2 = 18\\text{ electrons}",
+        explanation: "Direct consequence of the Pauli Exclusion Principle."
+      },
+      {
+        step: "Verify by Subshell Capacity",
+        latex: "3s\\;(2) + 3p\\;(6) + 3d\\;(10) = 18\\text{ electrons}",
+        explanation: "Nine distinct spatial orbitals, each holding 2 opposite-spin electrons."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p16",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-16",
+    officialSource: "Assignment 3 — Problem 16",
+    title: "Sodium Street-Lamp 3p → 3s Yellow Wavelength",
+    topic: "Atomic Energy Transitions (Sodium D-Line)",
+    difficulty: "introductory",
+    points: 10,
+    prompt: "The familiar yellow light from a sodium-vapor street-lamp results from the $3p \\to 3s$ transition in Na. Evaluate the wavelength $\\lambda$ (in nm) of this light given that the energy difference is $E_{3p} - E_{3s} = 2.1\\text{ eV}$.",
+    given: [
+      { symbol: "\\Delta E", value: "2.1 eV = 3.364 \\times 10^{-19} J", description: "Sodium 3p → 3s transition gap" },
+      { symbol: "hc", value: "1240 eV\\cdot nm", description: "Photon conversion constant" }
+    ],
+    targetUnknown: "Sodium Yellow Wavelength \\lambda",
+    expectedValue: 590.5,
+    units: "nm",
+    tolerance: 0.025,
+    alternateUnits: [
+      { unit: "m", multiplier: 1e-9 },
+      { unit: "Å", multiplier: 10 }
+    ],
+    governingFormula: "\\lambda = \\frac{hc}{E_{3p} - E_{3s}}",
+    pitfallWarning: "Make sure to convert 2.1 eV to Joules (2.1 × 1.602 × 10^-19 J = 3.364 × 10^-19 J), or directly use hc = 1240 eV·nm: 1240 / 2.1 = 590.5 nm!",
+    tips: [
+      "Using hc = 1240 eV·nm: λ = 1240 / 2.1 = 590.5 nm (589–591 nm sodium yellow).",
+      "Using SI units: λ = (6.626e-34 * 3e8) / (2.1 * 1.602e-19) = 5.909 × 10^-7 m = 590.9 nm."
+    ],
+    progressiveHints: [
+      "Relate transition energy difference to photon wavelength: \\Delta E = \\frac{hc}{\\lambda}.",
+      "Solve for \\lambda: \\lambda = \\frac{hc}{\\Delta E} = \\frac{1240\\text{ eV}\\cdot\\text{nm}}{2.1\\text{ eV}}.",
+      "\\lambda = 590.5\\text{ nm} (yellow-orange region)."
+    ],
+    solutionSteps: [
+      {
+        step: "Convert Transition Energy to Joules",
+        latex: "\\Delta E = 2.1\\text{ eV} \\times 1.602 \\times 10^{-19}\\text{ J/eV} = 3.364 \\times 10^{-19}\\text{ J}",
+        explanation: "SI energy of each emitted sodium photon."
+      },
+      {
+        step: "Compute Wavelength",
+        latex: "\\lambda = \\frac{hc}{\\Delta E} = \\frac{(6.626 \\times 10^{-34})(3.00 \\times 10^8)}{3.364 \\times 10^{-19}} = 5.909 \\times 10^{-7}\\text{ m} = 590.9\\text{ nm} \\; (\\approx 590\\text{ nm})",
+        explanation: "Characteristic yellow glow of sodium-vapor lamps."
+      }
+    ]
+  },
+  {
+    id: "ch3-a3-p17",
+    chapterId: "ch3",
+    sheetNumber: 3,
+    questionNumber: "A3-17",
+    officialSource: "Assignment 3 — Problem 17",
+    title: "Photon Count in a 10-ns, 1-mW Ruby Laser Pulse",
+    topic: "Laser Pulses & Photon Quantization",
+    difficulty: "standard",
+    points: 15,
+    prompt: "A ruby laser delivers a $10\\text{-ns}$ ($10 \\times 10^{-9}\\text{ s}$) pulse of $1\\text{ mW}$ ($10^{-3}\\text{ W}$) average power. If the photons have a wavelength of $\\lambda = 694.3\\text{ nm}$, how many photons $N$ are contained in the pulse?",
+    given: [
+      { symbol: "\\Delta t", value: "10 ns = 1.0 \\times 10^{-8} s", description: "Laser pulse duration" },
+      { symbol: "P_{\\text{avg}}", value: "1 mW = 1.0 \\times 10^{-3} W", description: "Average pulse power" },
+      { symbol: "\\lambda", value: "694.3 nm = 6.943 \\times 10^{-7} m", description: "Ruby laser wavelength" }
+    ],
+    targetUnknown: "Number of Photons N",
+    expectedValue: 3.49e7,
+    units: "photons",
+    tolerance: 0.03,
+    governingFormula: "E_{\\text{pulse}} = P \\Delta t, \\quad E_{\\text{photon}} = \\frac{hc}{\\lambda}, \\quad N = \\frac{E_{\\text{pulse}}}{E_{\\text{photon}}} = \\frac{P \\Delta t \\lambda}{hc}",
+    pitfallWarning: "Watch the prefixes! 1 mW = 10^-3 W (milliwatt) and 10 ns = 10 × 10^-9 s = 10^-8 s. Total pulse energy = 10^-11 J. Divide by photon energy 2.863 × 10^-19 J to get 3.49 × 10^7 photons.",
+    tips: [
+      "E_pulse = P × Δt = (10^-3 W)(10^-8 s) = 1.0 × 10^-11 J.",
+      "E_photon = hc / λ = (6.626e-34 * 3e8) / 694.3e-9 = 2.863 × 10^-19 J.",
+      "N = 10^-11 / (2.863 × 10^-19) = 3.49 × 10^7 photons."
+    ],
+    progressiveHints: [
+      "Total energy in one pulse: E_{\\text{pulse}} = P \\cdot \\Delta t = (1\\times 10^{-3}\\text{ W})(10\\times 10^{-9}\\text{ s}) = 1.0\\times 10^{-11}\\text{ J}.",
+      "Energy per 694.3 nm photon: E_{\\text{photon}} = \\frac{hc}{\\lambda} = \\frac{(6.626\\times 10^{-34})(3\\times 10^8)}{694.3\\times 10^{-9}} = 2.863\\times 10^{-19}\\text{ J}.",
+      "Number of photons: N = \\frac{E_{\\text{pulse}}}{E_{\\text{photon}}} = 3.49 \\times 10^7\\text{ photons}."
+    ],
+    solutionSteps: [
+      {
+        step: "Total Pulse Energy",
+        latex: "E_{\\text{pulse}} = P_{\\text{avg}} \\Delta t = (1.0 \\times 10^{-3}\\text{ W})(10 \\times 10^{-9}\\text{ s}) = 1.0 \\times 10^{-11}\\text{ J}",
+        explanation: "Energy delivered during the 10-nanosecond burst."
+      },
+      {
+        step: "Energy of One Ruby Laser Photon",
+        latex: "E_{\\text{photon}} = \\frac{hc}{\\lambda} = \\frac{(6.626 \\times 10^{-34})(3.00 \\times 10^8)}{694.3 \\times 10^{-9}} = 2.863 \\times 10^{-19}\\text{ J}",
+        explanation: "Deep red photon energy (1.787 eV)."
+      },
+      {
+        step: "Calculate Photon Count N",
+        latex: "N = \\frac{E_{\\text{pulse}}}{E_{\\text{photon}}} = \\frac{1.0 \\times 10^{-11}\\text{ J}}{2.863 \\times 10^{-19}\\text{ J/photon}} = 3.49 \\times 10^7\\text{ photons}",
+        explanation: "About 35 million photons per pulse."
+      }
+    ]
+  },
 
   // =========================================================================
   // CHAPTER 4: SPECIAL RELATIVITY & LORENTZ TRANSFORMATIONS

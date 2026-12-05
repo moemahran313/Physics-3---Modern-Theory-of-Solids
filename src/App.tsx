@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import { NavMode, ChapterId } from "./types";
 import { Header } from "./components/Header";
 import { Sidebar } from "./components/Sidebar";
@@ -6,48 +6,242 @@ import { MobileBottomNav } from "./components/MobileBottomNav";
 import { SheetQuickSwitcher } from "./components/SheetQuickSwitcher";
 import { SheetsMasterclassView } from "./components/SheetsMasterclassView";
 import { ChapterExamArena } from "./components/ChapterExamArena";
-import { CrammingArena } from "./components/CrammingArena";
 import { VideoTheater } from "./components/VideoTheater";
 import { GlobalEquationsView } from "./components/GlobalEquationsView";
 import { CommandTerminal } from "./components/CommandTerminal";
-import { InteractiveSandboxes } from "./components/InteractiveSandboxes";
 import { PhysicsVisualizer } from "./components/PhysicsVisualizer";
-import { CurriculumBrowser } from "./components/CurriculumBrowser";
-import { DerivationsLibrary } from "./components/DerivationsLibrary";
-import { ExamTrainer } from "./components/ExamTrainer";
-import { LabAnalyzer } from "./components/LabAnalyzer";
-import { MnemonicsDeck } from "./components/MnemonicsDeck";
 import { FlashcardsDeck } from "./components/FlashcardsDeck";
-import { OverviewArchitecture } from "./components/OverviewArchitecture";
 import { ConstantsModal } from "./components/ConstantsModal";
 import { OfficialDocumentsViewer } from "./components/OfficialDocumentsViewer";
 import { PromptDirectory } from "./components/PromptDirectory";
 import { ScientificCalculator } from "./components/ScientificCalculator";
 import { OfflineIndicator } from "./components/OfflineIndicator";
-import { 
-  SHEET_1_MASTERCLASS, 
-  SHEET_2_MASTERCLASS, 
-  SHEET_3_MASTERCLASS, 
-  SHEET_4_MASTERCLASS 
+import {
+  SHEET_1_MASTERCLASS,
+  SHEET_2_MASTERCLASS,
+  SHEET_3_MASTERCLASS,
+  SHEET_4_MASTERCLASS,
 } from "./lib/reflibData";
 
+interface ParsedHashRoute {
+  tab: NavMode;
+  item?: string | null;
+  ch?: ChapterId;
+  examTrack?: "chapter" | "mocks";
+  labMode?: "visualizer" | "sandboxes";
+  recallMode?: "cards" | "mnemonics";
+}
+
+const VALID_TABS: NavMode[] = [
+  "sheet-1",
+  "sheet-2",
+  "sheet-3",
+  "sheet-4",
+  "chapter-exam",
+  "global-equations",
+  "visualizer",
+  "videos",
+  "official-docs",
+  "flashcards",
+  "terminal",
+  "prompts",
+];
+
+const VALID_CHAPTERS: ChapterId[] = ["ch1", "ch2", "ch3", "ch4"];
+
+function resolveRouteString(
+  rawRoute: string,
+  params?: URLSearchParams
+): ParsedHashRoute {
+  const cleaned = rawRoute.replace(/^#?\/?/, "").trim().toLowerCase();
+  const chParam = params?.get("ch") as ChapterId | null;
+  const ch = chParam && VALID_CHAPTERS.includes(chParam) ? chParam : undefined;
+  const item = params?.get("item") || null;
+  const trackParam = params?.get("track") === "mocks" ? "mocks" : undefined;
+  const labParam = params?.get("mode") === "sandboxes" ? "sandboxes" : undefined;
+  const recallParam =
+    params?.get("mode") === "mnemonics" ? "mnemonics" : undefined;
+
+  if (VALID_TABS.includes(cleaned as NavMode)) {
+    return {
+      tab: cleaned as NavMode,
+      item,
+      ch,
+      examTrack: trackParam,
+      labMode: labParam,
+      recallMode: recallParam,
+    };
+  }
+
+  // Graceful aliases for removed/merged legacy routes
+  switch (cleaned) {
+    case "cramming-arena":
+      return { tab: "chapter-exam", examTrack: "mocks", ch, item };
+    case "exam-trainer":
+      return { tab: "chapter-exam", examTrack: "chapter", ch, item };
+    case "sandboxes":
+    case "lab-analyzer":
+      return { tab: "visualizer", labMode: "sandboxes", item };
+    case "mnemonics":
+      return { tab: "flashcards", recallMode: "mnemonics", item };
+    case "curriculum":
+    case "derivations":
+    case "overview":
+    case "":
+    default:
+      return { tab: "sheet-1", item };
+  }
+}
+
+function parseWindowHash(): ParsedHashRoute {
+  if (typeof window === "undefined") {
+    return { tab: "sheet-1" };
+  }
+  const rawHash = window.location.hash || "";
+  if (!rawHash || rawHash === "#" || rawHash === "#/") {
+    return { tab: "sheet-1" };
+  }
+  const [pathPart, queryPart] = rawHash.split("?");
+  const params = new URLSearchParams(queryPart || "");
+  return resolveRouteString(pathPart, params);
+}
+
+function buildHashUrl(route: ParsedHashRoute): string {
+  const params = new URLSearchParams();
+  if (route.item) params.set("item", route.item);
+  if (route.tab === "chapter-exam") {
+    if (route.examTrack === "mocks") {
+      params.set("track", "mocks");
+    } else if (route.ch) {
+      params.set("ch", route.ch);
+    }
+  } else if (route.tab === "visualizer" && route.labMode === "sandboxes") {
+    params.set("mode", "sandboxes");
+  } else if (route.tab === "flashcards" && route.recallMode === "mnemonics") {
+    params.set("mode", "mnemonics");
+  }
+  const qs = params.toString();
+  return `#/${route.tab}${qs ? `?${qs}` : ""}`;
+}
+
 export function App() {
-  const [currentTab, setCurrentTab] = useState<NavMode>("sheet-1");
+  const initialRoute = parseWindowHash();
+
+  const [currentTab, setCurrentTab] = useState<NavMode>(initialRoute.tab);
+  const [deepLinkItemId, setDeepLinkItemId] = useState<string | null>(
+    initialRoute.item || null
+  );
+  const [examChapterId, setExamChapterId] = useState<ChapterId>(
+    initialRoute.ch || "ch1"
+  );
+  const [examTrack, setExamTrack] = useState<"chapter" | "mocks">(
+    initialRoute.examTrack || "chapter"
+  );
+  const [labMode, setLabMode] = useState<"visualizer" | "sandboxes">(
+    initialRoute.labMode || "visualizer"
+  );
+  const [recallMode, setRecallMode] = useState<"cards" | "mnemonics">(
+    initialRecallMode(initialRoute.recallMode)
+  );
+
   const [isConstantsOpen, setIsConstantsOpen] = useState<boolean>(false);
   const [isCalculatorOpen, setIsCalculatorOpen] = useState<boolean>(false);
   const [activeCommand, setActiveCommand] = useState<string>("");
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
-  const [examChapterId, setExamChapterId] = useState<ChapterId>("ch1");
+  const [sheetSwitcherPulse, setSheetSwitcherPulse] = useState<boolean>(false);
 
-  const handleExecuteTrigger = (command: string) => {
-    setActiveCommand(command);
-    setCurrentTab("terminal");
-  };
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+  const scrollToTopSmooth = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollContainerRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+  }, []);
+
+  const navigateTo = useCallback(
+    (
+      target: NavMode | string,
+      options?: {
+        focusItemId?: string | null;
+        ch?: ChapterId;
+        examTrack?: "chapter" | "mocks";
+        labMode?: "visualizer" | "sandboxes";
+        recallMode?: "cards" | "mnemonics";
+        skipHistory?: boolean;
+      }
+    ) => {
+      const resolved = resolveRouteString(String(target));
+      const nextTab = resolved.tab;
+      const nextItem =
+        options?.focusItemId !== undefined
+          ? options.focusItemId
+          : resolved.item || null;
+      const nextCh = options?.ch || resolved.ch;
+      const nextExamTrack =
+        options?.examTrack || resolved.examTrack || "chapter";
+      const nextLabMode = options?.labMode || resolved.labMode || "visualizer";
+      const nextRecallMode =
+        options?.recallMode || resolved.recallMode || "cards";
+
+      setCurrentTab(nextTab);
+      setDeepLinkItemId(nextItem);
+      if (nextCh) setExamChapterId(nextCh);
+      if (nextTab === "chapter-exam") setExamTrack(nextExamTrack);
+      if (nextTab === "visualizer") setLabMode(nextLabMode);
+      if (nextTab === "flashcards") setRecallMode(nextRecallMode);
+
+      if (!options?.skipHistory && typeof window !== "undefined") {
+        const nextHash = buildHashUrl({
+          tab: nextTab,
+          item: nextItem,
+          ch: nextCh,
+          examTrack: nextTab === "chapter-exam" ? nextExamTrack : undefined,
+          labMode: nextTab === "visualizer" ? nextLabMode : undefined,
+          recallMode: nextTab === "flashcards" ? nextRecallMode : undefined,
+        });
+        if (window.location.hash !== nextHash) {
+          window.history.pushState(null, "", nextHash);
+        }
+      }
+
+      if (!nextItem) {
+        scrollToTopSmooth();
+      }
+    },
+    [scrollToTopSmooth]
+  );
+
+  // Sync browser Back / Forward & direct hash edits
+  useEffect(() => {
+    const handleHashChange = () => {
+      const parsed = parseWindowHash();
+      setCurrentTab(parsed.tab);
+      setDeepLinkItemId(parsed.item || null);
+      if (parsed.ch) setExamChapterId(parsed.ch);
+      if (parsed.examTrack) setExamTrack(parsed.examTrack);
+      if (parsed.labMode) setLabMode(parsed.labMode);
+      if (parsed.recallMode) setRecallMode(parsed.recallMode);
+    };
+
+    window.addEventListener("hashchange", handleHashChange);
+    // Ensure clean initial hash if empty
+    if (!window.location.hash) {
+      window.history.replaceState(null, "", buildHashUrl(initialRoute));
+    }
+    return () => window.removeEventListener("hashchange", handleHashChange);
+  }, []);
 
   const handleOpenTerminalWithTopic = (topicTitle: string) => {
-    setActiveCommand(topicTitle.startsWith("/") ? topicTitle : `/lecture ${topicTitle}`);
-    setCurrentTab("terminal");
+    setActiveCommand(
+      topicTitle.startsWith("/") ? topicTitle : `/lecture ${topicTitle}`
+    );
+    navigateTo("terminal");
+  };
+
+  const handleSheetTabRetap = () => {
+    scrollToTopSmooth();
+    setSheetSwitcherPulse(true);
+    window.setTimeout(() => setSheetSwitcherPulse(false), 1200);
   };
 
   const isSheetTab = currentTab.startsWith("sheet-");
@@ -62,46 +256,49 @@ export function App() {
         {/* Sleek RefLib Left Sidebar (Slide-over drawer on mobile, collapsible on desktop) */}
         <Sidebar
           currentTab={currentTab}
-          onSelectTab={setCurrentTab}
+          onSelectTab={(tab) => navigateTo(tab)}
           collapsed={isSidebarCollapsed}
-          onToggleCollapse={() => setIsSidebarCollapsed(prev => !prev)}
+          onToggleCollapse={() => setIsSidebarCollapsed((prev) => !prev)}
           isMobileOpen={isMobileMenuOpen}
           onCloseMobile={() => setIsMobileMenuOpen(false)}
           onOpenTerminalDrawer={() => {
             setActiveCommand("/help");
-            setCurrentTab("terminal");
+            navigateTo("terminal");
             setIsMobileMenuOpen(false);
           }}
         />
 
         {/* Right Main Column */}
-        <div className="flex-1 flex flex-col min-w-0 overflow-y-auto">
-          {/* Header with Global Instant Search & Mobile Search Bar */}
+        <div
+          ref={scrollContainerRef}
+          className="flex-1 flex flex-col min-w-0 overflow-y-auto"
+        >
+          {/* Header with Global Instant Search & Quick Tools */}
           <Header
             currentTab={currentTab}
-            onSelectTab={setCurrentTab}
+            onSelectTab={(tab, focusItemId) =>
+              navigateTo(tab, { focusItemId: focusItemId ?? null })
+            }
             onOpenConstants={() => setIsConstantsOpen(true)}
-            onOpenCalculator={() => setIsCalculatorOpen(prev => !prev)}
+            onOpenCalculator={() => setIsCalculatorOpen((prev) => !prev)}
             collapsedSidebar={isSidebarCollapsed}
             onToggleSidebar={() => {
-              // On mobile, toggle mobile drawer. On desktop, collapse sidebar.
               if (window.innerWidth < 768) {
-                setIsMobileMenuOpen(prev => !prev);
+                setIsMobileMenuOpen((prev) => !prev);
               } else {
-                setIsSidebarCollapsed(prev => !prev);
+                setIsSidebarCollapsed((prev) => !prev);
               }
             }}
           />
 
-          {/* Main Content Workspace (edge-friendly padding on mobile, no swipe conflict) */}
-          <main 
-            className="main-workspace-container relative flex-1 px-2 py-2.5 sm:p-6 max-w-7xl w-full mx-auto pb-24 md:pb-8"
-          >
-            {/* Quick 1-tap sheet switcher for mobile and tablets */}
+          {/* Main Content Workspace */}
+          <main className="main-workspace-container relative flex-1 px-2 py-2.5 sm:p-6 max-w-7xl w-full mx-auto pb-24 md:pb-8">
+            {/* Quick 1-tap sheet switcher */}
             {isSheetTab && (
               <SheetQuickSwitcher
                 currentTab={currentTab}
-                onSelectTab={setCurrentTab}
+                onSelectTab={(tab) => navigateTo(tab)}
+                highlightPulse={sheetSwitcherPulse}
               />
             )}
 
@@ -109,12 +306,15 @@ export function App() {
             {currentTab === "sheet-1" && (
               <SheetsMasterclassView
                 sheet={SHEET_1_MASTERCLASS}
+                focusItemId={deepLinkItemId}
                 onOpenConstants={() => setIsConstantsOpen(true)}
-                onOpenExamTrainer={() => setCurrentTab("cramming-arena")}
-                onOpenChapterExam={(chId) => {
-                  setExamChapterId(chId);
-                  setCurrentTab("chapter-exam");
-                }}
+                onOpenCalculator={() => setIsCalculatorOpen(true)}
+                onOpenExamTrainer={() =>
+                  navigateTo("chapter-exam", { examTrack: "mocks" })
+                }
+                onOpenChapterExam={(chId) =>
+                  navigateTo("chapter-exam", { ch: chId, examTrack: "chapter" })
+                }
               />
             )}
 
@@ -122,12 +322,15 @@ export function App() {
             {currentTab === "sheet-2" && (
               <SheetsMasterclassView
                 sheet={SHEET_2_MASTERCLASS}
+                focusItemId={deepLinkItemId}
                 onOpenConstants={() => setIsConstantsOpen(true)}
-                onOpenExamTrainer={() => setCurrentTab("cramming-arena")}
-                onOpenChapterExam={(chId) => {
-                  setExamChapterId(chId);
-                  setCurrentTab("chapter-exam");
-                }}
+                onOpenCalculator={() => setIsCalculatorOpen(true)}
+                onOpenExamTrainer={() =>
+                  navigateTo("chapter-exam", { examTrack: "mocks" })
+                }
+                onOpenChapterExam={(chId) =>
+                  navigateTo("chapter-exam", { ch: chId, examTrack: "chapter" })
+                }
               />
             )}
 
@@ -135,12 +338,15 @@ export function App() {
             {currentTab === "sheet-3" && (
               <SheetsMasterclassView
                 sheet={SHEET_3_MASTERCLASS}
+                focusItemId={deepLinkItemId}
                 onOpenConstants={() => setIsConstantsOpen(true)}
-                onOpenExamTrainer={() => setCurrentTab("cramming-arena")}
-                onOpenChapterExam={(chId) => {
-                  setExamChapterId(chId);
-                  setCurrentTab("chapter-exam");
-                }}
+                onOpenCalculator={() => setIsCalculatorOpen(true)}
+                onOpenExamTrainer={() =>
+                  navigateTo("chapter-exam", { examTrack: "mocks" })
+                }
+                onOpenChapterExam={(chId) =>
+                  navigateTo("chapter-exam", { ch: chId, examTrack: "chapter" })
+                }
               />
             )}
 
@@ -148,65 +354,56 @@ export function App() {
             {currentTab === "sheet-4" && (
               <SheetsMasterclassView
                 sheet={SHEET_4_MASTERCLASS}
+                focusItemId={deepLinkItemId}
                 onOpenConstants={() => setIsConstantsOpen(true)}
-                onOpenExamTrainer={() => setCurrentTab("cramming-arena")}
-                onOpenChapterExam={(chId) => {
-                  setExamChapterId(chId);
-                  setCurrentTab("chapter-exam");
-                }}
+                onOpenCalculator={() => setIsCalculatorOpen(true)}
+                onOpenExamTrainer={() =>
+                  navigateTo("chapter-exam", { examTrack: "mocks" })
+                }
+                onOpenChapterExam={(chId) =>
+                  navigateTo("chapter-exam", { ch: chId, examTrack: "chapter" })
+                }
               />
             )}
 
-            {/* Chapter Examination & Assessment Suite */}
+            {/* Unified Chapter Exams & 10 Timed Mock Exams Hub */}
             {currentTab === "chapter-exam" && (
               <ChapterExamArena
                 initialChapterId={examChapterId}
+                initialTrack={examTrack}
                 onOpenConstants={() => setIsConstantsOpen(true)}
                 onOpenCalculator={() => setIsCalculatorOpen(true)}
-                onNavigateToSheet={(sheetNum) => setCurrentTab(`sheet-${sheetNum}` as NavMode)}
-              />
-            )}
-
-            {/* Cramming Arena: 10 Mock Exams + Keypad */}
-            {currentTab === "cramming-arena" && (
-              <CrammingArena
-                onOpenConstants={() => setIsConstantsOpen(true)}
+                onNavigateToSheet={(sheetNum) =>
+                  navigateTo(`sheet-${sheetNum}` as NavMode)
+                }
               />
             )}
 
             {/* Video Theater: 10 YouTube Lectures */}
             {currentTab === "videos" && (
-              <VideoTheater />
+              <VideoTheater focusItemId={deepLinkItemId} />
             )}
 
             {/* Global Equations Master Cheatsheet */}
             {currentTab === "global-equations" && (
               <GlobalEquationsView
+                focusItemId={deepLinkItemId}
                 onOpenConstants={() => setIsConstantsOpen(true)}
               />
             )}
 
-            {/* Flashcards Arena */}
+            {/* Unified Study Recall: Flashcards + Mnemonics */}
             {currentTab === "flashcards" && (
-              <FlashcardsDeck />
+              <FlashcardsDeck initialRecallMode={recallMode} />
             )}
 
-            {/* Cramming Mnemonics Deck */}
-            {currentTab === "mnemonics" && (
-              <MnemonicsDeck />
-            )}
-
-            {/* Dynamic Physics Visualizer */}
+            {/* Unified Interactive Physics Lab: Visualizer + 7 Boundary Sandboxes */}
             {currentTab === "visualizer" && (
-              <PhysicsVisualizer />
-            )}
-
-            {/* Interactive Physics Sandboxes */}
-            {currentTab === "sandboxes" && (
-              <InteractiveSandboxes
+              <PhysicsVisualizer
+                initialLabMode={labMode}
                 onOpenTerminalWithCommand={(cmd) => {
                   setActiveCommand(cmd);
-                  setCurrentTab("terminal");
+                  navigateTo("terminal");
                 }}
               />
             )}
@@ -218,63 +415,29 @@ export function App() {
               />
             )}
 
-            {/* Prompt Directory & Studio */}
-            {currentTab === "prompts" && (
-              <PromptDirectory
-                onNavigateToTab={setCurrentTab}
-              />
-            )}
-
-            {/* Legacy Dual-Track Curriculum */}
-            {currentTab === "curriculum" && (
-              <CurriculumBrowser
-                onOpenTerminalWithTopic={handleOpenTerminalWithTopic}
-                onOpenSandbox={() => setCurrentTab("sandboxes")}
-              />
-            )}
-
-            {/* Derivations Library */}
-            {currentTab === "derivations" && (
-              <DerivationsLibrary
-                onOpenTerminalWithTopic={handleOpenTerminalWithTopic}
-              />
-            )}
-
-            {/* Legacy Exam Trainer */}
-            {currentTab === "exam-trainer" && (
-              <ExamTrainer />
-            )}
-
-            {/* Lab Analyzer */}
-            {currentTab === "lab-analyzer" && (
-              <LabAnalyzer />
-            )}
-
-            {/* AI Socratic Terminal */}
+            {/* AI Physics Tutor Terminal */}
             {currentTab === "terminal" && (
               <CommandTerminal
                 initialCommand={activeCommand}
-                onExecuteCommandNavigation={(tab) => setCurrentTab(tab as NavMode)}
+                onExecuteCommandNavigation={(target) => navigateTo(target)}
               />
             )}
 
-            {/* Overview & Architecture */}
-            {currentTab === "overview" && (
-              <OverviewArchitecture
-                onNavigate={setCurrentTab}
-                onOpenConstants={() => setIsConstantsOpen(true)}
-                onExecuteTrigger={handleExecuteTrigger}
+            {/* Developer Prompt Studio (Discrete Footer Link) */}
+            {currentTab === "prompts" && (
+              <PromptDirectory
+                onNavigateToTab={(tab) => navigateTo(tab)}
               />
             )}
           </main>
 
           {/* Footer */}
-          <footer className="bg-slate-950/80 border-t border-slate-900 py-3 px-4 sm:px-6 text-xs text-slate-500 font-mono flex flex-col sm:flex-row items-center justify-between gap-2 mb-16 md:mb-0">
+          <footer className="bg-slate-950/80 border-t border-slate-900 py-3 px-4 sm:px-6 text-xs text-slate-400 font-mono flex flex-col sm:flex-row items-center justify-between gap-2 mb-16 md:mb-0">
             <div className="flex items-center gap-2 text-center sm:text-left">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0" />
               <span className="truncate">Physics 3 RefLib • Modern Academy</span>
             </div>
-            <div className="flex items-center gap-3 text-[11px] text-slate-400">
+            <div className="flex items-center gap-3 text-xs text-slate-400">
               <span>ELCn114</span>
               <span>Lectures 1–10</span>
               <span>@mhdmahran</span>
@@ -286,8 +449,9 @@ export function App() {
       {/* Mobile Native Bottom Navigation Bar */}
       <MobileBottomNav
         currentTab={currentTab}
-        onSelectTab={setCurrentTab}
+        onSelectTab={(tab) => navigateTo(tab)}
         onOpenMenu={() => setIsMobileMenuOpen(true)}
+        onSheetTabRetap={handleSheetTabRetap}
       />
 
       {/* Mandatory Physical Constants Modal */}
@@ -306,4 +470,11 @@ export function App() {
     </div>
   );
 }
+
+function initialRecallMode(
+  mode: "cards" | "mnemonics" | undefined
+): "cards" | "mnemonics" {
+  return mode === "mnemonics" ? "mnemonics" : "cards";
+}
+
 export default App;

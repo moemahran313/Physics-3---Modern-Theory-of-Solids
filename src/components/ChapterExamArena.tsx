@@ -5,8 +5,10 @@ import { evaluateStudentAnswer } from "../lib/physicsEvaluator";
 import { mapAIAnalysisToExamEvaluation } from "../lib/aiExamWrapper";
 import { MathView, LaTeXPlayground, FormattedContent } from "./LaTeXRenderer";
 import { MobileStepSolver, AIStepAnalysisResult } from "./MobileStepSolver";
+import { CrammingArena } from "./CrammingArena";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import {
+  Flame,
   HelpCircle,
   Clock,
   Award,
@@ -30,6 +32,8 @@ import {
 
 interface ChapterExamArenaProps {
   initialChapterId?: ChapterId;
+  initialTrack?: "chapter" | "mocks";
+  embedded?: boolean;
   onOpenConstants: () => void;
   onOpenCalculator?: () => void;
   onNavigateToSheet?: (sheetNumber: number) => void;
@@ -37,10 +41,20 @@ interface ChapterExamArenaProps {
 
 export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
   initialChapterId = "ch1",
+  initialTrack = "chapter",
+  embedded = false,
   onOpenConstants,
   onOpenCalculator,
   onNavigateToSheet,
 }) => {
+  const [activeTrack, setActiveTrack] = useState<"chapter" | "mocks">(initialTrack);
+
+  useEffect(() => {
+    if (initialTrack) {
+      setActiveTrack(initialTrack);
+    }
+  }, [initialTrack]);
+
   const [selectedChapterId, setSelectedChapterId] = useLocalStorage<ChapterId>(
     "chapter_exam_active_chapter",
     initialChapterId
@@ -226,22 +240,56 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
 
   return (
     <div className="space-y-3 sm:space-y-5">
+      {/* Unified Exam Track Switcher (Chapter Exams vs 10 Mock Exams) */}
+      {!embedded && (
+        <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 w-full sm:w-fit">
+          <button
+            type="button"
+            onClick={() => setActiveTrack("chapter")}
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[38px] ${
+              activeTrack === "chapter"
+                ? "bg-indigo-600 text-white shadow-sm"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <ShieldCheck className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+            <span>Chapter Exams (Ch 1–4)</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveTrack("mocks")}
+            className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[38px] ${
+              activeTrack === "mocks"
+                ? "bg-rose-600 text-white shadow-sm"
+                : "text-slate-400 hover:text-slate-200"
+            }`}
+          >
+            <Flame className="w-3.5 h-3.5 text-amber-300 shrink-0" />
+            <span>10 Mock Exams</span>
+          </button>
+        </div>
+      )}
+
+      {!embedded && activeTrack === "mocks" ? (
+        <CrammingArena onOpenConstants={onOpenConstants} />
+      ) : (
+        <>
       {/* Flat Unified Header & Chapter Bar (Zero nested boxes) */}
       <div className="border-b border-slate-800 pb-3 space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2 min-w-0">
-            <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
-            <h1 className="text-base sm:text-xl font-bold text-white tracking-tight truncate">
-              Chapter Exam & Step Analyzer
+            <ShieldCheck className="w-5 h-5 text-cyan-400 shrink-0" />
+            <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight truncate">
+              Chapter Exam &amp; Step Analyzer
             </h1>
           </div>
 
           {/* Flat Unboxed HUD: Mode · Timer · Score · Reset */}
-          <div className="flex items-center gap-2 text-xs font-mono ml-auto">
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-mono tabular-nums ml-auto">
             <div className="inline-flex bg-slate-900 rounded-lg p-0.5 border border-slate-800">
               <button
                 onClick={() => setExamMode("study")}
-                className={`px-2 py-1 rounded-md transition-colors ${
+                className={`px-2.5 py-1 rounded-md text-xs transition-colors ${
                   examMode === "study"
                     ? "bg-indigo-600 text-white font-semibold"
                     : "text-slate-400 hover:text-slate-200"
@@ -251,7 +299,7 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
               </button>
               <button
                 onClick={() => setExamMode("strict")}
-                className={`px-2 py-1 rounded-md transition-colors ${
+                className={`px-2.5 py-1 rounded-md text-xs transition-colors ${
                   examMode === "strict"
                     ? "bg-rose-600 text-white font-semibold"
                     : "text-slate-400 hover:text-slate-200"
@@ -263,7 +311,7 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
 
             <button
               onClick={() => setIsTimerRunning(!isTimerRunning)}
-              className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-900 text-slate-200 hover:text-white"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-900 text-slate-200 hover:text-white text-xs sm:text-sm"
               title={isTimerRunning ? "Pause Timer" : "Resume Timer"}
             >
               <Clock className="w-3.5 h-3.5 text-cyan-400" />
@@ -273,7 +321,7 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
               {isTimerRunning ? <Pause className="w-3 h-3 text-slate-400" /> : <Play className="w-3 h-3 text-emerald-400" />}
             </button>
 
-            <span className="text-emerald-400 font-bold">
+            <span className="text-emerald-400 font-bold text-xs sm:text-sm">
               {totalEarnedPoints.toFixed(1)}/{totalPossiblePoints} ({percentScore}%)
             </span>
 
@@ -281,13 +329,13 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
               <div className="inline-flex items-center gap-1">
                 <button
                   onClick={handleResetChapter}
-                  className="px-2 py-1 rounded bg-rose-600 text-[11px] font-bold text-white"
+                  className="px-2.5 py-1 rounded bg-rose-600 text-xs font-bold text-white"
                 >
                   Confirm
                 </button>
                 <button
                   onClick={() => setConfirmingReset(false)}
-                  className="px-1.5 py-1 rounded bg-slate-800 text-[11px] text-slate-300"
+                  className="px-2 py-1 rounded bg-slate-800 text-xs text-slate-300"
                 >
                   ✕
                 </button>
@@ -324,10 +372,10 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                     : "bg-slate-900 text-slate-400 hover:text-slate-200"
                 }`}
               >
-                <span className="font-mono">Ch {chap.sheetNumber}:</span>
+                <span className="font-mono tabular-nums">Ch {chap.sheetNumber}:</span>
                 <span>{shortTitle}</span>
                 <span
-                  className={`font-mono text-[11px] ${
+                  className={`font-mono text-xs tabular-nums ${
                     isSelected ? "text-indigo-200" : "text-slate-500"
                   }`}
                 >
@@ -495,8 +543,8 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
           {currentQuestion ? (
             <div className="sm:bg-slate-900 sm:border sm:border-slate-800 sm:rounded-2xl sm:p-6 space-y-3.5">
               {/* Question Header */}
-              <div className="flex items-start justify-between gap-2 pb-2.5 border-b border-slate-800">
-                <div className="space-y-0.5 min-w-0">
+              <div className="flex items-start justify-between gap-2 pb-3 border-b border-slate-800">
+                <div className="space-y-1 min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5 text-xs font-mono text-slate-400">
                     <span className="text-cyan-400 font-semibold">
                       {currentQuestion.officialSource}
@@ -504,16 +552,16 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                     <span className="text-slate-600">·</span>
                     <span className="text-slate-300">{currentQuestion.topic}</span>
                     <span className="text-slate-600">·</span>
-                    <span className="text-amber-400">{currentQuestion.points} Pts</span>
+                    <span className="text-amber-400 tabular-nums">{currentQuestion.points} Pts</span>
                   </div>
-                  <h2 className="text-base sm:text-xl font-bold text-white tracking-tight">
+                  <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight leading-snug">
                     {currentQuestion.title}
                   </h2>
                 </div>
 
                 <button
                   onClick={handleToggleFlag}
-                  className={`shrink-0 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors flex items-center gap-1 min-h-[34px] ${
+                  className={`shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors flex items-center gap-1 min-h-[36px] ${
                     isFlagged
                       ? "bg-cyan-950 text-cyan-300"
                       : "bg-slate-900 text-slate-400 hover:text-white"
@@ -525,14 +573,14 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
               </div>
 
               {/* Problem Statement (100% full mobile width, zero wrapper padding) */}
-              <div className="text-slate-100 text-sm sm:text-base leading-relaxed overflow-x-auto">
+              <div className="text-slate-100 text-[15px] sm:text-base leading-[1.65] overflow-x-auto">
                 <FormattedContent content={currentQuestion.prompt} />
               </div>
 
               {/* Unboxed Given & Target Row (Full width, hairline border) */}
-              <div className="py-2 border-y border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs sm:text-sm overflow-x-auto">
+              <div className="py-2.5 border-y border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-sm overflow-x-auto">
                 <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono">
-                  <span className="text-cyan-400 font-bold uppercase text-[11px]">Given:</span>
+                  <span className="text-cyan-400 font-bold uppercase text-xs">Given:</span>
                   {currentQuestion.given.map((g, idx) => (
                     <span key={idx} className="inline-flex items-center gap-1 text-slate-200">
                       <span className="text-indigo-300">
@@ -543,8 +591,8 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                   ))}
                 </div>
 
-                <div className="flex items-center gap-1.5 font-mono text-xs shrink-0">
-                  <span className="text-amber-400 font-bold uppercase text-[11px]">Find:</span>
+                <div className="flex items-center gap-1.5 font-mono text-xs sm:text-sm shrink-0">
+                  <span className="text-amber-400 font-bold uppercase text-xs">Find:</span>
                   <span className="text-slate-100">
                     <FormattedContent content={currentQuestion.targetUnknown} />
                   </span>
@@ -567,10 +615,10 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
               />
 
               {/* Compact Progressive Hints & Exam Trap Drawer (Unboxed hairline sections) */}
-              <div className="border-t border-slate-800 pt-2.5 space-y-2">
+              <div className="border-t border-slate-800 pt-3 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-start gap-1.5 text-xs font-mono text-amber-300/90 min-w-0 flex-1">
-                    <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
+                  <div className="flex items-start gap-2 text-sm text-amber-300/95 min-w-0 flex-1 leading-relaxed">
+                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
                     <div className="overflow-x-auto">
                       <FormattedContent content={currentQuestion.pitfallWarning} />
                     </div>
@@ -579,7 +627,7 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                   {activeHintTier < 3 && (
                     <button
                       onClick={handleUnlockHint}
-                      className="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-mono text-amber-300 transition-colors min-h-[32px] shrink-0"
+                      className="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-xs font-mono text-amber-300 transition-colors min-h-[36px] shrink-0"
                     >
                       {activeHintTier === 0
                         ? "Step Hint (1/3)"
@@ -589,20 +637,20 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                 </div>
 
                 {activeHintTier >= 1 && (
-                  <div className="divide-y divide-slate-800/70 border-t border-slate-800/80 pt-1 text-xs sm:text-sm">
-                    <div className="py-2 text-slate-200 overflow-x-auto">
-                      <span className="font-mono font-bold text-amber-400 mr-2">Hint 1:</span>
+                  <div className="divide-y divide-slate-800/70 border-t border-slate-800/80 pt-1 text-sm sm:text-[15px] leading-relaxed">
+                    <div className="py-2.5 text-slate-200 overflow-x-auto">
+                      <span className="font-mono text-xs font-bold text-amber-400 mr-2">Hint 1:</span>
                       <FormattedContent content={currentQuestion.progressiveHints[0]} />
                     </div>
                     {activeHintTier >= 2 && (
-                      <div className="py-2 text-slate-200 overflow-x-auto">
-                        <span className="font-mono font-bold text-amber-400 mr-2">Hint 2:</span>
+                      <div className="py-2.5 text-slate-200 overflow-x-auto">
+                        <span className="font-mono text-xs font-bold text-amber-400 mr-2">Hint 2:</span>
                         <FormattedContent content={currentQuestion.progressiveHints[1]} />
                       </div>
                     )}
                     {activeHintTier >= 3 && (
-                      <div className="py-2 text-slate-200 overflow-x-auto">
-                        <span className="font-mono font-bold text-amber-400 mr-2">Hint 3:</span>
+                      <div className="py-2.5 text-slate-200 overflow-x-auto">
+                        <span className="font-mono text-xs font-bold text-amber-400 mr-2">Hint 3:</span>
                         <FormattedContent content={currentQuestion.progressiveHints[2]} />
                       </div>
                     )}
@@ -615,13 +663,13 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                 <button
                   disabled={safeIdx === 0}
                   onClick={() => setActiveQuestionIdx((prev) => Math.max(0, prev - 1))}
-                  className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-30 text-xs sm:text-sm font-medium text-slate-200 transition-colors flex items-center gap-1.5 min-h-[42px]"
+                  className="px-3.5 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 disabled:opacity-30 text-sm font-medium text-slate-200 transition-colors flex items-center gap-1.5 min-h-[42px]"
                 >
                   <ChevronLeft className="w-4 h-4" />
                   <span>Prev</span>
                 </button>
 
-                <span className="text-xs font-mono text-slate-400">
+                <span className="text-xs sm:text-sm font-mono tabular-nums text-slate-400">
                   {safeIdx + 1} / {currentChapterQuestions.length}
                 </span>
 
@@ -667,11 +715,11 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
             <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
               <div>
                 <div className="text-xs text-slate-400 font-mono">{currentChapterMeta.title}</div>
-                <div className="text-2xl font-bold font-mono text-white mt-1">
+                <div className="text-2xl font-bold font-mono tabular-nums text-white mt-1">
                   {totalEarnedPoints.toFixed(1)} / {totalPossiblePoints} pts
                 </div>
               </div>
-              <div className="text-right font-mono">
+              <div className="text-right font-mono tabular-nums">
                 <div className="text-3xl font-extrabold text-emerald-400">{percentScore}%</div>
                 <div className="text-xs text-slate-400">
                   {percentScore >= 85
@@ -685,7 +733,7 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
 
             <div className="space-y-2">
               <h4 className="text-xs font-mono font-bold text-slate-300">
-                Question & Step Credit Breakdown:
+                Question &amp; Step Credit Breakdown:
               </h4>
               <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1">
                 {currentChapterQuestions.map((q, idx) => {
@@ -693,15 +741,15 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
                   return (
                     <div
                       key={q.id}
-                      className="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800 flex items-center justify-between text-xs"
+                      className="p-2.5 rounded-lg bg-slate-950/70 border border-slate-800 flex items-center justify-between text-xs sm:text-sm"
                     >
-                      <div className="flex items-center gap-2">
-                        <span className="font-mono text-slate-400 w-6">#{idx + 1}</span>
+                      <div className="flex items-center gap-2 min-w-0">
+                        <span className="font-mono tabular-nums text-slate-400 w-7 shrink-0">#{idx + 1}</span>
                         <span className="text-slate-200 truncate max-w-[180px] sm:max-w-xs">
                           {q.title}
                         </span>
                       </div>
-                      <div className="font-mono text-right">
+                      <div className="font-mono tabular-nums text-right shrink-0 ml-2">
                         {ev ? (
                           <span
                             className={
@@ -744,6 +792,8 @@ export const ChapterExamArena: React.FC<ChapterExamArenaProps> = ({
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

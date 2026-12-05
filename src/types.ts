@@ -6,21 +6,13 @@ export type NavMode =
   | "sheet-3"
   | "sheet-4"
   | "chapter-exam"
-  | "cramming-arena"
-  | "flashcards"
-  | "videos"
   | "global-equations"
-  | "mnemonics"
   | "visualizer"
-  | "sandboxes"
-  | "terminal"
+  | "videos"
   | "official-docs"
-  | "prompts"
-  | "curriculum"
-  | "derivations"
-  | "exam-trainer"
-  | "lab-analyzer"
-  | "overview";
+  | "flashcards"
+  | "terminal"
+  | "prompts";
 
 export interface MasterclassProblem {
   id: string;

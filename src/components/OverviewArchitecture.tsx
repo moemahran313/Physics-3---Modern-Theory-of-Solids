@@ -74,7 +74,7 @@ export const OverviewArchitecture: React.FC<OverviewProps> = ({
               <span>Launch Command Terminal</span>
             </button>
             <button
-              onClick={() => onNavigate("sandboxes")}
+              onClick={() => onNavigate("visualizer")}
               className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-medium text-xs md:text-sm flex items-center gap-2 border border-slate-700 transition-colors"
             >
               <Sliders className="w-4 h-4 text-amber-400" />
@@ -156,7 +156,7 @@ export const OverviewArchitecture: React.FC<OverviewProps> = ({
             </h3>
           </div>
           <button
-            onClick={() => onNavigate("curriculum")}
+            onClick={() => onNavigate("sheet-1")}
             className="text-xs text-sky-400 hover:text-sky-300 font-mono transition-colors"
           >
             Browse Full Library &rarr;
@@ -168,28 +168,28 @@ export const OverviewArchitecture: React.FC<OverviewProps> = ({
             chapterNum="1"
             title="Quantum Physics & Radiation Catastrophe"
             topics={["Blackbody & Planck Oscillators", "Photoelectric & Stopping Potential", "Compton Relativistic Scattering"]}
-            onClick={() => onNavigate("curriculum")}
+            onClick={() => onNavigate("sheet-1")}
             accent="border-rose-900/40 hover:border-rose-500/60"
           />
           <ChapterCard
             chapterNum="2"
             title="Wave Mechanics & Bound States"
             topics={["De Broglie Matter Waves", "Heisenberg Uncertainty Principle", "1D Infinite Square Well", "Barrier Tunneling & STM"]}
-            onClick={() => onNavigate("curriculum")}
+            onClick={() => onNavigate("sheet-2")}
             accent="border-emerald-900/40 hover:border-emerald-500/60"
           />
           <ChapterCard
             chapterNum="3"
             title="Atomic Physics & Structural Transitions"
             topics={["Bohr Hydrogen Atom & Quantization", "Rydberg Spectral Lines", "Four Quantum Numbers", "X-Ray Emission & Moseley's Law"]}
-            onClick={() => onNavigate("curriculum")}
+            onClick={() => onNavigate("sheet-3")}
             accent="border-yellow-900/40 hover:border-yellow-500/60"
           />
           <ChapterCard
             chapterNum="4"
             title="Special Theory of Relativity"
             topics={["Einstein's Two Postulates", "Lorentz Coordinate Transforms", "Time Dilation & Length Contraction", "Relativistic Momentum & E=mc²"]}
-            onClick={() => onNavigate("curriculum")}
+            onClick={() => onNavigate("sheet-4")}
             accent="border-indigo-900/40 hover:border-indigo-500/60"
           />
         </div>

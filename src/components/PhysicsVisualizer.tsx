@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { MathView } from "./MathView";
 import { FormattedContent } from "./LaTeXRenderer";
+import { InteractiveSandboxes } from "./InteractiveSandboxes";
 import { 
   Play, 
   Pause, 
@@ -32,18 +33,23 @@ export type VisualizationConcept =
 
 export interface PhysicsVisualizerProps {
   initialConcept?: VisualizationConcept;
+  initialLabMode?: "visualizer" | "sandboxes";
   embedded?: boolean;
   onNavigateToTab?: (tab: string) => void;
+  onOpenTerminalWithCommand?: (cmd: string) => void;
   className?: string;
 }
 
 export const PhysicsVisualizer: React.FC<PhysicsVisualizerProps> = ({
   initialConcept = "wavepacket",
+  initialLabMode = "visualizer",
   embedded = false,
   onNavigateToTab,
+  onOpenTerminalWithCommand,
   className = "",
 }) => {
   const [selectedConcept, setSelectedConcept] = useState<VisualizationConcept>(initialConcept);
+  const [labMode, setLabMode] = useState<"visualizer" | "sandboxes">(initialLabMode);
 
   useEffect(() => {
     if (initialConcept) {
@@ -51,7 +57,61 @@ export const PhysicsVisualizer: React.FC<PhysicsVisualizerProps> = ({
     }
   }, [initialConcept]);
 
+  useEffect(() => {
+    if (initialLabMode) {
+      setLabMode(initialLabMode);
+    }
+  }, [initialLabMode]);
+
+  if (!embedded && labMode === "sandboxes") {
+    return (
+      <div className={`space-y-4 ${className}`}>
+        <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 w-full sm:w-fit">
+          <button
+            type="button"
+            onClick={() => setLabMode("visualizer")}
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition-all min-h-[38px]"
+          >
+            <Activity className="w-3.5 h-3.5 text-cyan-400" />
+            <span>Dynamic Visualizer</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setLabMode("sandboxes")}
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-indigo-600 text-white shadow-sm transition-all min-h-[38px]"
+          >
+            <Sliders className="w-3.5 h-3.5 text-amber-300" />
+            <span>Boundary Sandboxes (7)</span>
+          </button>
+        </div>
+        <InteractiveSandboxes onOpenTerminalWithCommand={onOpenTerminalWithCommand} />
+      </div>
+    );
+  }
+
   return (
+    <div className="space-y-4">
+      {!embedded && (
+        <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 w-full sm:w-fit">
+          <button
+            type="button"
+            onClick={() => setLabMode("visualizer")}
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold bg-cyan-600 text-white shadow-sm transition-all min-h-[38px]"
+          >
+            <Activity className="w-3.5 h-3.5" />
+            <span>Dynamic Visualizer</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setLabMode("sandboxes")}
+            className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-slate-200 transition-all min-h-[38px]"
+          >
+            <Sliders className="w-3.5 h-3.5 text-amber-400" />
+            <span>Boundary Sandboxes (7)</span>
+          </button>
+        </div>
+      )}
+
     <div className={`flex flex-col bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl ${className}`}>
       {/* Header bar */}
       <div className="px-4 py-3 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between flex-wrap gap-2">
@@ -170,6 +230,7 @@ export const PhysicsVisualizer: React.FC<PhysicsVisualizerProps> = ({
         {selectedConcept === "bohr_atom" && <BohrAtomVisualizer />}
         {selectedConcept === "relativity" && <RelativityVisualizer />}
       </div>
+    </div>
     </div>
   );
 };

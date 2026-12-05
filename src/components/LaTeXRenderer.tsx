@@ -59,19 +59,22 @@ export const LaTeXRenderer: React.FC<LaTeXRendererProps> = ({
   const handleCopy = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!math) return;
-    navigator.clipboard.writeText(math);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(math).catch(() => {});
+    }
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   if (isBlock) {
     return (
-      <div className={`latex-display-container relative group my-1.5 py-1.5 px-0 sm:px-2 overflow-x-auto text-slate-100 font-mono tracking-wide leading-relaxed scrollbar-none select-text ${className}`}>
+      <div className={`latex-display-container relative group my-2 py-2 pl-1 pr-14 sm:px-3 overflow-x-auto text-slate-100 text-[0.95rem] sm:text-base md:text-lg leading-relaxed scrollbar-none select-text ${className}`}>
         <button
+          type="button"
           onClick={handleCopy}
-          className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity absolute right-1 top-1 px-1.5 py-0.5 rounded bg-slate-900/90 border border-slate-700 text-[10px] text-slate-400 hover:text-cyan-300 font-mono flex items-center gap-1 shadow"
+          className="copy-tex-btn opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity absolute right-1 top-1 min-h-[36px] min-w-[36px] px-2.5 py-1.5 rounded-lg bg-slate-900/95 border border-slate-700/80 text-xs text-slate-300 hover:text-cyan-300 font-mono flex items-center justify-center gap-1 shadow-sm touch-manipulation z-10"
           title="Copy LaTeX source"
-          aria-label="Copy LaTeX"
+          aria-label="Copy LaTeX source"
         >
           {copied ? "✓ Copied" : "Copy TeX"}
         </button>
@@ -85,7 +88,7 @@ export const LaTeXRenderer: React.FC<LaTeXRendererProps> = ({
 
   return (
     <span
-      className={`latex-inline-container inline-flex items-baseline px-0.5 text-indigo-200 font-mono align-baseline select-text ${className}`}
+      className={`latex-inline-container inline align-baseline px-0.5 text-slate-100 select-text ${className}`}
       aria-label={ariaLabel || math}
       dangerouslySetInnerHTML={{ __html: html }}
     />
@@ -149,7 +152,7 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       // Check if line is header ###
       if (trimmed.startsWith("### ")) {
         return (
-          <h4 key={lineIdx} className="text-sm sm:text-base font-bold text-amber-300 mt-3 mb-1.5 flex items-center gap-2">
+          <h4 key={lineIdx} className="text-[15px] sm:text-base font-semibold text-amber-300 tracking-tight mt-3.5 mb-1.5 flex items-center gap-2">
             <span className="w-1.5 h-3.5 bg-amber-400 rounded-sm inline-block shrink-0"></span>
             <span className="leading-snug">{renderInlineMathText(trimmed.replace("### ", ""))}</span>
           </h4>
@@ -158,7 +161,7 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       // Check if line is header ####
       if (trimmed.startsWith("#### ")) {
         return (
-          <h5 key={lineIdx} className="text-xs sm:text-sm font-semibold text-sky-300 mt-2 mb-1 flex items-center gap-2">
+          <h5 key={lineIdx} className="text-sm sm:text-[15px] font-semibold text-sky-300 mt-2.5 mb-1 flex items-center gap-2">
             <span className="w-1 h-3 bg-sky-400 rounded-sm inline-block shrink-0"></span>
             <span className="leading-snug">{renderInlineMathText(trimmed.replace("#### ", ""))}</span>
           </h5>
@@ -167,7 +170,7 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       // Check if line is header ##
       if (trimmed.startsWith("## ")) {
         return (
-          <h3 key={lineIdx} className="text-base sm:text-lg font-bold text-indigo-300 mt-3.5 mb-2 border-b border-slate-700/60 pb-1">
+          <h3 key={lineIdx} className="text-base sm:text-lg font-semibold text-white tracking-tight mt-4 mb-2 border-b border-slate-800 pb-1.5">
             {renderInlineMathText(trimmed.replace("## ", ""))}
           </h3>
         );
@@ -186,8 +189,8 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       if (trimmed.startsWith("• ") || trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
         const bulletText = trimmed.replace(/^[•\-*]\s+/, "");
         return (
-          <div key={lineIdx} className="flex items-baseline gap-2 text-slate-300 leading-relaxed my-1 pl-1 sm:pl-2 text-xs sm:text-sm">
-            <span className="text-indigo-400 font-bold text-xs select-none">•</span>
+          <div key={lineIdx} className="flex items-baseline gap-2.5 text-slate-200 leading-[1.65] my-1.5 pl-1 sm:pl-2 text-[15px] sm:text-base">
+            <span className="text-cyan-400 font-bold text-sm select-none">•</span>
             <div className="flex-1 min-w-0">
               {renderInlineMathText(bulletText)}
             </div>
@@ -199,11 +202,11 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       const numMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
       if (numMatch) {
         return (
-          <div key={lineIdx} className="flex items-baseline gap-2.5 my-1.5 ml-1 sm:ml-2 text-slate-300 text-xs sm:text-sm">
-            <span className="flex-shrink-0 w-5 h-5 rounded-md bg-indigo-900/40 border border-indigo-700/50 text-[11px] font-mono font-bold text-indigo-300 flex items-center justify-center select-none print:border-slate-400 print:text-slate-700">
+          <div key={lineIdx} className="flex items-baseline gap-2.5 my-1.5 ml-1 sm:ml-2 text-slate-200 text-[15px] sm:text-base">
+            <span className="flex-shrink-0 w-6 h-6 rounded-md bg-indigo-900/40 border border-indigo-700/50 text-xs font-mono font-bold tabular-nums text-indigo-300 flex items-center justify-center select-none print:border-slate-400 print:text-slate-700">
               {numMatch[1]}
             </span>
-            <div className="flex-1 min-w-0 leading-relaxed">
+            <div className="flex-1 min-w-0 leading-[1.65]">
               {renderInlineMathText(numMatch[2])}
             </div>
           </div>
@@ -217,7 +220,7 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
 
       // Regular paragraph
       return (
-        <p key={lineIdx} className="my-1 text-slate-300 leading-relaxed text-xs sm:text-sm">
+        <p key={lineIdx} className="my-1 text-slate-200 leading-[1.65] text-[15px] sm:text-base">
           {renderInlineMathText(line)}
         </p>
       );
@@ -337,20 +340,22 @@ export const LaTeXPlayground: React.FC<{
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-cyan-400"></span>
-          <span className="text-xs font-mono font-semibold text-slate-200">
+          <span className="text-sm font-mono font-semibold text-slate-100">
             Interactive LaTeX Scratchpad
           </span>
         </div>
         <div className="flex items-center gap-2">
           <button
+            type="button"
             onClick={() => setLatexInput("")}
-            className="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] text-slate-400 hover:text-slate-200 transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 hover:text-white transition-colors min-h-[36px]"
           >
             Clear
           </button>
           <button
+            type="button"
             onClick={handleCopy}
-            className="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-[11px] font-medium text-white transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-xs font-medium text-white transition-colors min-h-[36px]"
           >
             {copied ? "✓ Copied" : "Copy TeX"}
           </button>
@@ -358,14 +363,14 @@ export const LaTeXPlayground: React.FC<{
       </div>
 
       {/* Physics Shortcuts Toolbar */}
-      <div className="flex flex-wrap items-center gap-1.5 p-2 rounded-xl bg-slate-950/80 border border-slate-800/80">
-        <span className="text-[10px] text-slate-500 font-mono pr-1">Shortcuts:</span>
+      <div className="flex flex-wrap items-center gap-1.5 p-2.5 rounded-xl bg-slate-950/80 border border-slate-800/80">
+        <span className="text-xs text-slate-400 font-mono pr-1">Shortcuts:</span>
         {physicsShortcuts.map((item, idx) => (
           <button
             key={idx}
             type="button"
             onClick={() => handleInsert(item.latex)}
-            className="px-2 py-1 rounded-lg bg-slate-800/90 hover:bg-indigo-900/60 hover:text-indigo-200 border border-slate-700/60 text-xs font-mono text-slate-300 transition-colors"
+            className="px-2.5 py-1.5 rounded-lg bg-slate-800/90 hover:bg-indigo-900/60 hover:text-indigo-200 border border-slate-700/60 text-sm font-mono text-slate-200 transition-colors min-h-[38px]"
           >
             {item.label}
           </button>
@@ -378,15 +383,15 @@ export const LaTeXPlayground: React.FC<{
         onChange={(e) => setLatexInput(e.target.value)}
         placeholder={placeholder}
         rows={3}
-        className="w-full p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs font-mono text-indigo-200 placeholder:text-slate-600 focus:outline-none focus:border-indigo-500/60 resize-y"
+        className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-sm font-mono text-slate-100 placeholder:text-slate-500 focus:outline-none focus:border-indigo-500/60 resize-y leading-relaxed"
       />
 
       {/* Live Preview */}
-      <div className="p-3 rounded-xl bg-slate-950/90 border border-slate-800/90 min-h-[50px] flex items-center justify-center">
+      <div className="p-3 rounded-xl bg-slate-950/90 border border-slate-800/90 min-h-[56px] flex items-center justify-center">
         {latexInput.trim() ? (
           <LaTeXRenderer math={latexInput} block={true} />
         ) : (
-          <span className="text-xs text-slate-600 italic">Rendered equation preview will appear here...</span>
+          <span className="text-sm text-slate-500 italic">Rendered equation preview will appear here...</span>
         )}
       </div>
     </div>

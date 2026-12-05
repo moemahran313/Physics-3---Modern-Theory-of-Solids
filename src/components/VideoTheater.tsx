@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { VIDEO_THEATER_LECTURES } from "../lib/reflibData";
 import { VideoLectureItem } from "../types";
 import { 
@@ -11,8 +11,20 @@ import {
   ChevronRight 
 } from "lucide-react";
 
-export const VideoTheater: React.FC = () => {
+interface VideoTheaterProps {
+  focusItemId?: string | null;
+}
+
+export const VideoTheater: React.FC<VideoTheaterProps> = ({ focusItemId }) => {
   const [selectedLectureId, setSelectedLectureId] = useState<string>(VIDEO_THEATER_LECTURES[0].id);
+
+  useEffect(() => {
+    if (!focusItemId) return;
+    if (VIDEO_THEATER_LECTURES.some((l) => l.id === focusItemId)) {
+      setSelectedLectureId(focusItemId);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [focusItemId]);
 
   const activeLecture = VIDEO_THEATER_LECTURES.find(l => l.id === selectedLectureId) || VIDEO_THEATER_LECTURES[0];
 
@@ -29,9 +41,9 @@ export const VideoTheater: React.FC = () => {
             <span className="text-xs text-slate-400 font-mono">10 Official Department Lectures</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-            Comprehensive Video Dashboard & Lecture Portal
+            Comprehensive Video Dashboard &amp; Lecture Portal
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300">
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
             Stream full Modern Academy Physics 3 lectures with syllabus timestamps and key exam takeaways.
           </p>
         </div>
@@ -90,14 +102,14 @@ export const VideoTheater: React.FC = () => {
               </div>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            <p className="text-[15px] sm:text-base text-slate-200 leading-[1.65]">
               {activeLecture.description}
             </p>
 
             {/* Topics Covered Chips */}
             <div className="space-y-1.5 pt-1">
-              <span className="text-[10px] font-bold text-slate-400 uppercase font-mono block">
-                Topics & Derivations Covered in this Lecture:
+              <span className="text-xs font-bold text-slate-400 uppercase font-mono block">
+                Topics &amp; Derivations Covered in this Lecture:
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {activeLecture.topicsCovered.map((topic, i) => (
@@ -120,7 +132,7 @@ export const VideoTheater: React.FC = () => {
               <span className="text-xs font-bold uppercase font-mono tracking-wider text-slate-300">
                 Curriculum Playlist
               </span>
-              <span className="text-[10px] font-mono text-indigo-400">
+              <span className="text-xs font-mono tabular-nums text-indigo-400">
                 10 Videos Available
               </span>
             </div>
@@ -138,21 +150,21 @@ export const VideoTheater: React.FC = () => {
                         : "bg-slate-950/60 border-slate-800 hover:border-slate-700 hover:bg-slate-950"
                     }`}
                   >
-                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${
+                    <div className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold font-mono tabular-nums text-xs shrink-0 mt-0.5 ${
                       isCurrent ? "bg-red-600 text-white" : "bg-slate-800 text-slate-300"
                     }`}>
                       {lecture.lectureNumber}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className="text-[10px] text-slate-400 font-mono block truncate">
+                      <span className="text-xs text-slate-400 font-mono block truncate">
                         {lecture.chapter.split(":")[0]}
                       </span>
-                      <h3 className={`text-xs font-semibold leading-tight line-clamp-2 ${
+                      <h3 className={`text-sm font-semibold leading-snug line-clamp-2 ${
                         isCurrent ? "text-white font-bold" : "text-slate-200"
                       }`}>
                         {lecture.title.split(": ")[1] || lecture.title}
                       </h3>
-                      <span className="text-[10px] text-slate-400 font-mono mt-1 block">
+                      <span className="text-xs text-slate-400 font-mono tabular-nums mt-1 block">
                         {lecture.duration}
                       </span>
                     </div>

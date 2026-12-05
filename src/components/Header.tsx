@@ -1,34 +1,31 @@
 import React, { useState, useRef, useEffect } from "react";
 import { NavMode } from "../types";
-import { 
-  GLOBAL_FORMULAS_MASTER, 
+import {
+  GLOBAL_FORMULAS_MASTER,
   VIDEO_THEATER_LECTURES,
   SHEET_1_MASTERCLASS,
   SHEET_2_MASTERCLASS,
   SHEET_3_MASTERCLASS,
-  SHEET_4_MASTERCLASS
+  SHEET_4_MASTERCLASS,
 } from "../lib/reflibData";
-import { 
-  Search, 
-  Menu, 
-  Hash, 
-  Flame, 
-  ExternalLink, 
-  FileText, 
-  Tv, 
-  FileSpreadsheet, 
-  X, 
+import {
+  Search,
+  Menu,
+  Hash,
+  FileText,
+  Tv,
+  FileSpreadsheet,
+  X,
   ChevronRight,
   BookOpen,
   Atom,
   Calculator,
-  Code2
 } from "lucide-react";
 import { PWAInstallButton } from "./PWAInstallButton";
 
 interface HeaderProps {
   currentTab: NavMode;
-  onSelectTab: (tab: NavMode) => void;
+  onSelectTab: (tab: NavMode, focusItemId?: string) => void;
   onOpenConstants: () => void;
   onOpenCalculator?: () => void;
   collapsedSidebar: boolean;
@@ -72,49 +69,57 @@ export const Header: React.FC<HeaderProps> = ({
   const hasQuery = query.length > 0;
 
   const allProblems = [
-    ...SHEET_1_MASTERCLASS.solvedProblems.map(p => ({ ...p, sheetNav: "sheet-1" as NavMode })),
-    ...SHEET_2_MASTERCLASS.solvedProblems.map(p => ({ ...p, sheetNav: "sheet-2" as NavMode })),
-    ...SHEET_3_MASTERCLASS.solvedProblems.map(p => ({ ...p, sheetNav: "sheet-3" as NavMode })),
-    ...SHEET_4_MASTERCLASS.solvedProblems.map(p => ({ ...p, sheetNav: "sheet-4" as NavMode })),
+    ...SHEET_1_MASTERCLASS.solvedProblems.map((p) => ({ ...p, sheetNav: "sheet-1" as NavMode })),
+    ...SHEET_2_MASTERCLASS.solvedProblems.map((p) => ({ ...p, sheetNav: "sheet-2" as NavMode })),
+    ...SHEET_3_MASTERCLASS.solvedProblems.map((p) => ({ ...p, sheetNav: "sheet-3" as NavMode })),
+    ...SHEET_4_MASTERCLASS.solvedProblems.map((p) => ({ ...p, sheetNav: "sheet-4" as NavMode })),
   ];
 
   const allTheory = [
-    ...SHEET_1_MASTERCLASS.theoryParts.map(t => ({ ...t, sheetNav: "sheet-1" as NavMode })),
-    ...SHEET_2_MASTERCLASS.theoryParts.map(t => ({ ...t, sheetNav: "sheet-2" as NavMode })),
-    ...SHEET_3_MASTERCLASS.theoryParts.map(t => ({ ...t, sheetNav: "sheet-3" as NavMode })),
-    ...SHEET_4_MASTERCLASS.theoryParts.map(t => ({ ...t, sheetNav: "sheet-4" as NavMode })),
+    ...SHEET_1_MASTERCLASS.theoryParts.map((t) => ({ ...t, sheetNav: "sheet-1" as NavMode })),
+    ...SHEET_2_MASTERCLASS.theoryParts.map((t) => ({ ...t, sheetNav: "sheet-2" as NavMode })),
+    ...SHEET_3_MASTERCLASS.theoryParts.map((t) => ({ ...t, sheetNav: "sheet-3" as NavMode })),
+    ...SHEET_4_MASTERCLASS.theoryParts.map((t) => ({ ...t, sheetNav: "sheet-4" as NavMode })),
   ];
 
   const matchedProblems = hasQuery
-    ? allProblems.filter(p =>
-        p.title.toLowerCase().includes(query) ||
-        p.statement.toLowerCase().includes(query) ||
-        p.officialSolution.governingFormula.toLowerCase().includes(query)
-      ).slice(0, 4)
+    ? allProblems
+        .filter(
+          (p) =>
+            p.title.toLowerCase().includes(query) ||
+            p.statement.toLowerCase().includes(query) ||
+            p.officialSolution.governingFormula.toLowerCase().includes(query)
+        )
+        .slice(0, 4)
     : [];
 
   const matchedTheory = hasQuery
-    ? allTheory.filter(t =>
-        t.title.toLowerCase().includes(query) ||
-        t.statement.toLowerCase().includes(query) ||
-        t.keyFormulas.some(f => f.toLowerCase().includes(query))
-      ).slice(0, 3)
+    ? allTheory
+        .filter(
+          (t) =>
+            t.title.toLowerCase().includes(query) ||
+            t.statement.toLowerCase().includes(query) ||
+            t.keyFormulas.some((f) => f.toLowerCase().includes(query))
+        )
+        .slice(0, 3)
     : [];
 
   const matchedFormulas = hasQuery
-    ? GLOBAL_FORMULAS_MASTER.filter(f =>
-        f.name.toLowerCase().includes(query) ||
-        f.notes.toLowerCase().includes(query) ||
-        f.latex.toLowerCase().includes(query) ||
-        f.variables.toLowerCase().includes(query)
+    ? GLOBAL_FORMULAS_MASTER.filter(
+        (f) =>
+          f.name.toLowerCase().includes(query) ||
+          f.notes.toLowerCase().includes(query) ||
+          f.latex.toLowerCase().includes(query) ||
+          f.variables.toLowerCase().includes(query)
       ).slice(0, 4)
     : [];
 
   const matchedVideos = hasQuery
-    ? VIDEO_THEATER_LECTURES.filter(v =>
-        v.title.toLowerCase().includes(query) ||
-        v.chapter.toLowerCase().includes(query) ||
-        v.topicsCovered.some(t => t.toLowerCase().includes(query))
+    ? VIDEO_THEATER_LECTURES.filter(
+        (v) =>
+          v.title.toLowerCase().includes(query) ||
+          v.chapter.toLowerCase().includes(query) ||
+          v.topicsCovered.some((t) => t.toLowerCase().includes(query))
       ).slice(0, 3)
     : [];
 
@@ -124,26 +129,66 @@ export const Header: React.FC<HeaderProps> = ({
     matchedFormulas.length +
     matchedVideos.length;
 
-  const getBreadcrumb = (tab: NavMode) => {
+  const getBreadcrumb = (tab: NavMode): string => {
     switch (tab) {
-      case "sheet-1": return "Tutorial Sheets / Sheet 1: Quantum";
-      case "sheet-2": return "Tutorial Sheets / Sheet 2: Wave Mechanics";
-      case "sheet-3": return "Tutorial Sheets / Sheet 3: Atomic Physics";
-      case "sheet-4": return "Tutorial Sheets / Sheet 4: Special Relativity";
-      case "cramming-arena": return "Exam & Study Hub / Cramming Arena";
-      case "videos": return "Exam & Study Hub / Video Theater";
-      case "global-equations": return "Reference / Global Equations";
-      case "flashcards": return "Study Tools / Flashcards";
-      case "mnemonics": return "Study Tools / Mnemonics";
-      case "sandboxes": return "Interactive / Physics Sandboxes";
-      case "official-docs": return "Archives / Past Papers";
-      case "terminal": return "AI Core / Socratic Terminal";
-      default: return "Modern Academy / Physics 3 RefLib";
+      case "sheet-1":
+        return "Tutorial Sheets / Sheet 1: Quantum & Thermal";
+      case "sheet-2":
+        return "Tutorial Sheets / Sheet 2: Wave Mechanics";
+      case "sheet-3":
+        return "Tutorial Sheets / Sheet 3: Atomic Physics";
+      case "sheet-4":
+        return "Tutorial Sheets / Sheet 4: Special Relativity";
+      case "chapter-exam":
+        return "Exams & Study / Chapter Exams & Mocks";
+      case "global-equations":
+        return "Exams & Study / Equations & Constants";
+      case "flashcards":
+        return "Exams & Study / Study Recall";
+      case "visualizer":
+        return "Lab & Resources / Interactive Physics Lab";
+      case "videos":
+        return "Lab & Resources / Lecture Theater";
+      case "official-docs":
+        return "Lab & Resources / Past Official Papers";
+      case "terminal":
+        return "Lab & Resources / AI Physics Tutor";
+      case "prompts":
+        return "Developer / Prompt Studio";
     }
   };
 
-  const handleSelectResult = (targetTab: NavMode) => {
-    onSelectTab(targetTab);
+  const getMobileTitle = (tab: NavMode): string => {
+    switch (tab) {
+      case "sheet-1":
+        return "Sheet 1 · Quantum";
+      case "sheet-2":
+        return "Sheet 2 · Waves";
+      case "sheet-3":
+        return "Sheet 3 · Atomic";
+      case "sheet-4":
+        return "Sheet 4 · Relativity";
+      case "chapter-exam":
+        return "Exams & Mocks";
+      case "global-equations":
+        return "Equations";
+      case "flashcards":
+        return "Study Recall";
+      case "visualizer":
+        return "Physics Lab";
+      case "videos":
+        return "Lectures";
+      case "official-docs":
+        return "Past Papers";
+      case "terminal":
+        return "AI Tutor";
+      case "prompts":
+        return "Prompt Studio";
+    }
+  };
+
+  const handleSelectResult = (targetTab: NavMode, focusItemId?: string) => {
+    onSelectTab(targetTab, focusItemId);
     setIsSearchOpen(false);
     setIsMobileSearchActive(false);
     setSearchQuery("");
@@ -153,30 +198,30 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-md border-b border-slate-800">
       {/* Primary Header Row */}
       <div className="px-3 sm:px-4 py-2 sm:py-2.5 flex items-center justify-between gap-2 sm:gap-3">
-        {/* Left: Mobile/Desktop Toggle & Breadcrumb */}
-        <div className="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0">
+        {/* Left: Menu Toggle & Current View Title / Breadcrumb */}
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <button
             onClick={onToggleSidebar}
-            className="p-2 sm:p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center active:scale-95 shrink-0"
+            className="p-2 sm:p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center active:scale-95 shrink-0"
             title="Toggle Navigation Menu"
             aria-label="Toggle navigation menu"
           >
             <Menu className="w-5 h-5" />
           </button>
 
-          {/* Compact brand on mobile */}
+          {/* Concise active view title on mobile (<640px) */}
           <div className="flex sm:hidden items-center gap-1.5 min-w-0">
             <div className="w-6 h-6 rounded-md bg-indigo-600 flex items-center justify-center text-white shrink-0">
               <Atom className="w-3.5 h-3.5 text-cyan-300" />
             </div>
-            <span className="font-bold text-xs tracking-tight text-white truncate">
-              RefLib
+            <span className="font-bold text-sm tracking-tight text-white truncate">
+              {getMobileTitle(currentTab)}
             </span>
           </div>
 
           {/* Breadcrumb on tablet/desktop */}
-          <div className="hidden sm:block min-w-0 max-w-[140px] md:max-w-[200px] lg:max-w-[280px]">
-            <span className="text-xs font-mono text-slate-400 truncate block">
+          <div className="hidden sm:block min-w-0 max-w-[220px] md:max-w-[280px] lg:max-w-[340px]">
+            <span className="text-xs font-mono text-slate-300 truncate block">
               {getBreadcrumb(currentTab)}
             </span>
           </div>
@@ -194,7 +239,7 @@ export const Header: React.FC<HeaderProps> = ({
                 setIsSearchOpen(true);
               }}
               onFocus={() => setIsSearchOpen(true)}
-              placeholder="Search formulas, sheet problems, proofs, videos..."
+              placeholder="Search formulas, sheet problems, proofs, lectures..."
               className="w-full pl-9 pr-8 py-2 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:bg-slate-900 transition-all font-sans"
             />
             {searchQuery && (
@@ -204,6 +249,7 @@ export const Header: React.FC<HeaderProps> = ({
                   setIsSearchOpen(false);
                 }}
                 className="absolute right-2.5 top-2.5 text-slate-400 hover:text-white p-0.5"
+                aria-label="Clear search"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -213,42 +259,41 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Instant Search Results Dropdown (Desktop) */}
           {isSearchOpen && hasQuery && (
             <div className="absolute left-0 right-0 top-full mt-2 bg-slate-900/98 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden z-50 max-h-[75vh] overflow-y-auto backdrop-blur-md divide-y divide-slate-800/80">
-              <div className="px-4 py-2 bg-slate-950/80 flex items-center justify-between text-[11px] text-slate-400">
-                <span>Search results for &quot;<strong className="text-white">{searchQuery}</strong>&quot;</span>
-                <span className="font-mono text-indigo-400">{totalResults} matches</span>
+              <div className="px-4 py-2 bg-slate-950/80 flex items-center justify-between text-xs text-slate-400">
+                <span>
+                  Results for &quot;<strong className="text-white">{searchQuery}</strong>&quot;
+                </span>
+                <span className="font-mono tabular-nums text-indigo-400">{totalResults} matches</span>
               </div>
 
               {totalResults === 0 ? (
                 <div className="p-6 text-center text-xs text-slate-400">
-                  No matching formulas or sheet problems found. Try &quot;blackbody&quot;, &quot;Compton&quot;, &quot;Schrödinger&quot;, or &quot;de Broglie&quot;.
+                  No matching formulas or sheet problems found. Try &quot;blackbody&quot;, &quot;Compton&quot;, &quot;Schrödinger&quot;, or &quot;Bohr&quot;.
                 </div>
               ) : (
                 <div className="p-2 space-y-3">
                   {/* Sheet Problems */}
                   {matchedProblems.length > 0 && (
                     <div className="space-y-1">
-                      <span className="px-3 text-[10px] font-bold text-cyan-400 uppercase font-mono block">
+                      <span className="px-3 text-xs font-bold text-cyan-400 uppercase font-mono block">
                         Solved Sheet Problems ({matchedProblems.length})
                       </span>
-                      {matchedProblems.map(p => (
-                        <div
+                      {matchedProblems.map((p) => (
+                        <button
                           key={p.id}
-                          onClick={() => handleSelectResult(p.sheetNav)}
-                          className="px-3 py-2 rounded-lg hover:bg-slate-800/60 cursor-pointer flex items-center justify-between gap-3 text-xs transition-colors"
+                          type="button"
+                          onClick={() => handleSelectResult(p.sheetNav, p.id)}
+                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/60 flex items-center justify-between gap-3 text-xs transition-colors"
                         >
                           <div className="flex items-center gap-2 overflow-hidden">
                             <FileText className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                             <div className="truncate">
-                              <span className="font-semibold text-white block truncate">
-                                {p.title}
-                              </span>
-                              <span className="text-[10px] text-slate-400 truncate block">
-                                {p.statement}
-                              </span>
+                              <span className="font-semibold text-white block truncate">{p.title}</span>
+                              <span className="text-xs text-slate-400 truncate block">{p.statement}</span>
                             </div>
                           </div>
                           <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        </div>
+                        </button>
                       ))}
                     </div>
                   )}
@@ -256,28 +301,25 @@ export const Header: React.FC<HeaderProps> = ({
                   {/* Theory & Derivations */}
                   {matchedTheory.length > 0 && (
                     <div className="space-y-1">
-                      <span className="px-3 text-[10px] font-bold text-indigo-400 uppercase font-mono block">
-                        Theory & Derivations ({matchedTheory.length})
+                      <span className="px-3 text-xs font-bold text-indigo-400 uppercase font-mono block">
+                        Theory &amp; Derivations ({matchedTheory.length})
                       </span>
-                      {matchedTheory.map(t => (
-                        <div
+                      {matchedTheory.map((t) => (
+                        <button
                           key={t.id}
-                          onClick={() => handleSelectResult(t.sheetNav)}
-                          className="px-3 py-2 rounded-lg hover:bg-slate-800/60 cursor-pointer flex items-center justify-between gap-3 text-xs transition-colors"
+                          type="button"
+                          onClick={() => handleSelectResult(t.sheetNav, t.id)}
+                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/60 flex items-center justify-between gap-3 text-xs transition-colors"
                         >
                           <div className="flex items-center gap-2 overflow-hidden">
                             <BookOpen className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                             <div className="truncate">
-                              <span className="font-semibold text-white block truncate">
-                                {t.title}
-                              </span>
-                              <span className="text-[10px] text-slate-400 truncate block">
-                                {t.statement}
-                              </span>
+                              <span className="font-semibold text-white block truncate">{t.title}</span>
+                              <span className="text-xs text-slate-400 truncate block">{t.statement}</span>
                             </div>
                           </div>
                           <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        </div>
+                        </button>
                       ))}
                     </div>
                   )}
@@ -285,14 +327,15 @@ export const Header: React.FC<HeaderProps> = ({
                   {/* Formulas Cheatsheet */}
                   {matchedFormulas.length > 0 && (
                     <div className="space-y-1">
-                      <span className="px-3 text-[10px] font-bold text-emerald-400 uppercase font-mono block">
+                      <span className="px-3 text-xs font-bold text-emerald-400 uppercase font-mono block">
                         Global Formulas ({matchedFormulas.length})
                       </span>
-                      {matchedFormulas.map(f => (
-                        <div
+                      {matchedFormulas.map((f) => (
+                        <button
                           key={f.id}
-                          onClick={() => handleSelectResult("global-equations")}
-                          className="px-3 py-2 rounded-lg hover:bg-slate-800/60 cursor-pointer flex items-center justify-between gap-3 text-xs transition-colors"
+                          type="button"
+                          onClick={() => handleSelectResult("global-equations", f.id)}
+                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/60 flex items-center justify-between gap-3 text-xs transition-colors"
                         >
                           <div className="flex items-center gap-2 overflow-hidden">
                             <FileSpreadsheet className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
@@ -300,13 +343,11 @@ export const Header: React.FC<HeaderProps> = ({
                               <span className="font-semibold text-white block truncate">
                                 {f.name} ({f.chapterId.toUpperCase()})
                               </span>
-                              <span className="text-[10px] text-slate-400 truncate block font-mono">
-                                {f.latex}
-                              </span>
+                              <span className="text-xs text-slate-400 truncate block font-mono">{f.latex}</span>
                             </div>
                           </div>
                           <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        </div>
+                        </button>
                       ))}
                     </div>
                   )}
@@ -314,28 +355,27 @@ export const Header: React.FC<HeaderProps> = ({
                   {/* Video Lectures */}
                   {matchedVideos.length > 0 && (
                     <div className="space-y-1">
-                      <span className="px-3 text-[10px] font-bold text-red-400 uppercase font-mono block">
+                      <span className="px-3 text-xs font-bold text-red-400 uppercase font-mono block">
                         Video Lectures ({matchedVideos.length})
                       </span>
-                      {matchedVideos.map(v => (
-                        <div
+                      {matchedVideos.map((v) => (
+                        <button
                           key={v.id}
-                          onClick={() => handleSelectResult("videos")}
-                          className="px-3 py-2 rounded-lg hover:bg-slate-800/60 cursor-pointer flex items-center justify-between gap-3 text-xs transition-colors"
+                          type="button"
+                          onClick={() => handleSelectResult("videos", v.id)}
+                          className="w-full text-left px-3 py-2 rounded-lg hover:bg-slate-800/60 flex items-center justify-between gap-3 text-xs transition-colors"
                         >
                           <div className="flex items-center gap-2 overflow-hidden">
                             <Tv className="w-3.5 h-3.5 text-red-400 shrink-0" />
                             <div className="truncate">
-                              <span className="font-semibold text-white block truncate">
-                                {v.title}
-                              </span>
-                              <span className="text-[10px] text-slate-400 truncate block">
+                              <span className="font-semibold text-white block truncate">{v.title}</span>
+                              <span className="text-xs text-slate-400 truncate block">
                                 {v.chapter} • {v.duration}
                               </span>
                             </div>
                           </div>
                           <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        </div>
+                        </button>
                       ))}
                     </div>
                   )}
@@ -345,11 +385,11 @@ export const Header: React.FC<HeaderProps> = ({
           )}
         </div>
 
-        {/* Right Action Icons */}
+        {/* Right Action Icons (Max 3 clean controls on mobile: Search, Calculator, Constants) */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Mobile & Tablet Search Toggle Button */}
           <button
-            onClick={() => setIsMobileSearchActive(prev => !prev)}
+            onClick={() => setIsMobileSearchActive((prev) => !prev)}
             className={`lg:hidden p-2 sm:p-2.5 rounded-xl border transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center ${
               isMobileSearchActive
                 ? "bg-slate-800 text-white border-slate-700"
@@ -361,29 +401,16 @@ export const Header: React.FC<HeaderProps> = ({
             <Search className="w-4 h-4" />
           </button>
 
-          {/* PWA Install Button */}
-          <PWAInstallButton variant="header" />
-
-          {/* Prompt Directory Button */}
-          <button
-            onClick={() => onSelectTab("prompts")}
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium transition-colors min-h-[44px] active:scale-95 whitespace-nowrap ${
-              currentTab === "prompts"
-                ? "bg-cyan-500 text-slate-950 font-bold shadow-md shadow-cyan-500/20"
-                : "bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-cyan-300"
-            }`}
-            title="Open Engineering Prompt Directory"
-            aria-label="Open Engineering Prompt Directory"
-          >
-            <Code2 className="w-4 h-4 text-cyan-400 shrink-0" />
-            <span className="hidden sm:inline">Prompts</span>
-          </button>
+          {/* PWA Install Button (Tablet/Desktop only to keep mobile header uncluttered) */}
+          <div className="hidden sm:flex">
+            <PWAInstallButton variant="header" />
+          </div>
 
           {/* Scientific Calculator Modal Button */}
           {onOpenCalculator && (
             <button
               onClick={onOpenCalculator}
-              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-xs font-medium text-slate-200 hover:text-cyan-300 transition-colors min-h-[44px] active:scale-95 shadow-sm"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 hover:text-cyan-300 transition-colors min-h-[44px] min-w-[44px] justify-center active:scale-95 shadow-sm"
               title="Quantum Scientific Calculator"
               aria-label="Quantum Scientific Calculator"
             >
@@ -395,39 +422,13 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Constants Modal Button */}
           <button
             onClick={onOpenConstants}
-            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-xs font-medium text-slate-200 hover:text-indigo-300 transition-colors min-h-[44px] active:scale-95"
+            className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 hover:text-indigo-300 transition-colors min-h-[44px] min-w-[44px] justify-center active:scale-95"
             title="Physical Constants Reference"
             aria-label="Physical Constants Reference"
           >
             <Hash className="w-4 h-4 text-indigo-400 shrink-0" />
             <span className="hidden xl:inline">Constants</span>
           </button>
-
-          {/* Cramming Arena Quick Button */}
-          <button
-            onClick={() => onSelectTab("cramming-arena")}
-            className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl text-xs font-medium transition-colors min-h-[44px] active:scale-95 whitespace-nowrap ${
-              currentTab === "cramming-arena"
-                ? "bg-rose-600 text-white font-bold"
-                : "bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-200 hover:text-rose-300"
-            }`}
-            title="Open Cramming Arena"
-            aria-label="Open Cramming Arena"
-          >
-            <Flame className="w-4 h-4 text-rose-400 shrink-0" />
-            <span className="hidden md:inline lg:hidden xl:inline">Cram Arena</span>
-          </button>
-
-          {/* Discord Link (Large Desktop only) */}
-          <a
-            href="https://discord.gg/p6hkRbzFTn"
-            target="_blank"
-            rel="noreferrer"
-            className="hidden xl:flex p-2 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white transition-colors min-h-[44px] min-w-[44px] items-center justify-center"
-            title="Join Study Discord"
-          >
-            <ExternalLink className="w-4 h-4" />
-          </a>
         </div>
       </div>
 
@@ -441,7 +442,7 @@ export const Header: React.FC<HeaderProps> = ({
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search formulas, sheet problems, proofs..."
+              placeholder="Search formulas, sheet problems, lectures..."
               className="w-full pl-9 pr-10 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-indigo-500 font-sans"
             />
             <button
@@ -453,6 +454,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }
               }}
               className="absolute right-2.5 top-2.5 p-1 rounded-lg text-slate-400 hover:text-white"
+              aria-label="Clear or close search"
             >
               <X className="w-4 h-4" />
             </button>
@@ -461,9 +463,9 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Mobile Instant Results Card */}
           {hasQuery && (
             <div className="mt-2 bg-slate-900 border border-slate-800 rounded-xl overflow-hidden shadow-2xl max-h-[60vh] overflow-y-auto divide-y divide-slate-800">
-              <div className="px-3 py-1.5 bg-slate-950/80 flex items-center justify-between text-[10px] text-slate-400 font-mono">
-                <span>RESULTS FOR &quot;{searchQuery}&quot;</span>
-                <span className="text-indigo-400">{totalResults} MATCHES</span>
+              <div className="px-3 py-2 bg-slate-950/80 flex items-center justify-between text-xs text-slate-400 font-mono">
+                <span className="truncate mr-2">RESULTS FOR &quot;{searchQuery}&quot;</span>
+                <span className="text-indigo-400 tabular-nums shrink-0">{totalResults} MATCHES</span>
               </div>
 
               {totalResults === 0 ? (
@@ -471,66 +473,93 @@ export const Header: React.FC<HeaderProps> = ({
                   No matching items found.
                 </div>
               ) : (
-                <div className="p-1 space-y-2">
+                <div className="p-1.5 space-y-2">
                   {matchedProblems.length > 0 && (
                     <div>
-                      <span className="px-2 py-1 text-[10px] font-bold text-cyan-400 uppercase font-mono block">
+                      <span className="px-2 py-1 text-xs font-bold text-cyan-400 uppercase font-mono block">
                         Solved Sheet Problems ({matchedProblems.length})
                       </span>
-                      {matchedProblems.map(p => (
-                        <div
+                      {matchedProblems.map((p) => (
+                        <button
                           key={p.id}
-                          onClick={() => handleSelectResult(p.sheetNav)}
-                          className="px-2.5 py-2 rounded-lg hover:bg-slate-800 active:bg-slate-800 cursor-pointer flex items-center justify-between text-xs"
+                          type="button"
+                          onClick={() => handleSelectResult(p.sheetNav, p.id)}
+                          className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-slate-800 active:bg-slate-800 flex items-center justify-between text-xs"
                         >
                           <div className="truncate mr-2">
                             <span className="font-semibold text-white block truncate">{p.title}</span>
-                            <span className="text-[10px] text-slate-400 truncate block">{p.statement}</span>
+                            <span className="text-xs text-slate-400 truncate block">{p.statement}</span>
                           </div>
                           <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        </div>
+                        </button>
                       ))}
                     </div>
                   )}
 
                   {matchedTheory.length > 0 && (
                     <div>
-                      <span className="px-2 py-1 text-[10px] font-bold text-indigo-400 uppercase font-mono block">
-                        Theory & Derivations ({matchedTheory.length})
+                      <span className="px-2 py-1 text-xs font-bold text-indigo-400 uppercase font-mono block">
+                        Theory &amp; Derivations ({matchedTheory.length})
                       </span>
-                      {matchedTheory.map(t => (
-                        <div
+                      {matchedTheory.map((t) => (
+                        <button
                           key={t.id}
-                          onClick={() => handleSelectResult(t.sheetNav)}
-                          className="px-2.5 py-2 rounded-lg hover:bg-slate-800 active:bg-slate-800 cursor-pointer flex items-center justify-between text-xs"
+                          type="button"
+                          onClick={() => handleSelectResult(t.sheetNav, t.id)}
+                          className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-slate-800 active:bg-slate-800 flex items-center justify-between text-xs"
                         >
                           <div className="truncate mr-2">
                             <span className="font-semibold text-white block truncate">{t.title}</span>
-                            <span className="text-[10px] text-slate-400 truncate block">{t.statement}</span>
+                            <span className="text-xs text-slate-400 truncate block">{t.statement}</span>
                           </div>
                           <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        </div>
+                        </button>
                       ))}
                     </div>
                   )}
 
                   {matchedFormulas.length > 0 && (
                     <div>
-                      <span className="px-2 py-1 text-[10px] font-bold text-emerald-400 uppercase font-mono block">
+                      <span className="px-2 py-1 text-xs font-bold text-emerald-400 uppercase font-mono block">
                         Global Formulas ({matchedFormulas.length})
                       </span>
-                      {matchedFormulas.map(f => (
-                        <div
+                      {matchedFormulas.map((f) => (
+                        <button
                           key={f.id}
-                          onClick={() => handleSelectResult("global-equations")}
-                          className="px-2.5 py-2 rounded-lg hover:bg-slate-800 active:bg-slate-800 cursor-pointer flex items-center justify-between text-xs"
+                          type="button"
+                          onClick={() => handleSelectResult("global-equations", f.id)}
+                          className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-slate-800 active:bg-slate-800 flex items-center justify-between text-xs"
                         >
                           <div className="truncate mr-2">
                             <span className="font-semibold text-white block truncate">{f.name}</span>
-                            <span className="text-[10px] text-slate-400 font-mono truncate block">{f.latex}</span>
+                            <span className="text-xs text-slate-400 font-mono truncate block">{f.latex}</span>
                           </div>
                           <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
-                        </div>
+                        </button>
+                      ))}
+                    </div>
+                  )}
+
+                  {matchedVideos.length > 0 && (
+                    <div>
+                      <span className="px-2 py-1 text-xs font-bold text-red-400 uppercase font-mono block">
+                        Video Lectures ({matchedVideos.length})
+                      </span>
+                      {matchedVideos.map((v) => (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => handleSelectResult("videos", v.id)}
+                          className="w-full text-left px-2.5 py-2 rounded-lg hover:bg-slate-800 active:bg-slate-800 flex items-center justify-between text-xs"
+                        >
+                          <div className="truncate mr-2">
+                            <span className="font-semibold text-white block truncate">{v.title}</span>
+                            <span className="text-xs text-slate-400 truncate block">
+                              {v.chapter} • {v.duration}
+                            </span>
+                          </div>
+                          <ChevronRight className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                        </button>
                       ))}
                     </div>
                   )}

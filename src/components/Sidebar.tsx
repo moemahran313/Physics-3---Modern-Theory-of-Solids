@@ -116,12 +116,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
         {/* Nav List */}
         <div className="flex-1 overflow-y-auto px-2 py-3 space-y-5 scrollbar-thin scrollbar-thumb-slate-800">
-          {/* Category: ALL SHEETS */}
+          {/* Category 1: Tutorial Sheets */}
           <div>
             {(!collapsed || isMobileOpen) && (
-              <div className="px-3 mb-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase font-mono flex items-center justify-between">
+              <div className="px-3 mb-1.5 text-xs font-semibold tracking-wider text-slate-400 uppercase font-mono flex items-center justify-between">
                 <span>Tutorial Sheets</span>
-                <span className="text-slate-400 text-[10px] font-normal">Ch. 1–4</span>
+                <span className="text-slate-500 font-normal">Ch. 1–4</span>
               </div>
             )}
             <div className="space-y-1">
@@ -164,12 +164,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
           </div>
 
-          {/* Category: ARENA & MASTERY */}
+          {/* Category 2: Exams & Study */}
           <div>
             {(!collapsed || isMobileOpen) && (
-              <div className="px-3 mb-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase font-mono flex items-center justify-between">
-                <span>Exam & Study Hub</span>
-                <span className="text-rose-400/80 text-[10px]">10 Mocks</span>
+              <div className="px-3 mb-1.5 text-xs font-semibold tracking-wider text-slate-400 uppercase font-mono">
+                <span>Exams &amp; Study</span>
               </div>
             )}
             <div className="space-y-1">
@@ -177,63 +176,37 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 active={currentTab === "chapter-exam"}
                 onClick={() => handleItemClick("chapter-exam")}
                 icon={<ShieldCheck className="w-4 h-4 text-cyan-400" />}
-                label="Chapter Examination"
-                shortLabel="Exam"
-                subtitle="Ch. 1–4 Test Engine"
-                collapsed={collapsed && !isMobileOpen}
-              />
-              <SidebarItem
-                active={currentTab === "cramming-arena"}
-                onClick={() => handleItemClick("cramming-arena")}
-                icon={<Flame className="w-4 h-4 text-rose-400" />}
-                label="Cramming Arena"
-                shortLabel="Cram"
-                subtitle="10 Mock Exams"
-                collapsed={collapsed && !isMobileOpen}
-              />
-              <SidebarItem
-                active={currentTab === "flashcards"}
-                onClick={() => handleItemClick("flashcards")}
-                icon={<Layers className="w-4 h-4 text-indigo-400" />}
-                label="Flashcards Arena"
-                shortLabel="Flash"
-                subtitle="Spaced Repetition"
-                collapsed={collapsed && !isMobileOpen}
-              />
-              <SidebarItem
-                active={currentTab === "videos"}
-                onClick={() => handleItemClick("videos")}
-                icon={<Tv className="w-4 h-4 text-red-400" />}
-                label="Video Dashboard"
-                shortLabel="Videos"
-                subtitle="10 Lectures"
+                label="Exams & Mocks"
+                shortLabel="Exams"
+                subtitle="Ch. 1–4 + 10 Mocks"
                 collapsed={collapsed && !isMobileOpen}
               />
               <SidebarItem
                 active={currentTab === "global-equations"}
                 onClick={() => handleItemClick("global-equations")}
                 icon={<FileSpreadsheet className="w-4 h-4 text-emerald-400" />}
-                label="Equation Sheet"
+                label="Equations & Constants"
                 shortLabel="Eqs"
                 subtitle="Master Cheatsheet"
                 collapsed={collapsed && !isMobileOpen}
               />
               <SidebarItem
-                active={currentTab === "mnemonics"}
-                onClick={() => handleItemClick("mnemonics")}
-                icon={<BrainCircuit className="w-4 h-4 text-amber-400" />}
-                label="Cramming Mnemonics"
-                shortLabel="Mnem"
+                active={currentTab === "flashcards"}
+                onClick={() => handleItemClick("flashcards")}
+                icon={<Layers className="w-4 h-4 text-indigo-400" />}
+                label="Study Recall"
+                shortLabel="Recall"
+                subtitle="Cards & Mnemonics"
                 collapsed={collapsed && !isMobileOpen}
               />
             </div>
           </div>
 
-          {/* Category: LABS & SIMULATORS */}
+          {/* Category 3: Lab & Resources */}
           <div>
             {(!collapsed || isMobileOpen) && (
-              <div className="px-3 mb-1.5 text-[11px] font-semibold tracking-wider text-slate-400 uppercase font-mono">
-                <span>Interactive & Tools</span>
+              <div className="px-3 mb-1.5 text-xs font-semibold tracking-wider text-slate-400 uppercase font-mono">
+                <span>Lab &amp; Resources</span>
               </div>
             )}
             <div className="space-y-1">
@@ -241,18 +214,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 active={currentTab === "visualizer"}
                 onClick={() => handleItemClick("visualizer")}
                 icon={<Activity className="w-4 h-4 text-cyan-400" />}
-                label="Physics Visualizer"
-                shortLabel="Vis"
-                subtitle="Wave & Spectrum"
+                label="Interactive Physics Lab"
+                shortLabel="Lab"
+                subtitle="Sims & Sandboxes"
                 collapsed={collapsed && !isMobileOpen}
               />
               <SidebarItem
-                active={currentTab === "sandboxes"}
-                onClick={() => handleItemClick("sandboxes")}
-                icon={<Sliders className="w-4 h-4 text-amber-400" />}
-                label="Visual Sandboxes"
-                shortLabel="Sims"
-                subtitle="7 Simulations"
+                active={currentTab === "videos"}
+                onClick={() => handleItemClick("videos")}
+                icon={<Tv className="w-4 h-4 text-red-400" />}
+                label="Lecture Theater"
+                shortLabel="Videos"
+                subtitle="10 Lectures"
                 collapsed={collapsed && !isMobileOpen}
               />
               <SidebarItem
@@ -260,17 +233,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={() => handleItemClick("official-docs")}
                 icon={<GraduationCap className="w-4 h-4 text-teal-400" />}
                 label="Past Official Papers"
-                shortLabel="Docs"
+                shortLabel="Papers"
                 subtitle="2020–2021"
-                collapsed={collapsed && !isMobileOpen}
-              />
-              <SidebarItem
-                active={currentTab === "prompts"}
-                onClick={() => handleItemClick("prompts")}
-                icon={<Code2 className="w-4 h-4 text-cyan-400" />}
-                label="Prompt Directory"
-                shortLabel="Prompts"
-                subtitle="System Prompts"
                 collapsed={collapsed && !isMobileOpen}
               />
               <SidebarItem
@@ -284,16 +248,16 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   if (onCloseMobile) onCloseMobile();
                 }}
                 icon={<Terminal className="w-4 h-4 text-emerald-400" />}
-                label="AI Socratic Terminal"
-                shortLabel="AI"
-                subtitle="Problem Solver"
+                label="AI Physics Tutor"
+                shortLabel="Tutor"
+                subtitle="Step Helper"
                 collapsed={collapsed && !isMobileOpen}
               />
             </div>
           </div>
         </div>
 
-        {/* Footer: Mahran Credits & Community Discord */}
+        {/* Footer: Credits, Discord, & Discrete Prompt Studio Link */}
         <div className="p-3 border-t border-slate-800/80 bg-slate-950/60 space-y-2">
           {(!collapsed || isMobileOpen) && (
             <PWAInstallButton variant="sidebar" className="mb-2" />
@@ -304,7 +268,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               href="https://discord.gg/p6hkRbzFTn"
               target="_blank"
               rel="noreferrer"
-              className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white text-xs transition-colors min-h-[44px]"
+              className="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white text-xs transition-colors min-h-[44px]"
             >
               <span className="font-medium">Join Study Discord</span>
               <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
@@ -312,18 +276,35 @@ export const Sidebar: React.FC<SidebarProps> = ({
           )}
 
           {(!collapsed || isMobileOpen) ? (
-            <div className="px-2 pt-1 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+            <div className="px-2 pt-1 flex items-center justify-between text-xs text-slate-400 font-mono">
               <div>
                 <span className="text-slate-300 block font-sans font-medium text-xs">RefLib by Mahran</span>
-                <span className="text-slate-400 text-[10px]">ELCn114 Modern Academy</span>
+                <span className="text-slate-500 text-[11px]">ELCn114 Modern Academy</span>
               </div>
-              <span className="text-[11px] text-slate-400 font-mono">
-                v2.5
-              </span>
+              <button
+                type="button"
+                onClick={() => handleItemClick("prompts")}
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] transition-colors ${
+                  currentTab === "prompts"
+                    ? "bg-cyan-500/20 text-cyan-300"
+                    : "text-slate-500 hover:text-slate-300 hover:bg-slate-900"
+                }`}
+                title="Developer Prompt Studio"
+              >
+                <Code2 className="w-3 h-3" />
+                <span>v2.5</span>
+              </button>
             </div>
           ) : (
             <div className="flex justify-center">
-              <span className="text-[10px] font-mono text-slate-400">v2.5</span>
+              <button
+                type="button"
+                onClick={() => handleItemClick("prompts")}
+                className="text-xs font-mono text-slate-400 hover:text-cyan-300 p-1"
+                title="Developer Prompt Studio (v2.5)"
+              >
+                v2.5
+              </button>
             </div>
           )}
         </div>
@@ -358,15 +339,15 @@ const SidebarItem: React.FC<SidebarItemProps> = ({
       className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all min-h-[44px] ${
         active
           ? "bg-slate-900 text-white border border-slate-700/80 shadow-sm"
-          : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 active:bg-slate-850"
+          : "text-slate-400 hover:text-slate-200 hover:bg-slate-900/60 active:bg-slate-800"
       } ${collapsed ? "justify-center px-0" : ""}`}
     >
       <span className="shrink-0">{icon}</span>
       {!collapsed && (
         <div className="flex-1 flex items-baseline justify-between overflow-hidden">
-          <span className="truncate text-left font-medium">{label}</span>
+          <span className="truncate text-left font-medium text-xs sm:text-[13px]">{label}</span>
           {subtitle && (
-            <span className="text-[10px] text-slate-400 font-mono shrink-0 ml-2 hidden xl:inline">
+            <span className="text-[11px] text-slate-500 font-mono shrink-0 ml-2 hidden xl:inline">
               {subtitle}
             </span>
           )}
@@ -376,3 +357,4 @@ const SidebarItem: React.FC<SidebarItemProps> = ({
     </button>
   );
 };
+

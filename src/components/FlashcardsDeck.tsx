@@ -2,8 +2,10 @@ import React, { useState, useEffect, useCallback } from "react";
 import { FLASHCARDS } from "../lib/curriculumData";
 import { Flashcard } from "../types";
 import { MathView } from "./MathView";
+import { MnemonicsDeck } from "./MnemonicsDeck";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { 
+  BrainCircuit,
   Layers, 
   RotateCw, 
   ChevronLeft, 
@@ -29,7 +31,21 @@ interface LeitnerState {
   consecutiveCorrect: number;
 }
 
-export const FlashcardsDeck: React.FC = () => {
+interface FlashcardsDeckProps {
+  initialRecallMode?: "cards" | "mnemonics";
+}
+
+export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
+  initialRecallMode = "cards",
+}) => {
+  const [recallMode, setRecallMode] = useState<"cards" | "mnemonics">(initialRecallMode);
+
+  useEffect(() => {
+    if (initialRecallMode) {
+      setRecallMode(initialRecallMode);
+    }
+  }, [initialRecallMode]);
+
   const [selectedChapter, setSelectedChapter] = useState<string>("all");
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isFlipped, setIsFlipped] = useState<boolean>(false);
@@ -186,7 +202,39 @@ export const FlashcardsDeck: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4 sm:space-y-6">
+      {/* Unified Study Recall Mode Switcher */}
+      <div className="flex items-center p-1 rounded-xl bg-slate-900 border border-slate-800 w-full sm:w-fit">
+        <button
+          type="button"
+          onClick={() => setRecallMode("cards")}
+          className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[38px] ${
+            recallMode === "cards"
+              ? "bg-indigo-600 text-white shadow-sm"
+              : "text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <Layers className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
+          <span>Leitner Flashcards</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setRecallMode("mnemonics")}
+          className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-semibold transition-all min-h-[38px] ${
+            recallMode === "mnemonics"
+              ? "bg-amber-600 text-white shadow-sm"
+              : "text-slate-400 hover:text-slate-200"
+          }`}
+        >
+          <BrainCircuit className="w-3.5 h-3.5 text-amber-200 shrink-0" />
+          <span>Memory Mnemonics</span>
+        </button>
+      </div>
+
+      {recallMode === "mnemonics" ? (
+        <MnemonicsDeck />
+      ) : (
+        <>
       {/* 1. Header & Leitner Overview */}
       <div className="bg-slate-900 border border-slate-800 rounded-2xl p-5 md:p-6 shadow-xl">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -558,6 +606,8 @@ export const FlashcardsDeck: React.FC = () => {
             Reset Filters
           </button>
         </div>
+      )}
+        </>
       )}
     </div>
   );

@@ -1,6 +1,6 @@
 import React from "react";
 import { CRAMMING_MOCK_EXAMS } from "../lib/reflibData";
-import { LaTeXRenderer, MathView } from "./LaTeXRenderer";
+import { MathView, FormattedContent } from "./LaTeXRenderer";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import { 
   Flame, 
@@ -129,17 +129,17 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
             <span aria-hidden="true" className="text-slate-600">·</span>
             <span>ELCn114 Modern Academy</span>
           </div>
-          <h1 className="text-lg sm:text-2xl font-bold text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
             Numerical Exam Simulator
           </h1>
-          <p className="text-xs sm:text-sm text-slate-300">
+          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
             Multi-step calculations with scientific keypad and real-time tolerance evaluation.
           </p>
         </div>
 
         <div className="flex items-center justify-between sm:justify-end gap-3 pt-2 md:pt-0">
           <div className="px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-center">
-            <span className="text-[10px] text-slate-400 uppercase font-mono block">Score</span>
+            <span className="text-xs text-slate-400 uppercase font-mono block">Score</span>
             <span className="text-sm sm:text-base font-bold font-mono text-emerald-400 tabular-nums">
               {totalPoints} / {maxPoints} Pts
             </span>
@@ -190,10 +190,10 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
             {/* Question Header */}
             <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
               <div className="flex items-center gap-2.5">
-                <span className="font-mono font-bold text-sm text-rose-400">
+                <span className="font-mono font-bold tabular-nums text-base text-rose-400">
                   Q{currentQuestion.questionNumber}
                 </span>
-                <span className="text-xs font-semibold text-white">
+                <span className="text-sm font-semibold text-white tabular-nums">
                   Problem {currentQuestionIdx + 1} of {currentExam.questions.length}
                 </span>
               </div>
@@ -204,8 +204,8 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
             </div>
 
             {/* Prompt Statement */}
-            <div className="text-xs sm:text-sm text-slate-200 leading-relaxed font-sans">
-              {currentQuestion.prompt}
+            <div className="text-[15px] sm:text-base text-slate-100 leading-[1.65] font-sans overflow-x-auto">
+              <FormattedContent content={currentQuestion.prompt} />
             </div>
 
             {/* Evaluation Result Feedback Banner */}
@@ -222,13 +222,13 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
                 ) : (
                   <AlertCircle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                 )}
-                <div className="space-y-1 text-xs">
-                  <div className="font-bold">
+                <div className="space-y-1 text-sm leading-relaxed">
+                  <div className="font-semibold">
                     {evaluatedAnswers[currentQuestion.id].feedback}
                   </div>
                   {currentQuestion.roundingWarningTips && (
-                    <div className="text-[11px] text-slate-300 opacity-90">
-                      {currentQuestion.roundingWarningTips}
+                    <div className="text-sm text-slate-200 opacity-95">
+                      <FormattedContent content={currentQuestion.roundingWarningTips} />
                     </div>
                   )}
                 </div>
@@ -272,20 +272,20 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
 
             {/* Revealed Official Derivation & Steps */}
             {revealedSolutions[currentQuestion.id] && (
-              <div className="p-3.5 sm:p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 pt-3 text-xs">
-                <span className="text-[11px] font-bold text-indigo-400 uppercase font-mono block">
+              <div className="p-3.5 sm:p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3 pt-3 text-sm">
+                <span className="text-xs font-bold text-indigo-400 uppercase font-mono block">
                   Official Solution Reference:
                 </span>
-                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 font-mono overflow-x-auto max-w-full">
+                <div className="p-2.5 rounded-lg bg-slate-900 border border-slate-800 overflow-x-auto max-w-full">
                   <MathView math={currentQuestion.answerLatex} displayMode={true} />
                 </div>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  {currentQuestion.explanation}
-                </p>
-                <div className="space-y-1.5 pt-1">
+                <div className="text-sm text-slate-200 leading-relaxed">
+                  <FormattedContent content={currentQuestion.explanation} />
+                </div>
+                <div className="space-y-2 pt-1">
                   {currentQuestion.steps.map((st, i) => (
-                    <div key={i} className="p-2.5 rounded-lg bg-slate-900/50 border border-slate-800/60 space-y-1">
-                      <span className="text-slate-400 block text-[10px] font-mono">{st.step}:</span>
+                    <div key={i} className="p-3 rounded-lg bg-slate-900/50 border border-slate-800/60 space-y-1">
+                      <span className="text-slate-300 block text-xs font-mono">{st.step}:</span>
                       <div className="overflow-x-auto max-w-full">
                         <MathView math={st.latex} displayMode={true} />
                       </div>
@@ -304,17 +304,17 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
               <div className="flex items-center gap-2">
                 <Calculator className="w-4 h-4 text-cyan-400" />
                 <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 font-mono">
-                  Keypad & Entry
+                  Keypad &amp; Entry
                 </h3>
               </div>
-              <span className="text-[10px] text-slate-400 font-mono">
+              <span className="text-xs text-slate-400 font-mono">
                 Units: <strong className="text-white">{currentQuestion.units}</strong>
               </span>
             </div>
 
             {/* Answer Display Input (Font size >= 16px to prevent iOS auto-zoom) */}
             <div className="space-y-1.5">
-              <label className="text-[11px] text-slate-400 block">
+              <label className="text-xs text-slate-300 block">
                 Calculated value:
               </label>
               <div className="relative">
@@ -336,8 +336,8 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({ onOpenConstants })
 
             {/* Constants & Symbols Keypad Grid (Touch-friendly 44px+ buttons) */}
             <div className="space-y-2">
-              <span className="text-[10px] font-bold text-slate-400 uppercase font-mono block">
-                Scientific Symbols & Exponents:
+              <span className="text-xs font-bold text-slate-400 uppercase font-mono block">
+                Scientific Symbols &amp; Exponents:
               </span>
               <div className="grid grid-cols-4 gap-1.5 sm:gap-2 text-xs font-mono">
                 <KeypadButton symbol="π" onClick={() => handleKeypadInsert("3.14159")} />
