@@ -173,12 +173,12 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
 
       {/* Equation Cards Grid */}
       {filteredFormulas.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0 print:block print:space-y-3 print:divide-y-0">
           {filteredFormulas.map((eq) => (
             <div
               key={eq.id}
               id={eq.id}
-              className={`print-avoid-break min-w-0 scroll-mt-20 py-4 sm:p-5 sm:rounded-2xl sm:bg-slate-900/70 sm:border transition-colors flex flex-col justify-between space-y-3.5 ${
+              className={`print-card print-avoid-break min-w-0 scroll-mt-20 py-4 sm:p-5 sm:rounded-2xl sm:bg-slate-900/70 sm:border transition-colors flex flex-col justify-between space-y-3.5 ${
                 highlightedId === eq.id
                   ? "sm:border-emerald-400 ring-2 ring-emerald-500/40"
                   : "sm:border-slate-800/80 sm:hover:border-slate-700"

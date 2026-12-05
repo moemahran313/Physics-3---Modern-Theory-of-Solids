@@ -7,6 +7,7 @@ import {
   Search, 
   Copy, 
   Check, 
+  CheckCircle2,
   ChevronDown, 
   ChevronUp,
   ChevronRight,
@@ -21,6 +22,8 @@ import { ChapterId } from "../types";
 import { ChapterExamArena } from "./ChapterExamArena";
 import { CHAPTER_EXAM_QUESTIONS } from "../lib/chapterExamEngineData";
 import { MobileStepSolver, AIStepAnalysisResult } from "./MobileStepSolver";
+
+export type SheetPrintMode = "full-answers" | "problems-answers" | "worksheet" | "open-only";
 
 interface SheetsMasterclassViewProps {
   sheet: MasterclassSheet;
@@ -47,7 +50,7 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
   });
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
-  const [printExpandedOnly, setPrintExpandedOnly] = useState<boolean>(false);
+  const [printMode, setPrintMode] = useState<SheetPrintMode>("full-answers");
 
   useEffect(() => {
     if (!focusItemId) return;
@@ -97,6 +100,61 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
+  const getPdfFilenameTitle = () => {
+    const slug = sheet.title
+      .replace(/[^a-zA-Z0-9]+/g, "_")
+      .replace(/^_|_$/g, "");
+    const suffix =
+      printMode === "worksheet"
+        ? "Worksheet"
+        : printMode === "problems-answers"
+        ? "Problems_With_Answers"
+        : printMode === "open-only"
+        ? "Selected_Solutions"
+        : "Full_Sheet_With_Answers";
+    return `ELCn114_Sheet_${sheet.number}_${slug}_${suffix}`;
+  };
+
+  useEffect(() => {
+    let savedTitle = document.title;
+
+    const handleBeforePrint = () => {
+      savedTitle = document.title;
+      document.title = getPdfFilenameTitle();
+    };
+
+    const handleAfterPrint = () => {
+      document.title = savedTitle;
+    };
+
+    window.addEventListener("beforeprint", handleBeforePrint);
+    window.addEventListener("afterprint", handleAfterPrint);
+    return () => {
+      window.removeEventListener("beforeprint", handleBeforePrint);
+      window.removeEventListener("afterprint", handleAfterPrint);
+    };
+  }, [sheet.number, sheet.title, printMode]);
+
+  const handlePrint = () => {
+    const prevTitle = document.title;
+    document.title = getPdfFilenameTitle();
+    window.print();
+    window.setTimeout(() => {
+      if (document.title !== prevTitle) {
+        document.title = prevTitle;
+      }
+    }, 1000);
+  };
+
+  const printModeLabel =
+    printMode === "full-answers"
+      ? "Complete Sheet & Worked Answers"
+      : printMode === "problems-answers"
+      ? "Problems & Worked Answers"
+      : printMode === "worksheet"
+      ? "Practice Worksheet (No Answers)"
+      : "Selected Open Solutions";
+
   const filteredTheory = sheet.theoryParts.filter(t => 
     t.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
     t.statement.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -110,11 +168,46 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
   );
 
   const totalCount = sheet.theoryParts.length + sheet.solvedProblems.length;
+  const shouldPrintTheory = printMode === "full-answers" || printMode === "open-only";
+  const showTheoryOnScreen = activeSection === "all" || activeSection === "theory";
+  const showProblemsOnScreen = activeSection === "all" || activeSection === "problems";
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Sheet Header */}
-      <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b">
+      {/* Authoritative Print / PDF Academic Header */}
+      <div className="hidden print:block print-sheet-banner">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-300 pb-2.5 mb-2.5">
+          <div>
+            <div className="text-[9pt] font-mono font-bold uppercase tracking-wider text-slate-600">
+              Modern Academy · ELCn114 Engineering Physics III
+            </div>
+            <h1 className="text-lg font-bold text-black mt-0.5 mb-0">
+              Sheet {sheet.number}: {sheet.title}
+            </h1>
+            <p className="text-[9.5pt] text-slate-700 mt-0.5">
+              {sheet.subtitle}
+            </p>
+          </div>
+          <div className="text-right shrink-0 font-mono text-[8.5pt] text-slate-700 space-y-0.5">
+            <div className="font-bold text-slate-900">{printModeLabel}</div>
+            <div>
+              {shouldPrintTheory ? `${filteredTheory.length} Theory · ` : ""}
+              {filteredProblems.length} Problems
+            </div>
+          </div>
+        </div>
+        <div className="text-[9pt] text-slate-700 flex items-center justify-between">
+          <span>
+            Instructors: <strong className="text-black">{sheet.instructor}</strong>
+          </span>
+          <span className="font-mono text-[8.5pt] text-slate-500">
+            ELCn114 Official Reference &amp; Worked Solutions
+          </span>
+        </div>
+      </div>
+
+      {/* Screen Sheet Header */}
+      <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b print:hidden">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5 min-w-0">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
@@ -137,27 +230,25 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 pt-1 md:pt-0 shrink-0 print:hidden">
+            <select
+              value={printMode}
+              onChange={(e) => setPrintMode(e.target.value as SheetPrintMode)}
+              aria-label="Choose what to include in PDF export"
+              className="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-xs font-mono text-slate-200 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer"
+            >
+              <option value="full-answers">PDF: Full Sheet + Answers</option>
+              <option value="problems-answers">PDF: Problems + Answers</option>
+              <option value="worksheet">PDF: Worksheet (No Answers)</option>
+              <option value="open-only">PDF: Open Solutions Only</option>
+            </select>
             <button
               type="button"
-              onClick={() => window.print()}
-              title="Print Sheet / Export to PDF"
-              className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              onClick={handlePrint}
+              title="Print Sheet or Save as PDF"
+              className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-500/40 text-xs font-semibold text-white transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print / PDF</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setPrintExpandedOnly((prev) => !prev)}
-              aria-pressed={printExpandedOnly}
-              title="Toggle whether collapsed problem solutions are included when printing"
-              className={`px-3 py-2 rounded-xl border text-xs font-mono transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                printExpandedOnly
-                  ? "bg-amber-950/60 border-amber-500/40 text-amber-200"
-                  : "bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300"
-              }`}
-            >
-              <span>{printExpandedOnly ? "Print: Open Only" : "Print: All Solutions"}</span>
+              <span>Print / Save PDF</span>
             </button>
             <button
               type="button"
@@ -261,17 +352,25 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
       </div>
 
       {/* Part (I): Theory & Official Proofs */}
-      {(activeSection === "all" || activeSection === "theory") && (
-        <section className="space-y-3 sm:space-y-4">
-          <div className="flex items-center gap-2 pb-1.5 border-b border-slate-800/80">
-            <BookOpen className="w-4 h-4 text-cyan-400 shrink-0" />
+      {(showTheoryOnScreen || shouldPrintTheory) && (
+        <section
+          className={
+            showTheoryOnScreen && !shouldPrintTheory
+              ? "space-y-3 sm:space-y-4 print:hidden"
+              : !showTheoryOnScreen && shouldPrintTheory
+              ? "hidden print:block space-y-3 sm:space-y-4"
+              : "space-y-3 sm:space-y-4"
+          }
+        >
+          <div className="flex items-center gap-2 pb-1.5 border-b border-slate-800/80 print:border-slate-300">
+            <BookOpen className="w-4 h-4 text-cyan-400 shrink-0 print:hidden" />
             <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
               Part (I): Theory, Proofs &amp; Course Derivations
             </h2>
           </div>
 
           {filteredTheory.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0 print:block print:space-y-4 print:divide-y-0">
               {filteredTheory.map((item) => (
                 <TheoryCard
                   key={item.id}
@@ -279,7 +378,7 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
                   isHighlighted={highlightedId === item.id}
                   onCopy={copyToClipboard}
                   copiedId={copiedId}
-                  printIncludeAll={!printExpandedOnly}
+                  printIncludeAll={printMode !== "open-only"}
                 />
               ))}
             </div>
@@ -301,81 +400,87 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
       )}
 
       {/* Part (II): Solved Analytical Problems */}
-      {(activeSection === "all" || activeSection === "problems") && (
-        <section className="space-y-3 sm:space-y-4 pt-2">
-          {/* Chapter Examination Callout Row */}
-          {onOpenChapterExam && (
-            <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-900/70 border border-indigo-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
-              <div className="space-y-1 min-w-0">
-                <div className="flex items-center gap-2 text-xs font-mono text-cyan-300 font-semibold">
-                  <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
-                  <span>Interactive Testing Engine for Sheet {sheet.number}</span>
-                </div>
-                <p className="text-sm text-slate-300 leading-relaxed">
-                  Test your answers on Sheet {sheet.number} problems with step-by-step AI grading and exam trap feedback.
-                </p>
+      <section
+        className={
+          showProblemsOnScreen
+            ? "space-y-3 sm:space-y-4 pt-2"
+            : "hidden print:block space-y-3 sm:space-y-4 pt-2"
+        }
+      >
+        {/* Chapter Examination Callout Row */}
+        {onOpenChapterExam && (
+          <div className="p-3.5 sm:p-4 rounded-xl sm:rounded-2xl bg-slate-900/70 border border-indigo-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 print:hidden">
+            <div className="space-y-1 min-w-0">
+              <div className="flex items-center gap-2 text-xs font-mono text-cyan-300 font-semibold">
+                <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
+                <span>Interactive Testing Engine for Sheet {sheet.number}</span>
               </div>
-              <button
-                type="button"
-                onClick={() => onOpenChapterExam(`ch${sheet.number}` as ChapterId)}
-                className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition-colors shrink-0 flex items-center justify-center gap-2 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                <span>Launch Sheet {sheet.number} Exam</span>
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          )}
-
-          <div className="flex items-center justify-between pb-1.5 border-b border-slate-800/80 gap-2">
-            <div className="flex items-center gap-2 min-w-0">
-              <FileCheck2 className="w-4 h-4 text-emerald-400 shrink-0" />
-              <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
-                Part (II): Solved Numerical Problems
-              </h2>
-            </div>
-            <span className="text-xs text-slate-400 font-mono tabular-nums shrink-0">
-              {filteredProblems.length} Items
-            </span>
-          </div>
-
-          {filteredProblems.length > 0 ? (
-            <div className="divide-y divide-slate-800/70 sm:divide-y-0 sm:space-y-4">
-              {filteredProblems.map((prob) => {
-                const isExpanded = !!expandedProblems[prob.id];
-                return (
-                  <ProblemCard
-                    key={prob.id}
-                    problem={prob}
-                    isExpanded={isExpanded}
-                    isHighlighted={highlightedId === prob.id}
-                    onToggle={() => toggleProblem(prob.id)}
-                    onCopy={copyToClipboard}
-                    copiedId={copiedId}
-                    printIncludeAll={!printExpandedOnly}
-                  />
-                );
-              })}
-            </div>
-          ) : (
-            <div className="rounded-xl bg-slate-900/50 border border-slate-800/80 p-6 text-center space-y-2.5 print:hidden">
-              <p className="text-sm text-slate-300">
-                No solved problems match &ldquo;<strong className="text-white">{searchQuery}</strong>&rdquo; in Sheet {sheet.number}.
+              <p className="text-sm text-slate-300 leading-relaxed">
+                Test your answers on Sheet {sheet.number} problems with step-by-step AI grading and exam trap feedback.
               </p>
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-              >
-                Show All Sheet {sheet.number} Problems
-              </button>
             </div>
-          )}
-        </section>
-      )}
+            <button
+              type="button"
+              onClick={() => onOpenChapterExam(`ch${sheet.number}` as ChapterId)}
+              className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-bold text-white transition-colors shrink-0 flex items-center justify-center gap-2 min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <span>Launch Sheet {sheet.number} Exam</span>
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between pb-1.5 border-b border-slate-800/80 print:border-slate-300 gap-2">
+          <div className="flex items-center gap-2 min-w-0">
+            <FileCheck2 className="w-4 h-4 text-emerald-400 shrink-0 print:hidden" />
+            <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
+              {printMode === "worksheet"
+                ? "Part (II): Practice Problems"
+                : "Part (II): Problems & Worked Solutions"}
+            </h2>
+          </div>
+          <span className="text-xs text-slate-400 font-mono tabular-nums shrink-0">
+            {filteredProblems.length} Items
+          </span>
+        </div>
+
+        {filteredProblems.length > 0 ? (
+          <div className="divide-y divide-slate-800/70 sm:divide-y-0 sm:space-y-4 print:divide-y-0 print:space-y-3">
+            {filteredProblems.map((prob) => {
+              const isExpanded = !!expandedProblems[prob.id];
+              return (
+                <ProblemCard
+                  key={prob.id}
+                  problem={prob}
+                  isExpanded={isExpanded}
+                  isHighlighted={highlightedId === prob.id}
+                  onToggle={() => toggleProblem(prob.id)}
+                  onCopy={copyToClipboard}
+                  copiedId={copiedId}
+                  printMode={printMode}
+                />
+              );
+            })}
+          </div>
+        ) : (
+          <div className="rounded-xl bg-slate-900/50 border border-slate-800/80 p-6 text-center space-y-2.5 print:hidden">
+            <p className="text-sm text-slate-300">
+              No solved problems match &ldquo;<strong className="text-white">{searchQuery}</strong>&rdquo; in Sheet {sheet.number}.
+            </p>
+            <button
+              type="button"
+              onClick={() => setSearchQuery("")}
+              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              Show All Sheet {sheet.number} Problems
+            </button>
+          </div>
+        )}
+      </section>
 
       {/* Part (III): Embedded Chapter Examination & Assessment Suite */}
       {activeSection === "exam" && (
-        <section className="space-y-4 pt-1">
+        <section className="space-y-4 pt-1 print:hidden">
           <ChapterExamArena
             initialChapterId={`ch${sheet.number}` as ChapterId}
             embedded={true}
@@ -408,7 +513,7 @@ const TheoryCard: React.FC<TheoryCardProps> = ({
   return (
     <div
       id={item.id}
-      className={`print-avoid-break min-w-0 scroll-mt-20 py-4 sm:p-5 sm:rounded-2xl sm:bg-slate-900/70 sm:border transition-colors flex flex-col justify-between space-y-3.5 h-full ${
+      className={`print-card print:h-auto min-w-0 scroll-mt-20 py-4 sm:p-5 sm:rounded-2xl sm:bg-slate-900/70 sm:border transition-colors flex flex-col justify-between space-y-3.5 h-full ${
         isHighlighted
           ? "sm:border-indigo-400 ring-2 ring-indigo-500/40"
           : "sm:border-slate-800/80 sm:hover:border-slate-700"
@@ -484,7 +589,7 @@ const TheoryCard: React.FC<TheoryCardProps> = ({
         )}
 
         {/* Governing Equations */}
-        <div className="space-y-1.5 pt-2 border-t border-slate-800/70 min-w-0">
+        <div className="print-avoid-break space-y-1.5 pt-2 border-t border-slate-800/70 print:border-slate-300 min-w-0">
           <span className="text-xs font-bold tracking-wider text-slate-400 uppercase font-mono block">
             Governing Equations:
           </span>
@@ -499,7 +604,7 @@ const TheoryCard: React.FC<TheoryCardProps> = ({
       </div>
 
       {/* Course Takeaway */}
-      <div className="mt-auto pt-3 border-t border-slate-800/70 text-sm text-amber-300/95 leading-relaxed min-w-0">
+      <div className="print-avoid-break mt-auto pt-3 border-t border-slate-800/70 print:border-slate-300 text-sm text-amber-300/95 leading-relaxed min-w-0">
         <span className="font-semibold text-amber-200">Takeaway: </span>
         <FormattedContent content={item.takeaway} />
       </div>
@@ -514,7 +619,7 @@ interface ProblemCardProps {
   onToggle: () => void;
   onCopy: (text: string, id: string) => void;
   copiedId: string | null;
-  printIncludeAll?: boolean;
+  printMode: SheetPrintMode;
 }
 
 const ProblemCard: React.FC<ProblemCardProps> = ({
@@ -524,11 +629,17 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
   onToggle,
   onCopy,
   copiedId,
-  printIncludeAll = true,
+  printMode,
 }) => {
   const [showPracticePad, setShowPracticePad] = useState(false);
   const [showSolutionSteps, setShowSolutionSteps] = useState(true);
   const [stepScore, setStepScore] = useState<number | null>(null);
+
+  const shouldPrintBody = printMode === "open-only" ? isExpanded : true;
+  const shouldPrintSolution =
+    printMode === "full-answers" ||
+    printMode === "problems-answers" ||
+    (printMode === "open-only" && isExpanded);
 
   const handleSaveSheetWork = (
     _steps: string[],
@@ -543,7 +654,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
   return (
     <div
       id={problem.id}
-      className={`min-w-0 scroll-mt-20 sm:rounded-2xl sm:bg-slate-900/70 sm:border overflow-hidden print:overflow-visible transition-colors ${
+      className={`print-card min-w-0 scroll-mt-20 sm:rounded-2xl sm:bg-slate-900/70 sm:border overflow-hidden print:overflow-visible transition-colors ${
         isHighlighted
           ? "sm:border-cyan-400 ring-2 ring-cyan-500/40"
           : "sm:border-slate-800/80"
@@ -561,11 +672,11 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
             #{problem.problemNumber}
           </span>
           <div className="min-w-0 flex-1">
-            <h3 className="text-sm sm:text-base font-semibold text-white leading-snug line-clamp-2">
+            <h3 className="text-sm sm:text-base font-semibold text-white leading-snug line-clamp-2 print:line-clamp-none">
               {problem.title}
             </h3>
             {!isExpanded && (
-              <div className="text-xs sm:text-sm text-slate-400 line-clamp-2 sm:line-clamp-1 mt-1 leading-relaxed">
+              <div className="print:hidden text-xs sm:text-sm text-slate-400 line-clamp-2 sm:line-clamp-1 mt-1 leading-relaxed">
                 <FormattedContent content={problem.statement} className="space-y-0 [&>p]:my-0 [&>p]:text-xs [&>p]:sm:text-sm [&>p]:text-slate-400 [&>p]:leading-relaxed" />
               </div>
             )}
@@ -574,7 +685,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
 
         <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 pt-1 sm:pt-0 pl-8 sm:pl-0">
           {stepScore !== null && (
-            <span className="text-xs font-mono font-bold tabular-nums px-2 py-0.5 rounded bg-indigo-950 text-cyan-300 border border-indigo-500/50">
+            <span className="print:hidden text-xs font-mono font-bold tabular-nums px-2 py-0.5 rounded bg-indigo-950 text-cyan-300 border border-indigo-500/50">
               {stepScore}% Credit
             </span>
           )}
@@ -583,7 +694,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           </span>
           <span
             aria-hidden="true"
-            className="min-h-[36px] min-w-[36px] rounded-lg text-slate-400 flex items-center justify-center"
+            className="print:hidden min-h-[36px] min-w-[36px] rounded-lg text-slate-400 flex items-center justify-center"
           >
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </span>
@@ -593,8 +704,8 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
       {/* Solution & Step Practice Body */}
       <div
         className={`${
-          isExpanded ? "block" : printIncludeAll ? "hidden print:block" : "hidden"
-        } py-3.5 sm:p-5 border-t border-slate-800/70 space-y-4 text-[15px] sm:text-base min-w-0`}
+          isExpanded ? "block" : shouldPrintBody ? "hidden print:block" : "hidden"
+        } py-3.5 sm:p-5 border-t border-slate-800/70 print:border-slate-300 space-y-4 text-[15px] sm:text-base min-w-0`}
       >
         {/* Statement */}
         <div className="text-slate-100 leading-[1.65] text-[15px] sm:text-base min-w-0">
@@ -602,7 +713,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
         </div>
 
         {/* Unboxed Given & Required Bar */}
-        <div className="py-2.5 border-y border-slate-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs sm:text-sm min-w-0">
+        <div className="print-avoid-break py-2.5 border-y border-slate-800/70 print:border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs sm:text-sm min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
             <span className="text-indigo-400 font-bold uppercase text-xs">Given:</span>
             {problem.givenParameters.map((p, i) => (
@@ -612,7 +723,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-800/50 min-w-0">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-800/50 print:border-slate-300 min-w-0">
             <span className="text-cyan-400 font-bold uppercase text-xs">Find:</span>
             {problem.requiredAnswers.map((r, i) => (
               <span key={i} className="inline-flex items-center gap-1 text-slate-100">
@@ -621,6 +732,19 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
             ))}
           </div>
         </div>
+
+        {/* Worksheet Mode: Lined Paper Workspace for Handwriting in Print */}
+        {printMode === "worksheet" && (
+          <div className="hidden print:block print-worksheet-lines pt-2 space-y-5">
+            <div className="text-[8.5pt] font-mono font-semibold uppercase tracking-wider text-slate-500">
+              Student Workspace:
+            </div>
+            <div className="border-b border-dashed border-slate-300 h-5" />
+            <div className="border-b border-dashed border-slate-300 h-5" />
+            <div className="border-b border-dashed border-slate-300 h-5" />
+            <div className="border-b border-dashed border-slate-300 h-5" />
+          </div>
+        )}
 
         {/* Clean Segmented Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-2 print:hidden">
@@ -662,9 +786,10 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
               onClick={(e) => {
                 e.stopPropagation();
                 onCopy(
-                  problem.officialSolution.calculationSteps
-                    .map((s) => `${s.step}: ${s.latex}`)
-                    .join("\n"),
+                  [
+                    ...problem.officialSolution.calculationSteps.map((s) => `${s.step}: ${s.latex}`),
+                    `Final Answer: ${problem.officialSolution.finalValue} ${problem.officialSolution.units}`.trim(),
+                  ].join("\n"),
                   problem.id
                 );
               }}
@@ -702,22 +827,30 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           </div>
         )}
 
-        {/* Clean Unboxed Step-by-Step Solution Breakdown */}
-        {(showSolutionSteps || printIncludeAll) && (
-          <div className={`${showSolutionSteps ? "block" : "hidden print:block"} divide-y divide-slate-800/70 border-t border-slate-800/80`}>
+        {/* Clean Unboxed Step-by-Step Solution Breakdown & Final Answer */}
+        {(showSolutionSteps || shouldPrintSolution) && (
+          <div
+            className={`${
+              showSolutionSteps && shouldPrintSolution
+                ? "block"
+                : showSolutionSteps && !shouldPrintSolution
+                ? "block print:hidden"
+                : "hidden print:block"
+            } divide-y divide-slate-800/70 print:divide-slate-300 border-t border-slate-800/80 print:border-slate-300`}
+          >
             {/* Step 0: Starting Formula */}
-            <div className="py-3 space-y-1.5 min-w-0">
+            <div className="print-step-row py-3 space-y-1.5 min-w-0">
               <span className="text-xs font-mono font-bold uppercase text-indigo-300 block">
                 Governing Law
               </span>
-              <div className="overflow-x-auto max-w-full py-0.5 text-[15px] sm:text-base">
+              <div className="overflow-x-auto print:overflow-visible max-w-full py-0.5 text-[15px] sm:text-base">
                 <MathView math={problem.officialSolution.governingFormula} displayMode={false} />
               </div>
             </div>
 
             {/* Numbered Step Rows */}
             {problem.officialSolution.calculationSteps.map((s, idx) => (
-              <div key={idx} className="py-3 space-y-1.5 min-w-0">
+              <div key={idx} className="print-step-row py-3 space-y-1.5 min-w-0">
                 <div className="flex items-baseline gap-2 text-sm sm:text-[15px]">
                   <span className="font-mono text-cyan-400 font-bold tabular-nums">{idx + 1}.</span>
                   <span className="font-semibold text-white">{s.step}</span>
@@ -729,21 +862,43 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
                   </div>
                 )}
 
-                <div className="pl-4 overflow-x-auto max-w-full py-0.5 text-slate-100 text-[15px] sm:text-base">
+                <div className="pl-4 overflow-x-auto print:overflow-visible max-w-full py-0.5 text-slate-100 text-[15px] sm:text-base">
                   <MathView math={s.latex} displayMode={false} />
                 </div>
               </div>
             ))}
 
+            {/* Highlighted Final Answer */}
+            <div className="py-3 border-t border-slate-800/70 print:border-none">
+              <div className="print-answer-box p-3 sm:p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 print-avoid-break">
+                <div className="flex items-center gap-2 shrink-0">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                  <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-300">
+                    Final Answer
+                  </span>
+                </div>
+                <div className="font-mono text-sm sm:text-base font-bold text-white pl-6 sm:pl-0 break-words">
+                  {problem.officialSolution.finalValue}
+                  {problem.officialSolution.units ? (
+                    <span className="ml-2 text-xs sm:text-sm font-medium text-emerald-300">
+                      {problem.officialSolution.units}
+                    </span>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+
             {/* Exam Pitfall Warning */}
             {problem.pitfallWarning && (
-              <div className="pt-3 text-amber-300/95 flex items-start gap-2 text-sm leading-relaxed">
-                <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
-                <div className="leading-relaxed min-w-0">
-                  <strong className="font-mono text-xs uppercase text-amber-300 mr-1.5">
-                    Exam Trap:
-                  </strong>
-                  <FormattedContent content={problem.pitfallWarning} />
+              <div className="pt-3 print:border-none">
+                <div className="print-trap-box rounded-xl p-3 bg-amber-950/25 border border-amber-500/30 text-amber-300/95 flex items-start gap-2 text-sm leading-relaxed">
+                  <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-1" />
+                  <div className="leading-relaxed min-w-0">
+                    <strong className="font-mono text-xs uppercase text-amber-300 mr-1.5">
+                      Exam Trap:
+                    </strong>
+                    <FormattedContent content={problem.pitfallWarning} />
+                  </div>
                 </div>
               </div>
             )}

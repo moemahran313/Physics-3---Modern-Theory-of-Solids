@@ -68,11 +68,11 @@ export const LaTeXRenderer: React.FC<LaTeXRendererProps> = ({
 
   if (isBlock) {
     return (
-      <div className={`latex-display-container relative group my-2 py-2 pl-1 pr-16 sm:px-3 overflow-x-auto text-slate-100 text-[0.95rem] sm:text-base md:text-lg leading-relaxed scrollbar-none select-text ${className}`}>
+      <div className={`latex-display-container relative group my-2 py-2 pl-1 pr-16 sm:px-3 print:px-3 print:overflow-visible overflow-x-auto text-slate-100 print:text-black text-[0.95rem] sm:text-base md:text-lg leading-relaxed scrollbar-none select-text ${className}`}>
         <button
           type="button"
           onClick={handleCopy}
-          className="copy-tex-btn opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity absolute right-1 top-1 min-h-[44px] min-w-[44px] px-2.5 py-1.5 rounded-lg bg-slate-900/95 border border-slate-700/80 text-xs text-slate-300 hover:text-cyan-300 font-mono flex items-center justify-center gap-1 shadow-sm touch-manipulation z-10 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+          className="copy-tex-btn print:hidden opacity-80 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100 transition-opacity absolute right-1 top-1 min-h-[44px] min-w-[44px] px-2.5 py-1.5 rounded-lg bg-slate-900/95 border border-slate-700/80 text-xs text-slate-300 hover:text-cyan-300 font-mono flex items-center justify-center gap-1 shadow-sm touch-manipulation z-10 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           title="Copy LaTeX source"
           aria-label="Copy LaTeX source"
         >
@@ -88,7 +88,7 @@ export const LaTeXRenderer: React.FC<LaTeXRendererProps> = ({
 
   return (
     <span
-      className={`latex-inline-container inline align-baseline px-0.5 text-slate-100 select-text ${className}`}
+      className={`latex-inline-container inline align-baseline px-0.5 text-slate-100 print:text-black select-text ${className}`}
       aria-label={ariaLabel || math}
       dangerouslySetInnerHTML={{ __html: html }}
     />
@@ -152,8 +152,8 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       // Check if line is header ###
       if (trimmed.startsWith("### ")) {
         return (
-          <h4 key={lineIdx} className="text-[15px] sm:text-base font-semibold text-amber-300 tracking-tight mt-3.5 mb-1.5 flex items-center gap-2">
-            <span className="w-1.5 h-3.5 bg-amber-400 rounded-sm inline-block shrink-0"></span>
+          <h4 key={lineIdx} className="text-[15px] sm:text-base font-semibold text-amber-300 print:text-slate-900 tracking-tight mt-3.5 mb-1.5 flex items-center gap-2">
+            <span className="w-1.5 h-3.5 bg-amber-400 print:bg-slate-700 rounded-sm inline-block shrink-0"></span>
             <span className="leading-snug">{renderInlineMathText(trimmed.replace("### ", ""))}</span>
           </h4>
         );
@@ -161,8 +161,8 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       // Check if line is header ####
       if (trimmed.startsWith("#### ")) {
         return (
-          <h5 key={lineIdx} className="text-sm sm:text-[15px] font-semibold text-sky-300 mt-2.5 mb-1 flex items-center gap-2">
-            <span className="w-1 h-3 bg-sky-400 rounded-sm inline-block shrink-0"></span>
+          <h5 key={lineIdx} className="text-sm sm:text-[15px] font-semibold text-sky-300 print:text-slate-800 mt-2.5 mb-1 flex items-center gap-2">
+            <span className="w-1 h-3 bg-sky-400 print:bg-slate-600 rounded-sm inline-block shrink-0"></span>
             <span className="leading-snug">{renderInlineMathText(trimmed.replace("#### ", ""))}</span>
           </h5>
         );
@@ -170,7 +170,7 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       // Check if line is header ##
       if (trimmed.startsWith("## ")) {
         return (
-          <h3 key={lineIdx} className="text-base sm:text-lg font-semibold text-white tracking-tight mt-4 mb-2 border-b border-slate-800 pb-1.5">
+          <h3 key={lineIdx} className="text-base sm:text-lg font-semibold text-white print:text-black tracking-tight mt-4 mb-2 border-b border-slate-800 print:border-slate-300 pb-1.5">
             {renderInlineMathText(trimmed.replace("## ", ""))}
           </h3>
         );
@@ -179,7 +179,7 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       // Check if line is block math $$ ... $$
       if (trimmed.startsWith("$$") && trimmed.endsWith("$$") && trimmed.length > 4) {
         return (
-          <div key={lineIdx} className="my-1.5 overflow-x-auto max-w-full">
+          <div key={lineIdx} className="my-1.5 overflow-x-auto print:overflow-visible max-w-full">
             <LaTeXRenderer math={trimmed} block={true} />
           </div>
         );
@@ -189,8 +189,8 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       if (trimmed.startsWith("• ") || trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
         const bulletText = trimmed.replace(/^[•\-*]\s+/, "");
         return (
-          <div key={lineIdx} className="flex items-baseline gap-2.5 text-slate-200 leading-[1.65] my-1.5 pl-1 sm:pl-2 text-[15px] sm:text-base">
-            <span className="text-cyan-400 font-bold text-sm select-none">•</span>
+          <div key={lineIdx} className="flex items-baseline gap-2.5 text-slate-200 print:text-slate-900 leading-[1.65] my-1.5 pl-1 sm:pl-2 text-[15px] sm:text-base">
+            <span className="text-cyan-400 print:text-slate-800 font-bold text-sm select-none">•</span>
             <div className="flex-1 min-w-0">
               {renderInlineMathText(bulletText)}
             </div>
@@ -202,8 +202,8 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
       const numMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
       if (numMatch) {
         return (
-          <div key={lineIdx} className="flex items-baseline gap-2.5 my-1.5 ml-1 sm:ml-2 text-slate-200 text-[15px] sm:text-base">
-            <span className="flex-shrink-0 w-6 h-6 rounded-md bg-indigo-900/40 border border-indigo-700/50 text-xs font-mono font-bold tabular-nums text-indigo-300 flex items-center justify-center select-none print:border-slate-400 print:text-slate-700">
+          <div key={lineIdx} className="flex items-baseline gap-2.5 my-1.5 ml-1 sm:ml-2 text-slate-200 print:text-slate-900 text-[15px] sm:text-base">
+            <span className="flex-shrink-0 w-6 h-6 rounded-md bg-indigo-900/40 print:bg-slate-100 border border-indigo-700/50 text-xs font-mono font-bold tabular-nums text-indigo-300 flex items-center justify-center select-none print:border-slate-400 print:text-slate-800">
               {numMatch[1]}
             </span>
             <div className="flex-1 min-w-0 leading-[1.65]">
@@ -220,7 +220,7 @@ export const FormattedContent: React.FC<{ content: string; className?: string }>
 
       // Regular paragraph
       return (
-        <p key={lineIdx} className="my-1 text-slate-200 leading-[1.65] text-[15px] sm:text-base">
+        <p key={lineIdx} className="my-1 text-slate-200 print:text-slate-900 leading-[1.65] text-[15px] sm:text-base">
           {renderInlineMathText(line)}
         </p>
       );
@@ -241,7 +241,7 @@ function renderPlainTextWithFormatting(text: string, baseKey: number | string): 
       segments.push(text.substring(lastIdx, bMatch.index));
     }
     segments.push(
-      <strong key={`${baseKey}-b-${bMatch.index}`} className="font-semibold text-white">
+      <strong key={`${baseKey}-b-${bMatch.index}`} className="font-semibold text-white print:text-black">
         {bMatch[1]}
       </strong>
     );

@@ -100,7 +100,16 @@ body[data-math-dock-open="true"] * {
 @media print {
   @page {
     size: A4 portrait;
-    margin: 1.2cm 1.4cm 1.2cm 1.4cm;
+    margin: 1.2cm 1.4cm 1.3cm 1.4cm;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  html {
+    color-scheme: light !important;
   }
 
   /* Reset document root and scroll shell to continuous multi-page paper flow */
@@ -112,8 +121,9 @@ body[data-math-dock-open="true"] * {
   .app-scroll-container,
   main {
     background: #ffffff !important;
+    background-color: #ffffff !important;
     color: #0f172a !important;
-    font-size: 10.5pt !important;
+    font-size: 10pt !important;
     line-height: 1.5 !important;
     height: auto !important;
     max-height: none !important;
@@ -148,6 +158,19 @@ body[data-math-dock-open="true"] * {
     visibility: hidden !important;
   }
 
+  button.print-keep {
+    display: flex !important;
+    visibility: visible !important;
+    width: 100% !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 0 6pt 0 !important;
+    margin: 0 !important;
+    color: #0f172a !important;
+    text-align: left !important;
+  }
+
   /* Unconstrain workspace layout for continuous paper flow */
   main {
     padding: 0 !important;
@@ -156,19 +179,78 @@ body[data-math-dock-open="true"] * {
     width: 100% !important;
   }
 
-  /* Format cards and problem blocks for crisp monochrome / light print */
+  /* Reset all dark Tailwind backgrounds (including opacity variants like /70, /80) */
+  [class*="bg-slate-"],
+  [class*="bg-indigo-"],
+  [class*="bg-cyan-"],
+  [class*="bg-purple-"],
+  [class*="bg-emerald-"],
+  [class*="bg-amber-"],
+  [class*="bg-rose-"],
+  [class*="bg-red-"],
   .rounded-2xl,
   .rounded-xl,
-  .rounded-lg,
-  .bg-slate-900,
-  .bg-slate-950 {
+  .rounded-lg {
     background: #ffffff !important;
+    background-color: #ffffff !important;
     color: #0f172a !important;
-    border-color: #cbd5e1 !important;
     box-shadow: none !important;
   }
 
-  .print-avoid-break {
+  [class*="border-slate-"],
+  [class*="border-indigo-"],
+  [class*="border-cyan-"],
+  [class*="border-emerald-"],
+  [class*="border-amber-"] {
+    border-color: #cbd5e1 !important;
+  }
+
+  /* Dedicated crisp print card & callout blocks */
+  .print-card {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 8px !important;
+    padding: 10pt 12pt !important;
+    margin-bottom: 10pt !important;
+  }
+
+  .print-sheet-banner {
+    background: #f8fafc !important;
+    background-color: #f8fafc !important;
+    border: 1.5px solid #94a3b8 !important;
+    border-radius: 8px !important;
+    padding: 10pt 14pt !important;
+    margin-bottom: 14pt !important;
+  }
+
+  .print-answer-box {
+    background: #ecfdf5 !important;
+    background-color: #ecfdf5 !important;
+    border: 1.5px solid #059669 !important;
+    border-radius: 6px !important;
+    padding: 7pt 10pt !important;
+    margin: 8pt 0 4pt 0 !important;
+    color: #064e3b !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-trap-box {
+    background: #fffbeb !important;
+    background-color: #fffbeb !important;
+    border: 1px solid #d97706 !important;
+    border-radius: 6px !important;
+    padding: 7pt 10pt !important;
+    margin-top: 6pt !important;
+    color: #78350f !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-avoid-break,
+  .print-step-row,
+  .print-worksheet-lines {
     break-inside: avoid !important;
     page-break-inside: avoid !important;
   }
@@ -216,18 +298,32 @@ body[data-math-dock-open="true"] * {
     font-weight: 600 !important;
   }
 
-  /* Ensure LaTeX equations scale smoothly and don't clip */
+  /* Ensure LaTeX equations wrap cleanly and never clip off A4 paper */
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+
   .katex {
     color: #000000 !important;
-    font-size: 1em !important;
+    font-size: 0.98em !important;
+  }
+
+  .katex-display,
+  .katex-display > .katex,
+  .katex-display .katex-html {
+    white-space: normal !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+    display: block !important;
   }
 
   .katex-display,
   .latex-display-container {
     background: #f8fafc !important;
+    background-color: #f8fafc !important;
     border: 1px solid #cbd5e1 !important;
     padding: 6pt 10pt !important;
-    margin: 6pt 0 !important;
+    margin: 5pt 0 !important;
     border-radius: 4px !important;
     overflow: visible !important;
     max-width: 100% !important;
@@ -242,8 +338,8 @@ body[data-math-dock-open="true"] * {
     break-after: avoid !important;
   }
 
-  h1 { font-size: 18pt !important; margin-bottom: 8pt !important; }
-  h2 { font-size: 15pt !important; margin-bottom: 6pt !important; }
-  h3 { font-size: 13pt !important; margin-bottom: 4pt !important; }
-  h4 { font-size: 11pt !important; margin-bottom: 3pt !important; }
+  h1 { font-size: 16pt !important; margin-bottom: 6pt !important; }
+  h2 { font-size: 13.5pt !important; margin-bottom: 6pt !important; }
+  h3 { font-size: 11.5pt !important; margin-bottom: 4pt !important; }
+  h4 { font-size: 10.5pt !important; margin-bottom: 3pt !important; }
 }
