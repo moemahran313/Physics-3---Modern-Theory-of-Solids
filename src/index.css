@@ -3,6 +3,7 @@
 @theme {
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
 }
 
 /* ==========================================================================
@@ -94,13 +95,61 @@ body[data-math-dock-open="true"] * {
 }
 
 /* ==========================================================================
-   Physical Paper Print Stylesheet (@media print)
-   Optimized for high-yield study sheets, exam derivations, and formula sheets
+   Editorial Publication Print Stylesheet (@media print)
+   Swiss-grid monograph layout with running headers, serif display hierarchy,
+   non-clipped KaTeX equations, and architectural proof/answer callouts.
    ========================================================================== */
 @media print {
   @page {
     size: A4 portrait;
-    margin: 1.2cm 1.4cm 1.3cm 1.4cm;
+    margin: 1.6cm 1.6cm 1.7cm 1.6cm;
+
+    @top-left {
+      content: "ELCn114 · ENGINEERING PHYSICS III";
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.2pt;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      border-bottom: 0.5pt solid #e2e8f0;
+      padding-bottom: 4pt;
+      margin-bottom: 8pt;
+    }
+
+    @top-right {
+      content: "MODERN ACADEMY · AUTHORITATIVE GUIDE";
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.2pt;
+      letter-spacing: 0.08em;
+      color: #64748b;
+      border-bottom: 0.5pt solid #e2e8f0;
+      padding-bottom: 4pt;
+      margin-bottom: 8pt;
+    }
+
+    @bottom-left {
+      content: "Physics 3 RefLib · Printed Study Monograph";
+      font-family: "Inter", sans-serif;
+      font-size: 7.5pt;
+      color: #64748b;
+      border-top: 0.5pt solid #e2e8f0;
+      padding-top: 4pt;
+    }
+
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 7.5pt;
+      font-weight: 600;
+      color: #334155;
+      border-top: 0.5pt solid #e2e8f0;
+      padding-top: 4pt;
+    }
+  }
+
+  @page :first {
+    margin-top: 1.3cm;
+    @top-left { content: none; border: none; }
+    @top-right { content: none; border: none; }
   }
 
   * {
@@ -123,14 +172,17 @@ body[data-math-dock-open="true"] * {
     background: #ffffff !important;
     background-color: #ffffff !important;
     color: #0f172a !important;
-    font-size: 10pt !important;
-    line-height: 1.5 !important;
+    font-family: var(--font-sans) !important;
+    font-size: 9.75pt !important;
+    line-height: 1.54 !important;
     height: auto !important;
     max-height: none !important;
     min-height: 0 !important;
     overflow: visible !important;
     display: block !important;
     position: static !important;
+    orphans: 3;
+    widows: 3;
   }
 
   /* Remove non-essential interactive, navigation, and modal UI */
@@ -195,6 +247,7 @@ body[data-math-dock-open="true"] * {
     background-color: #ffffff !important;
     color: #0f172a !important;
     box-shadow: none !important;
+    border-radius: 0 !important;
   }
 
   [class*="border-slate-"],
@@ -205,32 +258,95 @@ body[data-math-dock-open="true"] * {
     border-color: #cbd5e1 !important;
   }
 
-  /* Dedicated crisp print card & callout blocks */
+  /* Editorial Serif Typography Helpers */
+  .font-editorial {
+    font-family: var(--font-serif) !important;
+  }
+
+  /* Publication Masthead (Page 1 Banner) */
+  .print-sheet-banner {
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    border: none !important;
+    border-top: 3pt solid #0f172a !important;
+    border-bottom: 1pt solid #94a3b8 !important;
+    border-radius: 0 !important;
+    padding: 10pt 0 10pt 0 !important;
+    margin-bottom: 12pt !important;
+  }
+
+  .print-toc-strip {
+    background: #f8fafc !important;
+    background-color: #f8fafc !important;
+    border: 0.75pt solid #e2e8f0 !important;
+    border-left: 2.5pt solid #312e81 !important;
+    border-radius: 2px !important;
+    padding: 8pt 11pt !important;
+    margin-bottom: 14pt !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  .print-part-header {
+    border-bottom: 1.5pt solid #0f172a !important;
+    padding-bottom: 4pt !important;
+    margin-top: 14pt !important;
+    margin-bottom: 10pt !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Architectural Swiss Monograph Cards */
   .print-card {
     background: #ffffff !important;
     background-color: #ffffff !important;
     color: #0f172a !important;
-    border: 1.5px solid #94a3b8 !important;
-    border-radius: 8px !important;
-    padding: 10pt 12pt !important;
-    margin-bottom: 10pt !important;
+    border: 0.75pt solid #e2e8f0 !important;
+    border-top: 2pt solid #0f172a !important;
+    border-bottom: 0.75pt solid #cbd5e1 !important;
+    border-radius: 2px !important;
+    padding: 11pt 13pt !important;
+    margin-bottom: 12pt !important;
   }
 
-  .print-sheet-banner {
+  /* Proof & Derivation Left-Rule Block */
+  .print-proof-block {
+    border-left: 2pt solid #312e81 !important;
+    padding-left: 10pt !important;
+    margin-top: 6pt !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+  }
+
+  /* Given / Find Technical Ledger Strip */
+  .print-ledger-bar {
     background: #f8fafc !important;
     background-color: #f8fafc !important;
-    border: 1.5px solid #94a3b8 !important;
-    border-radius: 8px !important;
-    padding: 10pt 14pt !important;
-    margin-bottom: 14pt !important;
+    border-top: 0.75pt solid #94a3b8 !important;
+    border-bottom: 0.75pt solid #94a3b8 !important;
+    padding: 6pt 9pt !important;
+    margin: 6pt 0 !important;
   }
 
+  /* Takeaway Margin Callout */
+  .print-takeaway-box {
+    background: #fffbeb !important;
+    background-color: #fffbeb !important;
+    border: 0.5pt solid #fde68a !important;
+    border-left: 2.5pt solid #b45309 !important;
+    border-radius: 2px !important;
+    padding: 6pt 10pt !important;
+    margin-top: 6pt !important;
+  }
+
+  /* Highlighted Final Answer Theorem Box */
   .print-answer-box {
     background: #ecfdf5 !important;
     background-color: #ecfdf5 !important;
-    border: 1.5px solid #059669 !important;
-    border-radius: 6px !important;
-    padding: 7pt 10pt !important;
+    border: 0.75pt solid #6ee7b7 !important;
+    border-left: 3.5pt solid #047857 !important;
+    border-radius: 2px !important;
+    padding: 8pt 12pt !important;
     margin: 8pt 0 4pt 0 !important;
     color: #022c22 !important;
     break-inside: avoid !important;
@@ -241,11 +357,13 @@ body[data-math-dock-open="true"] * {
     color: #022c22 !important;
   }
 
+  /* Exam Pitfall / Caution Callout */
   .print-trap-box {
     background: #fffbeb !important;
     background-color: #fffbeb !important;
-    border: 1px solid #d97706 !important;
-    border-radius: 6px !important;
+    border: 0.75pt solid #fcd34d !important;
+    border-left: 3pt solid #b45309 !important;
+    border-radius: 2px !important;
     padding: 7pt 10pt !important;
     margin-top: 6pt !important;
     color: #78350f !important;
@@ -303,14 +421,14 @@ body[data-math-dock-open="true"] * {
     font-weight: 600 !important;
   }
 
-  /* Ensure LaTeX equations wrap cleanly and never clip off A4 paper */
+  /* Ensure LaTeX equations breathe like typeset textbook math */
   .overflow-x-auto {
     overflow: visible !important;
   }
 
   .katex {
     color: #000000 !important;
-    font-size: 0.98em !important;
+    font-size: 0.99em !important;
   }
 
   .katex-display,
@@ -326,10 +444,12 @@ body[data-math-dock-open="true"] * {
   .latex-display-container {
     background: #f8fafc !important;
     background-color: #f8fafc !important;
-    border: 1px solid #cbd5e1 !important;
+    border: none !important;
+    border-top: 0.5pt solid #cbd5e1 !important;
+    border-bottom: 0.5pt solid #cbd5e1 !important;
+    border-radius: 0 !important;
     padding: 6pt 10pt !important;
     margin: 5pt 0 !important;
-    border-radius: 4px !important;
     overflow: visible !important;
     max-width: 100% !important;
     break-inside: avoid !important;
@@ -338,13 +458,14 @@ body[data-math-dock-open="true"] * {
 
   /* Headings & Section breaks */
   h1, h2, h3, h4, h5 {
-    color: #000000 !important;
+    font-family: var(--font-serif) !important;
+    color: #09090b !important;
     page-break-after: avoid !important;
     break-after: avoid !important;
   }
 
-  h1 { font-size: 16pt !important; margin-bottom: 6pt !important; }
-  h2 { font-size: 13.5pt !important; margin-bottom: 6pt !important; }
-  h3 { font-size: 11.5pt !important; margin-bottom: 4pt !important; }
+  h1 { font-size: 20pt !important; line-height: 1.18 !important; margin-bottom: 4pt !important; letter-spacing: -0.015em !important; }
+  h2 { font-size: 14pt !important; line-height: 1.25 !important; margin-bottom: 4pt !important; }
+  h3 { font-size: 11.75pt !important; line-height: 1.3 !important; margin-bottom: 3pt !important; }
   h4 { font-size: 10.5pt !important; margin-bottom: 3pt !important; }
 }

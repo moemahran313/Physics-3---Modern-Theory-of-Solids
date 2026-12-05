@@ -212,35 +212,87 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Authoritative Print / PDF Academic Header */}
+      {/* Editorial Publication Masthead (Print / PDF Only) */}
       <div className="hidden print:block print-sheet-banner">
-        <div className="flex items-start justify-between gap-4 border-b border-slate-300 pb-2.5 mb-2.5">
+        <div className="flex items-center justify-between text-[7.5pt] font-mono font-semibold uppercase tracking-[0.14em] text-slate-600 mb-1.5">
+          <span>Modern Academy for Engineering &amp; Technology</span>
+          <span>ELCn114 · Tutorial Sheet 0{sheet.number}</span>
+        </div>
+        <h1 className="font-editorial font-bold text-black mt-0 mb-1">
+          {sheet.title}
+        </h1>
+        <p className="font-editorial italic text-[10.5pt] text-slate-700 leading-snug mb-3">
+          {sheet.subtitle}
+        </p>
+        <div className="grid grid-cols-3 gap-4 border-t border-slate-300 pt-2 text-[8.5pt]">
           <div>
-            <div className="text-[9pt] font-mono font-bold uppercase tracking-wider text-slate-600">
-              Modern Academy · ELCn114 Engineering Physics III
+            <div className="font-mono text-[7pt] uppercase tracking-[0.1em] text-slate-500">
+              Instructors
             </div>
-            <h1 className="text-lg font-bold text-black mt-0.5 mb-0">
-              Sheet {sheet.number}: {sheet.title}
-            </h1>
-            <p className="text-[9.5pt] text-slate-700 mt-0.5">
-              {sheet.subtitle}
-            </p>
+            <div className="font-semibold text-slate-900 mt-0.5">
+              {sheet.instructor}
+            </div>
           </div>
-          <div className="text-right shrink-0 font-mono text-[8.5pt] text-slate-700 space-y-0.5">
-            <div className="font-bold text-slate-900">{printModeLabel}</div>
-            <div>
-              {shouldPrintTheory ? `${filteredTheory.length} Theory · ` : ""}
+          <div>
+            <div className="font-mono text-[7pt] uppercase tracking-[0.1em] text-slate-500">
+              Edition Mode
+            </div>
+            <div className="font-semibold text-slate-900 mt-0.5">
+              {printModeLabel}
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="font-mono text-[7pt] uppercase tracking-[0.1em] text-slate-500">
+              Document Scope
+            </div>
+            <div className="font-mono font-semibold text-slate-900 mt-0.5">
+              {shouldPrintTheory ? `${filteredTheory.length} Derivations · ` : ""}
               {filteredProblems.length} Problems
             </div>
           </div>
         </div>
-        <div className="text-[9pt] text-slate-700 flex items-center justify-between">
-          <span>
-            Instructors: <strong className="text-black">{sheet.instructor}</strong>
-          </span>
-          <span className="font-mono text-[8.5pt] text-slate-500">
-            ELCn114 Official Reference &amp; Worked Solutions
-          </span>
+      </div>
+
+      {/* Compact Guide Contents Index (Print / PDF Only) */}
+      <div className="hidden print:block print-toc-strip">
+        <div className="font-mono text-[7.2pt] font-bold uppercase tracking-[0.14em] text-indigo-900 mb-1.5">
+          Guide Contents at a Glance
+        </div>
+        <div className={`grid gap-4 text-[8.2pt] leading-snug ${shouldPrintTheory && filteredTheory.length > 0 ? "grid-cols-2" : "grid-cols-1"}`}>
+          {shouldPrintTheory && filteredTheory.length > 0 && (
+            <div>
+              <div className="font-semibold text-slate-900 mb-1">
+                Part I — Theory &amp; Proofs
+              </div>
+              <ul className="space-y-0.5 text-slate-700">
+                {filteredTheory.map((t, idx) => (
+                  <li key={t.id} className="truncate">
+                    <span className="font-mono text-[7.5pt] font-semibold text-indigo-900 mr-1.5">
+                      §{sheet.number}.{idx + 1}
+                    </span>
+                    <span>{t.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {filteredProblems.length > 0 && (
+            <div>
+              <div className="font-semibold text-slate-900 mb-1">
+                Part II — Analytical Problems
+              </div>
+              <ul className="space-y-0.5 text-slate-700">
+                {filteredProblems.map((p) => (
+                  <li key={p.id} className="truncate">
+                    <span className="font-mono text-[7.5pt] font-semibold text-indigo-900 mr-1.5">
+                      #{String(p.problemNumber).padStart(2, "0")}
+                    </span>
+                    <span>{p.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
 
@@ -414,19 +466,25 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
               : "space-y-3 sm:space-y-4"
           }
         >
-          <div className="flex items-center gap-2 pb-1.5 border-b border-slate-800/80 print:border-slate-300">
+          <div className="print-part-header flex items-center gap-2 pb-1.5 border-b border-slate-800/80 print:border-slate-900">
             <BookOpen className="w-4 h-4 text-cyan-400 shrink-0 print:hidden" />
-            <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
-              Part (I): Theory, Proofs &amp; Course Derivations
-            </h2>
+            <div>
+              <div className="hidden print:block text-[7.2pt] font-mono font-bold uppercase tracking-[0.14em] text-indigo-900 mb-0.5">
+                Part I · Foundational Theory &amp; Proofs
+              </div>
+              <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
+                <span className="print:hidden">Part (I): </span>Theory, Proofs &amp; Course Derivations
+              </h2>
+            </div>
           </div>
 
           {filteredTheory.length > 0 ? (
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0 print:block print:space-y-4 print:divide-y-0">
-              {filteredTheory.map((item) => (
+              {filteredTheory.map((item, idx) => (
                 <TheoryCard
                   key={item.id}
                   item={item}
+                  sectionCode={`§${sheet.number}.${idx + 1}`}
                   isHighlighted={highlightedId === item.id}
                   onCopy={copyToClipboard}
                   copiedId={copiedId}
@@ -482,14 +540,22 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
           </div>
         )}
 
-        <div className="flex items-center justify-between pb-1.5 border-b border-slate-800/80 print:border-slate-300 gap-2">
+        <div className="print-part-header flex items-center justify-between pb-1.5 border-b border-slate-800/80 print:border-slate-900 gap-2">
           <div className="flex items-center gap-2 min-w-0">
             <FileCheck2 className="w-4 h-4 text-emerald-400 shrink-0 print:hidden" />
-            <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
-              {printMode === "worksheet"
-                ? "Part (II): Practice Problems"
-                : "Part (II): Problems & Worked Solutions"}
-            </h2>
+            <div>
+              <div className="hidden print:block text-[7.2pt] font-mono font-bold uppercase tracking-[0.14em] text-indigo-900 mb-0.5">
+                {printMode === "worksheet"
+                  ? "Part II · Problem Set"
+                  : "Part II · Worked Examples & Solutions"}
+              </div>
+              <h2 className="text-base sm:text-lg font-semibold text-white tracking-tight">
+                <span className="print:hidden">Part (II): </span>
+                {printMode === "worksheet"
+                  ? "Practice Problems"
+                  : "Problems & Worked Solutions"}
+              </h2>
+            </div>
           </div>
           <span className="text-xs text-slate-400 font-mono tabular-nums shrink-0">
             {filteredProblems.length} Items
@@ -555,6 +621,7 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
 
 interface TheoryCardProps {
   item: MasterclassTheoryItem;
+  sectionCode?: string;
   isHighlighted?: boolean;
   onCopy: (text: string, id: string) => void;
   copiedId: string | null;
@@ -563,6 +630,7 @@ interface TheoryCardProps {
 
 const TheoryCard: React.FC<TheoryCardProps> = ({
   item,
+  sectionCode,
   isHighlighted = false,
   onCopy,
   copiedId,
@@ -583,6 +651,11 @@ const TheoryCard: React.FC<TheoryCardProps> = ({
         {/* Title & Copy */}
         <div className="flex items-start justify-between gap-2.5">
           <h3 className="text-base sm:text-lg font-semibold text-white leading-snug tracking-tight">
+            {sectionCode && (
+              <span className="hidden print:inline-block font-mono text-[8.5pt] font-bold tracking-wider text-indigo-900 mr-2">
+                {sectionCode}
+              </span>
+            )}
             {item.title}
           </h3>
           <button
@@ -603,9 +676,9 @@ const TheoryCard: React.FC<TheoryCardProps> = ({
 
         {/* Official Proof / Derivation (Hairline divider instead of inner card box) */}
         {item.proofOrDerivation && (
-          <div className="pt-3 border-t border-slate-800/70 space-y-2 min-w-0">
-            <div className="hidden print:block text-xs font-bold uppercase tracking-wider font-mono text-indigo-900">
-              Official Proof &amp; Derivation
+          <div className="pt-3 border-t border-slate-800/70 print:border-slate-200 space-y-2 min-w-0">
+            <div className="hidden print:block text-[7.5pt] font-mono font-bold uppercase tracking-[0.14em] text-indigo-900">
+              Derivation &amp; Proof
             </div>
             <div className="flex items-center justify-between gap-2 print:hidden">
               <button
@@ -639,7 +712,7 @@ const TheoryCard: React.FC<TheoryCardProps> = ({
               </button>
             </div>
             <div
-              className={`text-[15px] sm:text-base text-slate-200 leading-[1.65] overflow-x-auto print:overflow-visible max-w-full ${
+              className={`print-proof-block text-[15px] sm:text-base text-slate-200 leading-[1.65] overflow-x-auto print:overflow-visible max-w-full ${
                 isDerivationOpen ? "block" : printIncludeAll ? "hidden print:block" : "hidden"
               }`}
             >
@@ -649,9 +722,9 @@ const TheoryCard: React.FC<TheoryCardProps> = ({
         )}
 
         {/* Governing Equations */}
-        <div className="print-avoid-break space-y-1.5 pt-2 border-t border-slate-800/70 print:border-slate-300 min-w-0">
-          <span className="text-xs font-bold tracking-wider text-slate-400 uppercase font-mono block">
-            Governing Equations:
+        <div className="print-avoid-break space-y-1.5 pt-2 border-t border-slate-800/70 print:border-slate-200 min-w-0">
+          <span className="text-xs print:text-[7.5pt] font-bold tracking-wider print:tracking-[0.14em] text-slate-400 uppercase font-mono block">
+            Governing Equations
           </span>
           <div className="space-y-1.5">
             {item.keyFormulas.map((formula, idx) => (
@@ -664,8 +737,8 @@ const TheoryCard: React.FC<TheoryCardProps> = ({
       </div>
 
       {/* Course Takeaway */}
-      <div className="print-avoid-break mt-auto pt-3 border-t border-slate-800/70 print:border-slate-300 text-sm text-amber-300/95 leading-relaxed min-w-0">
-        <span className="font-semibold text-amber-200">Takeaway: </span>
+      <div className="print-avoid-break print-takeaway-box mt-auto pt-3 border-t border-slate-800/70 text-sm text-amber-300/95 leading-relaxed min-w-0">
+        <span className="font-semibold text-amber-200 print:font-mono print:text-[7.8pt] print:uppercase print:tracking-[0.08em]">Key Takeaway: </span>
         <FormattedContent content={item.takeaway} />
       </div>
     </div>
@@ -734,10 +807,13 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
         className="print-keep w-full text-left py-3.5 sm:p-4 min-h-[44px] cursor-pointer hover:bg-slate-900/60 transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 select-none active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
       >
         <div className="flex items-start sm:items-center gap-3 min-w-0 flex-1">
-          <span className="font-mono text-sm sm:text-base font-bold tabular-nums text-cyan-400 shrink-0 mt-0.5 sm:mt-0">
+          <span className="print:hidden font-mono text-sm sm:text-base font-bold tabular-nums text-cyan-400 shrink-0 mt-0.5 sm:mt-0">
             #{problem.problemNumber}
           </span>
           <div className="min-w-0 flex-1">
+            <div className="hidden print:block font-mono text-[7.5pt] font-bold uppercase tracking-[0.14em] text-indigo-900 mb-0.5">
+              Problem {String(problem.problemNumber).padStart(2, "0")}
+            </div>
             <h3 className="text-sm sm:text-base font-semibold text-white leading-snug line-clamp-2 print:line-clamp-none">
               {problem.title}
             </h3>
@@ -749,9 +825,9 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           </div>
         </div>
 
-        <div className="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 pt-1 sm:pt-0 pl-8 sm:pl-0">
+        <div className="print:hidden flex items-center justify-between sm:justify-end gap-2.5 shrink-0 pt-1 sm:pt-0 pl-8 sm:pl-0">
           {stepScore !== null && (
-            <span className="print:hidden text-xs font-mono font-bold tabular-nums px-2 py-0.5 rounded bg-indigo-950 text-cyan-300 border border-indigo-500/50">
+            <span className="text-xs font-mono font-bold tabular-nums px-2 py-0.5 rounded bg-indigo-950 text-cyan-300 border border-indigo-500/50">
               {stepScore}% Credit
             </span>
           )}
@@ -760,7 +836,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           </span>
           <span
             aria-hidden="true"
-            className="print:hidden min-h-[36px] min-w-[36px] rounded-lg text-slate-400 flex items-center justify-center"
+            className="min-h-[36px] min-w-[36px] rounded-lg text-slate-400 flex items-center justify-center"
           >
             {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
           </span>
@@ -771,17 +847,17 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
       <div
         className={`${
           isExpanded ? "block" : shouldPrintBody ? "hidden print:block" : "hidden"
-        } py-3.5 sm:p-5 border-t border-slate-800/70 print:border-slate-300 space-y-4 text-[15px] sm:text-base min-w-0`}
+        } py-3.5 sm:p-5 print:p-0 print:pt-2 border-t border-slate-800/70 print:border-slate-200 space-y-4 print:space-y-3 text-[15px] sm:text-base min-w-0`}
       >
         {/* Statement */}
         <div className="text-slate-100 leading-[1.65] text-[15px] sm:text-base min-w-0">
           <FormattedContent content={problem.statement} />
         </div>
 
-        {/* Unboxed Given & Required Bar */}
-        <div className="print-avoid-break py-2.5 border-y border-slate-800/70 print:border-slate-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs sm:text-sm min-w-0">
+        {/* Unboxed Given & Required Technical Ledger */}
+        <div className="print-avoid-break print-ledger-bar py-2.5 border-y border-slate-800/70 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-xs sm:text-sm min-w-0">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
-            <span className="text-indigo-400 font-bold uppercase text-xs">Given:</span>
+            <span className="text-indigo-400 font-bold uppercase text-xs print:text-[7.5pt] print:tracking-[0.1em]">Given:</span>
             {problem.givenParameters.map((p, i) => (
               <span key={i} className="inline-flex items-center gap-1 text-slate-200">
                 <MathView math={p} displayMode={false} />
@@ -790,7 +866,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-800/50 print:border-slate-300 min-w-0">
-            <span className="text-cyan-400 font-bold uppercase text-xs">Find:</span>
+            <span className="text-cyan-400 font-bold uppercase text-xs print:text-[7.5pt] print:tracking-[0.1em]">Find:</span>
             {problem.requiredAnswers.map((r, i) => (
               <span key={i} className="inline-flex items-center gap-1 text-slate-100">
                 <MathView math={r} displayMode={false} />
@@ -923,11 +999,14 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
                 : shouldShowSolutionOnScreen && !shouldPrintSolution
                 ? "block print:hidden"
                 : "hidden print:block"
-            } divide-y divide-slate-800/70 print:divide-slate-300 border-t border-slate-800/80 print:border-slate-300`}
+            } divide-y divide-slate-800/70 print:divide-slate-200 border-t border-slate-800/80 print:border-slate-300`}
           >
+            <div className="hidden print:block text-[7.5pt] font-mono font-bold uppercase tracking-[0.14em] text-indigo-900 pt-2.5 pb-1">
+              Worked Solution Methodology
+            </div>
             {/* Step 0: Starting Formula */}
-            <div className="print-step-row py-3 space-y-1.5 min-w-0">
-              <span className="text-xs font-mono font-bold uppercase text-indigo-300 block">
+            <div className="print-step-row py-3 print:py-2 space-y-1.5 min-w-0">
+              <span className="text-xs print:text-[7.5pt] font-mono font-bold uppercase tracking-wider text-indigo-300 block">
                 Governing Law
               </span>
               <div className="overflow-x-auto print:overflow-visible max-w-full py-0.5 text-[15px] sm:text-base">
@@ -937,9 +1016,12 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
 
             {/* Numbered Step Rows */}
             {problem.officialSolution.calculationSteps.map((s, idx) => (
-              <div key={idx} className="print-step-row py-3 space-y-1.5 min-w-0">
+              <div key={idx} className="print-step-row py-3 print:py-2 space-y-1.5 min-w-0">
                 <div className="flex items-baseline gap-2 text-sm sm:text-[15px]">
-                  <span className="font-mono text-cyan-400 font-bold tabular-nums">{idx + 1}.</span>
+                  <span className="font-mono text-cyan-400 font-bold tabular-nums">
+                    <span className="print:hidden">{idx + 1}.</span>
+                    <span className="hidden print:inline text-[8pt] uppercase tracking-wider">Step {idx + 1} ·</span>
+                  </span>
                   <span className="font-semibold text-white">{s.step}</span>
                 </div>
 
@@ -956,7 +1038,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
             ))}
 
             {/* Highlighted Final Answer */}
-            <div className="py-3 border-t border-slate-800/70 print:border-none">
+            <div className="py-3 print:py-1 border-t border-slate-800/70 print:border-none">
               <div className="print-answer-box p-3 sm:p-3.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 print-avoid-break">
                 <div className="flex items-center gap-2 shrink-0">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />

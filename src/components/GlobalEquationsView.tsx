@@ -88,8 +88,48 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
 
   return (
     <div className="space-y-4 sm:space-y-6">
+      {/* Editorial Publication Masthead (Print / PDF Only) */}
+      <div className="hidden print:block print-sheet-banner">
+        <div className="flex items-center justify-between text-[7.5pt] font-mono font-semibold uppercase tracking-[0.14em] text-slate-600 mb-1.5">
+          <span>Modern Academy for Engineering &amp; Technology</span>
+          <span>ELCn114 · Master Formula Compendium</span>
+        </div>
+        <h1 className="font-editorial font-bold text-black mt-0 mb-1">
+          Authoritative Physics III Equations Sheet
+        </h1>
+        <p className="font-editorial italic text-[10.5pt] text-slate-700 leading-snug mb-3">
+          Complete mathematical reference, SI units, and variable definitions across Chapters 1–4.
+        </p>
+        <div className="grid grid-cols-3 gap-4 border-t border-slate-300 pt-2 text-[8.5pt]">
+          <div>
+            <div className="font-mono text-[7pt] uppercase tracking-[0.1em] text-slate-500">
+              Course Code
+            </div>
+            <div className="font-semibold text-slate-900 mt-0.5">
+              ELCn114 · Physics III
+            </div>
+          </div>
+          <div>
+            <div className="font-mono text-[7pt] uppercase tracking-[0.1em] text-slate-500">
+              Active Filter
+            </div>
+            <div className="font-semibold text-slate-900 mt-0.5">
+              {selectedChapter === "All" ? "All Chapters (1–4)" : getChapterName(selectedChapter as ChapterId)}
+            </div>
+          </div>
+          <div className="text-right">
+            <div className="font-mono text-[7pt] uppercase tracking-[0.1em] text-slate-500">
+              Formula Count
+            </div>
+            <div className="font-mono font-semibold text-slate-900 mt-0.5">
+              {filteredFormulas.length} Equations
+            </div>
+          </div>
+        </div>
+      </div>
+
       {/* Top Header */}
-      <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+      <div className="print:hidden sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
         <div className="space-y-1 flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
             <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
