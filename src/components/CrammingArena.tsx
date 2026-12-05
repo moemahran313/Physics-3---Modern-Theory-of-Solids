@@ -212,8 +212,8 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Top Header: Mock Exam Simulator Status */}
-      <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
-        <div className="space-y-1.5 min-w-0">
+      <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+        <div className="space-y-1.5 flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
             <span className="text-rose-400 font-semibold">Mock Exams</span>
             <span aria-hidden="true" className="text-slate-600">·</span>
@@ -229,7 +229,7 @@ export const CrammingArena: React.FC<CrammingArenaProps> = ({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between sm:justify-end gap-2 pt-1 md:pt-0 shrink-0">
+        <div className="flex flex-wrap items-center justify-start lg:justify-end gap-2 pt-1 lg:pt-0 lg:shrink-0">
           <div className="px-3.5 py-2 rounded-xl bg-slate-950/80 border border-slate-800/80 text-center min-h-[44px] flex flex-col justify-center">
             <span className="text-xs text-slate-400 uppercase font-mono block leading-none">
               Mock Score

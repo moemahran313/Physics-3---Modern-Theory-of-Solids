@@ -58,7 +58,7 @@ export const InteractiveSandboxes: React.FC<InteractiveSandboxesProps> = ({
       {/* Title & Introduction */}
       <div className="-mx-3 sm:mx-0 bg-slate-900/40 sm:bg-slate-900/70 border-y sm:border border-slate-800/80 sm:rounded-2xl p-4 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="min-w-0">
+          <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2.5">
               <span className="p-1.5 rounded-lg bg-amber-500/15 text-amber-400 shrink-0">
                 <Sliders className="w-5 h-5" />

@@ -89,8 +89,8 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
   return (
     <div className="space-y-4 sm:space-y-6">
       {/* Top Header */}
-      <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
-        <div className="space-y-1 min-w-0">
+      <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+        <div className="space-y-1 flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
             <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
               <FileSpreadsheet className="w-3.5 h-3.5" />
@@ -107,7 +107,7 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
           </p>
         </div>
 
-        <div className="flex items-center gap-2 self-start md:self-auto shrink-0 print:hidden">
+        <div className="flex flex-wrap items-center gap-2 self-start lg:self-auto lg:shrink-0 print:hidden">
           <button
             type="button"
             onClick={() => window.print()}
@@ -128,9 +128,9 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-2.5 sm:gap-3 print:hidden">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 sm:gap-3 print:hidden">
         {/* Chapter Tabs */}
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-none">
+        <div className="flex items-center gap-1.5 overflow-x-auto w-full lg:w-auto min-w-0 max-w-full pb-1 lg:pb-0 scrollbar-none">
           {chapters.map((ch) => (
             <button
               key={ch.id}
@@ -148,7 +148,7 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
         </div>
 
         {/* Search Input */}
-        <div className="relative w-full sm:w-72">
+        <div className="relative w-full lg:w-72 shrink-0">
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
             type="text"
@@ -173,7 +173,7 @@ export const GlobalEquationsView: React.FC<GlobalEquationsViewProps> = ({
 
       {/* Equation Cards Grid */}
       {filteredFormulas.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0 print:block print:space-y-3 print:divide-y-0">
+        <div className="grid grid-cols-1 xl:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0 print:block print:space-y-3 print:divide-y-0">
           {filteredFormulas.map((eq) => (
             <div
               key={eq.id}

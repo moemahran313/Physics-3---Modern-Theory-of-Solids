@@ -28,7 +28,7 @@ export const VideoTheater: React.FC<VideoTheaterProps> = ({ focusItemId }) => {
     <div className="space-y-4 sm:space-y-6">
       {/* Theater Header */}
       <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
-        <div className="space-y-1 min-w-0">
+        <div className="space-y-1 flex-1 min-w-0">
           <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
             <span className="text-red-400 font-semibold flex items-center gap-1.5">
               <Tv className="w-3.5 h-3.5" />

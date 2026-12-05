@@ -288,9 +288,9 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
         <>
       {/* 1. Header & Leitner Overview */}
       <div className="sm:bg-slate-900/70 sm:border sm:border-slate-800/80 sm:rounded-2xl sm:p-6 pb-4 border-b border-slate-800/80 sm:border-b">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="min-w-0">
-            <div className="flex items-center gap-2 text-xs font-mono text-slate-400 mb-1.5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400 mb-1.5">
               <span className="text-cyan-400 font-semibold">Leitner System</span>
               <span aria-hidden="true" className="text-slate-600">·</span>
               <span>5-Box Spaced Repetition</span>
@@ -305,7 +305,7 @@ export const FlashcardsDeck: React.FC<FlashcardsDeckProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
             <button
               type="button"
               onClick={() => setShowKeyboardHelp(!showKeyboardHelp)}

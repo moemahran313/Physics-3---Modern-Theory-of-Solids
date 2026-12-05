@@ -16,6 +16,8 @@ import {
   Sparkles,
   Printer,
   ShieldCheck,
+  Eye,
+  EyeOff,
   X
 } from "lucide-react";
 import { ChapterId } from "../types";
@@ -45,11 +47,10 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
   const [activeSection, setActiveSection] = useState<"all" | "theory" | "problems" | "exam">("all");
   const chapterExamCount = CHAPTER_EXAM_QUESTIONS.filter(q => q.chapterId === `ch${sheet.number}`).length;
   const [searchQuery, setSearchQuery] = useState("");
-  const [expandedProblems, setExpandedProblems] = useState<Record<string, boolean>>({
-    [sheet.solvedProblems[0]?.id || ""]: true
-  });
+  const [expandedProblems, setExpandedProblems] = useState<Record<string, boolean>>({});
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [highlightedId, setHighlightedId] = useState<string | null>(null);
+  const [showAnswers, setShowAnswers] = useState<boolean>(true);
   const [printMode, setPrintMode] = useState<SheetPrintMode>("full-answers");
 
   useEffect(() => {
@@ -87,11 +88,48 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
     };
   }, [focusItemId, sheet.id, sheet.theoryParts, sheet.solvedProblems]);
 
+  useEffect(() => {
+    if (!focusItemId) {
+      setExpandedProblems({});
+    }
+  }, [sheet.id, focusItemId]);
+
   const toggleProblem = (id: string) => {
-    setExpandedProblems(prev => ({
-      ...prev,
-      [id]: !prev[id]
-    }));
+    setExpandedProblems(prev => {
+      const current = prev[id] ?? showAnswers;
+      return {
+        ...prev,
+        [id]: !current
+      };
+    });
+  };
+
+  const handleToggleShowAnswers = () => {
+    setShowAnswers((prev) => {
+      const next = !prev;
+      setExpandedProblems({});
+      if (!next) {
+        if (printMode === "full-answers" || printMode === "problems-answers") {
+          setPrintMode("worksheet");
+        }
+      } else {
+        if (printMode === "worksheet") {
+          setPrintMode("full-answers");
+        }
+      }
+      return next;
+    });
+  };
+
+  const handlePrintModeChange = (mode: SheetPrintMode) => {
+    setPrintMode(mode);
+    if (mode === "worksheet") {
+      setShowAnswers(false);
+      setExpandedProblems({});
+    } else if (mode === "full-answers" || mode === "problems-answers") {
+      setShowAnswers(true);
+      setExpandedProblems({});
+    }
   };
 
   const copyToClipboard = (text: string, id: string) => {
@@ -208,8 +246,8 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
 
       {/* Screen Sheet Header */}
       <div className="sm:p-6 sm:rounded-2xl sm:bg-slate-900/70 sm:border sm:border-slate-800/80 pb-4 border-b border-slate-800/80 sm:border-b print:hidden">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1.5 min-w-0">
+        <div className="flex flex-col gap-4">
+          <div className="space-y-1.5 min-w-0 w-full">
             <div className="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
               <span className="text-cyan-400 font-semibold">Sheet {sheet.number}</span>
               <span aria-hidden="true" className="text-slate-600">·</span>
@@ -229,12 +267,26 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1 md:pt-0 shrink-0 print:hidden">
+          <div className="flex flex-wrap items-center gap-2 w-full min-w-0 print:hidden">
+            <button
+              type="button"
+              onClick={handleToggleShowAnswers}
+              aria-pressed={showAnswers}
+              title={showAnswers ? "Hide worked solutions & final answers" : "Reveal all worked solutions & final answers"}
+              className={`px-3.5 py-2 rounded-xl border text-xs font-semibold whitespace-nowrap transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                showAnswers
+                  ? "bg-emerald-950/60 border-emerald-500/50 text-emerald-200 hover:bg-emerald-900/60"
+                  : "bg-slate-900 hover:bg-slate-800 border-slate-800 text-slate-300"
+              }`}
+            >
+              {showAnswers ? <Eye className="w-3.5 h-3.5 text-emerald-400 shrink-0" /> : <EyeOff className="w-3.5 h-3.5 text-slate-400 shrink-0" />}
+              <span>Show Answers</span>
+            </button>
             <select
               value={printMode}
-              onChange={(e) => setPrintMode(e.target.value as SheetPrintMode)}
+              onChange={(e) => handlePrintModeChange(e.target.value as SheetPrintMode)}
               aria-label="Choose what to include in PDF export"
-              className="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-xs font-mono text-slate-200 min-h-[44px] focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer"
+              className="px-3 py-2 rounded-xl bg-slate-950/90 border border-slate-800 text-xs font-mono text-slate-200 min-h-[44px] max-w-full min-w-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer"
             >
               <option value="full-answers">PDF: Full Sheet + Answers</option>
               <option value="problems-answers">PDF: Problems + Answers</option>
@@ -245,15 +297,15 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
               type="button"
               onClick={handlePrint}
               title="Print Sheet or Save as PDF"
-              className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-500/40 text-xs font-semibold text-white transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 border border-emerald-500/40 text-xs font-semibold text-white whitespace-nowrap transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
-              <Printer className="w-3.5 h-3.5" />
+              <Printer className="w-3.5 h-3.5 shrink-0" />
               <span>Print / Save PDF</span>
             </button>
             <button
               type="button"
               onClick={onOpenConstants}
-              className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 transition-colors min-h-[44px] text-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-xs font-medium text-slate-200 whitespace-nowrap transition-colors min-h-[44px] text-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               Constants
             </button>
@@ -261,10 +313,10 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenChapterExam(`ch${sheet.number}` as ChapterId)}
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition-colors min-h-[44px] flex items-center justify-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white whitespace-nowrap transition-colors min-h-[44px] flex items-center justify-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
                 title={`Launch Chapter ${sheet.number} Examination & Assessment`}
               >
-                <ShieldCheck className="w-4 h-4 text-cyan-300" />
+                <ShieldCheck className="w-4 h-4 text-cyan-300 shrink-0" />
                 <span>Examine Sheet {sheet.number}</span>
               </button>
             )}
@@ -272,7 +324,7 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
               <button
                 type="button"
                 onClick={onOpenExamTrainer}
-                className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white transition-colors min-h-[44px] text-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                className="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold text-white whitespace-nowrap transition-colors min-h-[44px] text-center active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
               >
                 Mocks
               </button>
@@ -281,53 +333,53 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
         </div>
 
         {/* Filter & Search Toolbar */}
-        <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-800/70 flex flex-col sm:flex-row items-center justify-between gap-3 print:hidden">
+        <div className="mt-4 sm:mt-5 pt-3 sm:pt-4 border-t border-slate-800/70 flex flex-col xl:flex-row xl:items-center justify-between gap-3 print:hidden">
           {/* Segmented Section Tabs */}
-          <div className="flex items-center p-1 rounded-xl bg-slate-950/80 border border-slate-800/80 w-full sm:w-auto overflow-x-auto scrollbar-none gap-1">
+          <div className="flex items-center p-1 rounded-xl bg-slate-950/80 border border-slate-800/80 w-full xl:w-auto min-w-0 max-w-full overflow-x-auto scrollbar-none gap-1">
             <button
               type="button"
               onClick={() => setActiveSection("all")}
-              className={`flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+              className={`flex-1 xl:flex-none px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeSection === "all" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <span className="sm:hidden tabular-nums">All ({totalCount})</span>
-              <span className="hidden sm:inline tabular-nums">Full Masterclass ({totalCount})</span>
+              <span className="lg:hidden tabular-nums">All ({totalCount})</span>
+              <span className="hidden lg:inline tabular-nums">Full Masterclass ({totalCount})</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveSection("theory")}
-              className={`flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+              className={`flex-1 xl:flex-none px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeSection === "theory" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <span className="sm:hidden tabular-nums">Theory ({sheet.theoryParts.length})</span>
-              <span className="hidden sm:inline tabular-nums">Part (I): Theory &amp; Proofs ({sheet.theoryParts.length})</span>
+              <span className="lg:hidden tabular-nums">Theory ({sheet.theoryParts.length})</span>
+              <span className="hidden lg:inline tabular-nums">Part (I): Theory &amp; Proofs ({sheet.theoryParts.length})</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveSection("problems")}
-              className={`flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+              className={`flex-1 xl:flex-none px-3 py-2 rounded-lg text-xs font-medium whitespace-nowrap transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeSection === "problems" ? "bg-indigo-600 text-white" : "text-slate-400 hover:text-slate-200"
               }`}
             >
-              <span className="sm:hidden tabular-nums">Problems ({sheet.solvedProblems.length})</span>
-              <span className="hidden sm:inline tabular-nums">Part (II): Problems ({sheet.solvedProblems.length})</span>
+              <span className="lg:hidden tabular-nums">Problems ({sheet.solvedProblems.length})</span>
+              <span className="hidden lg:inline tabular-nums">Part (II): Problems ({sheet.solvedProblems.length})</span>
             </button>
             <button
               type="button"
               onClick={() => setActiveSection("exam")}
-              className={`flex-1 sm:flex-none px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors min-h-[44px] flex items-center justify-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+              className={`flex-1 xl:flex-none px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors min-h-[44px] flex items-center justify-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 activeSection === "exam" ? "bg-cyan-600 text-white" : "text-cyan-400 hover:text-cyan-200"
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span className="sm:hidden tabular-nums">Examine ({chapterExamCount})</span>
-              <span className="hidden sm:inline tabular-nums">Part (III): Examine Sheet {sheet.number} ({chapterExamCount})</span>
+              <span className="lg:hidden tabular-nums">Examine ({chapterExamCount})</span>
+              <span className="hidden lg:inline tabular-nums">Part (III): Examine Sheet {sheet.number} ({chapterExamCount})</span>
             </button>
           </div>
 
-          <div className="relative w-full sm:w-64">
+          <div className="relative w-full xl:w-64 shrink-0">
             <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="text"
@@ -370,7 +422,7 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
           </div>
 
           {filteredTheory.length > 0 ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0 print:block print:space-y-4 print:divide-y-0">
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-0 sm:gap-4 divide-y divide-slate-800/70 sm:divide-y-0 print:block print:space-y-4 print:divide-y-0">
               {filteredTheory.map((item) => (
                 <TheoryCard
                   key={item.id}
@@ -447,12 +499,20 @@ export const SheetsMasterclassView: React.FC<SheetsMasterclassViewProps> = ({
         {filteredProblems.length > 0 ? (
           <div className="divide-y divide-slate-800/70 sm:divide-y-0 sm:space-y-4 print:divide-y-0 print:space-y-3">
             {filteredProblems.map((prob) => {
-              const isExpanded = !!expandedProblems[prob.id];
+              const isExpanded = expandedProblems[prob.id] ?? showAnswers;
               return (
                 <ProblemCard
                   key={prob.id}
                   problem={prob}
                   isExpanded={isExpanded}
+                  showAnswers={showAnswers}
+                  onRevealAllAnswers={() => {
+                    setShowAnswers(true);
+                    setExpandedProblems({});
+                    if (printMode === "worksheet") {
+                      setPrintMode("full-answers");
+                    }
+                  }}
                   isHighlighted={highlightedId === prob.id}
                   onToggle={() => toggleProblem(prob.id)}
                   onCopy={copyToClipboard}
@@ -615,6 +675,8 @@ const TheoryCard: React.FC<TheoryCardProps> = ({
 interface ProblemCardProps {
   problem: MasterclassProblem;
   isExpanded: boolean;
+  showAnswers: boolean;
+  onRevealAllAnswers: () => void;
   isHighlighted?: boolean;
   onToggle: () => void;
   onCopy: (text: string, id: string) => void;
@@ -625,6 +687,8 @@ interface ProblemCardProps {
 const ProblemCard: React.FC<ProblemCardProps> = ({
   problem,
   isExpanded,
+  showAnswers,
+  onRevealAllAnswers,
   isHighlighted = false,
   onToggle,
   onCopy,
@@ -637,9 +701,11 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
 
   const shouldPrintBody = printMode === "open-only" ? isExpanded : true;
   const shouldPrintSolution =
-    printMode === "full-answers" ||
-    printMode === "problems-answers" ||
-    (printMode === "open-only" && isExpanded);
+    showAnswers &&
+    (printMode === "full-answers" ||
+      printMode === "problems-answers" ||
+      (printMode === "open-only" && isExpanded));
+  const shouldShowSolutionOnScreen = showAnswers && showSolutionSteps;
 
   const handleSaveSheetWork = (
     _steps: string[],
@@ -749,25 +815,32 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
         {/* Clean Segmented Switcher */}
         <div className="flex flex-wrap items-center justify-between gap-2 print:hidden">
           <div className="inline-flex p-1 rounded-lg bg-slate-950/80 border border-slate-800/80 gap-1">
+            {showAnswers && (
+              <button
+                type="button"
+                onClick={() => {
+                  setShowSolutionSteps(true);
+                  setShowPracticePad(false);
+                }}
+                className={`px-3 py-2 rounded-md text-xs font-medium transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
+                  showSolutionSteps && !showPracticePad
+                    ? "bg-slate-800 text-white"
+                    : "text-slate-400 hover:text-slate-200"
+                }`}
+              >
+                Step-by-Step Solution
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
-                setShowSolutionSteps(true);
-                setShowPracticePad(false);
-              }}
-              className={`px-3 py-2 rounded-md text-xs font-medium transition-colors min-h-[44px] active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                showSolutionSteps && !showPracticePad
-                  ? "bg-slate-800 text-white"
-                  : "text-slate-400 hover:text-slate-200"
-              }`}
-            >
-              Step-by-Step Solution
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setShowPracticePad(true);
-                setShowSolutionSteps(false);
+                setShowPracticePad((prev) => {
+                  const next = !prev;
+                  if (showAnswers) {
+                    setShowSolutionSteps(!next);
+                  }
+                  return next;
+                });
               }}
               className={`px-3 py-2 rounded-md text-xs font-semibold transition-colors min-h-[44px] flex items-center gap-1.5 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                 showPracticePad
@@ -780,7 +853,7 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
             </button>
           </div>
 
-          {showSolutionSteps && (
+          {shouldShowSolutionOnScreen && (
             <button
               type="button"
               onClick={(e) => {
@@ -806,6 +879,20 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
           )}
         </div>
 
+        {!showAnswers && !showPracticePad && (
+          <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs sm:text-sm text-slate-300 print:hidden">
+            <span>Solutions are currently hidden. Toggle Show Answers or open Practice Notebook.</span>
+            <button
+              type="button"
+              onClick={onRevealAllAnswers}
+              className="px-3 py-2 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-semibold text-xs min-h-[44px] flex items-center justify-center gap-1.5 shrink-0 active:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            >
+              <Eye className="w-3.5 h-3.5" />
+              <span>Show Answers</span>
+            </button>
+          </div>
+        )}
+
         {/* Interactive Mobile LaTeX & AI Step Solver */}
         {showPracticePad && (
           <div className="print:hidden">
@@ -828,12 +915,12 @@ const ProblemCard: React.FC<ProblemCardProps> = ({
         )}
 
         {/* Clean Unboxed Step-by-Step Solution Breakdown & Final Answer */}
-        {(showSolutionSteps || shouldPrintSolution) && (
+        {(shouldShowSolutionOnScreen || shouldPrintSolution) && (
           <div
             className={`${
-              showSolutionSteps && shouldPrintSolution
+              shouldShowSolutionOnScreen && shouldPrintSolution
                 ? "block"
-                : showSolutionSteps && !shouldPrintSolution
+                : shouldShowSolutionOnScreen && !shouldPrintSolution
                 ? "block print:hidden"
                 : "hidden print:block"
             } divide-y divide-slate-800/70 print:divide-slate-300 border-t border-slate-800/80 print:border-slate-300`}
